@@ -1,0 +1,8 @@
+{
+  "title": "Neural Trading Bot",
+  "description": "An AI-powered cryptocurrency trading bot using deep reinforcement learning to analyze market patterns and execute trades with 73% accuracy rate.",
+  "tech": ["Python", "TensorFlow", "Binance API", "Docker"],
+  "github": "https://github.com",
+  "live": "https://trading-bot-demo.com",
+  "impact": "Generated 24% ROI over 6 months"
+}

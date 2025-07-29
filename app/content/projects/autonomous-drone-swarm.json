@@ -1,0 +1,8 @@
+{
+  "title": "Autonomous Drone Swarm",
+  "description": "Multi-agent robotics system where drones collaborate to map unknown environments using distributed SLAM algorithms and edge computing.",
+  "tech": ["ROS2", "C++", "OpenCV", "Raspberry Pi"],
+  "github": "https://github.com",
+  "live": "https://drone-swarm-simulator.com",
+  "impact": "Successfully mapped 500m² warehouse in 12 minutes"
+}

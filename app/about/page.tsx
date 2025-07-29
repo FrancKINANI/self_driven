@@ -90,7 +90,7 @@ export default function AboutPage() {
           <div>
             <h2 className="text-3xl font-bold mb-6 text-orange-400">Current Focus</h2>
             <div className="bg-gray-800/50 rounded-2xl p-6 mb-6">
-              <h3 className="text-xl font-semibold mb-3">Research Areas</h3>
+              <h3 className="text-xl font-semibold mb-3 text-white">Research Areas</h3>
               <ul className="space-y-2 text-gray-300">
                 <li className="flex items-center">
                   <i className="ri-arrow-right-line w-4 h-4 flex items-center justify-center mr-3 text-orange-400"></i>
@@ -112,7 +112,7 @@ export default function AboutPage() {
             </div>
             
             <div className="bg-gray-800/50 rounded-2xl p-6">
-              <h3 className="text-xl font-semibold mb-3">Learning Methodology</h3>
+              <h3 className="text-xl font-semibold mb-3 text-white">Learning Methodology</h3>
               <div className="space-y-3 text-gray-300">
                 <div className="flex items-start">
                   <i className="ri-book-line w-5 h-5 flex items-center justify-center mr-3 text-orange-400 mt-0.5"></i>
@@ -169,7 +169,7 @@ export default function AboutPage() {
                   <div className="bg-gray-800/50 rounded-2xl p-6">
                     <div className="flex items-center gap-4 mb-3">
                       <span className="text-2xl font-bold text-orange-400">{milestone.year}</span>
-                      <h3 className="text-xl font-semibold">{milestone.title}</h3>
+                      <h3 className="text-xl font-semibold text-white">{milestone.title}</h3>
                     </div>
                     <p className="text-gray-300 leading-relaxed">{milestone.description}</p>
                   </div>

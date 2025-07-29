@@ -1,0 +1,8 @@
+{
+  "title": "Autonomous Robot",
+  "description": "A robot that navigates and maps its environment using AI and SLAM algorithms.",
+  "tech": ["ROS2", "Python", "OpenCV", "SLAM"],
+  "github": "https://github.com/yourusername/autonomous-robot",
+  "live": "",
+  "impact": "Demonstrates real-time autonomous navigation and mapping."
+}

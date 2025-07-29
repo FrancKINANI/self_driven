@@ -2,6 +2,7 @@
 'use client';
 
 import Link from 'next/link';
+import { getAllProjects } from '../../utils/getProjects';
 
 const projects = [
   {
@@ -100,20 +101,11 @@ export default function ProjectsPage() {
         <div className="mb-20">
           <h2 className="text-3xl font-bold mb-8 text-orange-400">Featured Projects</h2>
           <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
-            {featuredProjects.map((project) => (
-              <div key={project.id} className="bg-gray-800/80 rounded-2xl overflow-hidden shadow-2xl hover:shadow-orange-500/10 transition-all duration-300 hover:-translate-y-1">
-                <div className="h-48 overflow-hidden">
-                  <img 
-                    src={project.image} 
-                    alt={project.title}
-                    className="w-full h-full object-cover object-top hover:scale-110 transition-transform duration-500"
-                  />
-                </div>
-                
+            {projects.map((project, idx) => (
+              <div key={idx} className="bg-gray-800/80 rounded-2xl overflow-hidden shadow-2xl hover:shadow-orange-500/10 transition-all duration-300 hover:-translate-y-1">
                 <div className="p-6">
                   <h3 className="text-xl font-bold mb-3 text-white">{project.title}</h3>
                   <p className="text-gray-300 mb-4 leading-relaxed">{project.description}</p>
-                  
                   <div className="mb-4">
                     <div className="flex flex-wrap gap-2 mb-3">
                       {project.tech.map((tech, index) => (
@@ -122,13 +114,11 @@ export default function ProjectsPage() {
                         </span>
                       ))}
                     </div>
-                    
                     <div className="flex items-center text-green-400 text-sm">
                       <i className="ri-trophy-line w-4 h-4 flex items-center justify-center mr-2"></i>
                       <span>{project.impact}</span>
                     </div>
                   </div>
-                  
                   <div className="flex gap-3">
                     <a 
                       href={project.github} 
@@ -137,13 +127,15 @@ export default function ProjectsPage() {
                       <i className="ri-github-line w-4 h-4 flex items-center justify-center mr-2"></i>
                       Code
                     </a>
-                    <a 
-                      href={project.live} 
-                      className="flex items-center px-4 py-2 bg-orange-500 hover:bg-orange-600 text-black rounded-lg transition-colors cursor-pointer whitespace-nowrap"
-                    >
-                      <i className="ri-external-link-line w-4 h-4 flex items-center justify-center mr-2"></i>
-                      Live
-                    </a>
+                    {project.live && (
+                      <a 
+                        href={project.live} 
+                        className="flex items-center px-4 py-2 bg-orange-500 hover:bg-orange-600 text-black rounded-lg transition-colors cursor-pointer whitespace-nowrap"
+                      >
+                        <i className="ri-external-link-line w-4 h-4 flex items-center justify-center mr-2"></i>
+                        Live
+                      </a>
+                    )}
                   </div>
                 </div>
               </div>

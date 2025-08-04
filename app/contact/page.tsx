@@ -64,7 +64,7 @@ export default function ContactPage() {
 	const [isSubmitting, setIsSubmitting] = useState(false);
 	const [submitStatus, setSubmitStatus] = useState('');
 
-	const handleSubmit = async (e) => {
+	const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
 		e.preventDefault();
 		setIsSubmitting(true);
 
@@ -75,7 +75,7 @@ export default function ContactPage() {
 		}, 1000);
 	};
 
-	const handleChange = (e) => {
+	const handleChange = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement>) => {
 		setFormData(prev => ({
 			...prev,
 			[e.target.name]: e.target.value,

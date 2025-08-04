@@ -1,0 +1,36 @@
+{
+  "title": "Autonomous Drone Swarm",
+  "description": "Multi-agent robotics system where drones collaborate to map unknown environments using distributed SLAM algorithms and edge computing.",
+  "date": "2024-02-15",
+  "tags": ["Robotics", "AI", "Computer Vision", "Distributed Systems"],
+  "tech": ["ROS2", "C++", "OpenCV", "Raspberry Pi", "SLAM", "ArduPilot"],
+  "github": "https://github.com/selfdriven/drone-swarm",
+  "live": "https://drone-swarm-simulator.com",
+  "demo": "https://demo.drone-swarm.com",
+  "impact": "Successfully mapped 500m² warehouse in 12 minutes",
+  "status": "completed",
+  "category": "Robotics",
+  "featured": true,
+  "published": true,
+  "image": "https://readdy.ai/api/search-image?query=Autonomous%20drone%20swarm%20flying%20in%20formation%20with%20advanced%20sensors%20and%20cameras%2C%20high-tech%20robotics%20laboratory%20environment%20with%20multiple%20drones%2C%20futuristic%20warehouse%20mapping%20system%20with%20orange%20LED%20indicators&width=600&height=400&seq=drone-swarm&orientation=landscape",
+  "features": [
+    "Distributed SLAM mapping",
+    "Multi-agent coordination",
+    "Real-time obstacle avoidance",
+    "Edge computing optimization",
+    "Swarm intelligence algorithms",
+    "Autonomous mission planning"
+  ],
+  "challenges": [
+    "Coordinating multiple agents in real-time",
+    "Handling communication failures between drones",
+    "Optimizing SLAM algorithms for limited compute",
+    "Ensuring safe autonomous navigation"
+  ],
+  "learnings": [
+    "Multi-agent system design and coordination",
+    "Advanced SLAM and computer vision techniques",
+    "Real-time distributed computing",
+    "Robotics hardware integration and optimization"
+  ]
+}

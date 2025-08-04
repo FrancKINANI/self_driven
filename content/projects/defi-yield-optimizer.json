@@ -1,0 +1,8 @@
+{
+  "title": "DeFi Yield Optimizer",
+  "description": "Smart contract system that automatically optimizes yield farming strategies across multiple protocols, reducing gas costs by 40% through batched transactions.",
+  "tech": ["Solidity", "Web3.js", "Hardhat", "React"],
+  "github": "https://github.com",
+  "live": "https://defi-optimizer-app.com",
+  "impact": "Managed $50K TVL with 18% APY"
+}

@@ -1,0 +1,8 @@
+{
+  "title": "Computer Vision Surveillance",
+  "description": "Real-time object detection and tracking system using YOLO v8 for security applications, capable of identifying and tracking multiple objects simultaneously.",
+  "tech": ["Python", "OpenCV", "YOLO", "FastAPI"],
+  "github": "https://github.com",
+  "live": "https://cv-surveillance-demo.com",
+  "impact": "99.2% accuracy in object detection"
+}

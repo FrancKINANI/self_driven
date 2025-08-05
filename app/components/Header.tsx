@@ -3,7 +3,6 @@
 import Link from 'next/link';
 import { useState, useEffect } from 'react';
 import SearchBar from '@/components/ui/SearchBar';
-import ThemeToggle from '@/components/ui/ThemeToggle';
 
 export default function Header() {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
@@ -36,7 +35,7 @@ export default function Header() {
             </Link>
           </div>
 
-          {/* Search, Theme Toggle, and Mobile Menu */}
+          {/* Search and Mobile Menu */}
           <div className="flex items-center gap-4">
             {/* Desktop Search */}
             <div className="hidden md:block">
@@ -45,9 +44,6 @@ export default function Header() {
                 onResultClick={() => setIsSearchOpen(false)}
               />
             </div>
-
-            {/* Theme Toggle */}
-            <ThemeToggle />
 
             {/* Mobile Search Toggle */}
             <button

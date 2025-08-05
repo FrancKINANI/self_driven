@@ -193,7 +193,7 @@ export const performanceConfig = {
 // Feature flags
 export const featureFlags = {
   enableSearch: true,
-  enableDarkMode: true,
+  enableDarkMode: false,
   enableAnimations: true,
   enablePWA: false,
   enableAnalytics: false,

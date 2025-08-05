@@ -1,8 +1,43 @@
 {
+  "id": "blockchain-voting-system",
+  "slug": "blockchain-voting-system",
   "title": "Blockchain Voting System",
   "description": "Decentralized voting platform built on Ethereum ensuring transparency and immutability of election results with zero-knowledge proof verification.",
-  "tech": ["Solidity", "React", "IPFS", "Metamask"],
-  "github": "https://github.com",
+  "date": "2024-03-20",
+  "tags": ["Blockchain", "Ethereum", "Smart Contracts", "Web3", "Democracy"],
+  "tech": ["Solidity", "React", "IPFS", "MetaMask", "Web3.js", "Hardhat", "OpenZeppelin"],
+  "github": "https://github.com/selfdriven/blockchain-voting-system",
   "live": "https://blockchain-vote-demo.com",
-  "impact": "Tested with 1000+ concurrent voters"
+  "demo": "https://testnet.blockchain-vote-demo.com",
+  "impact": "Successfully tested with 1000+ concurrent voters on testnet",
+  "status": "completed",
+  "category": "Blockchain",
+  "featured": true,
+  "published": true,
+  "image": "https://readdy.ai/api/search-image?query=Blockchain%20voting%20system%20interface%20with%20digital%20ballots%2C%20encrypted%20votes%2C%20smart%20contract%20verification%2C%20democratic%20technology%20platform%20with%20secure%20voting%20mechanisms%20in%20cyberpunk%20style&width=600&height=400&seq=voting-blockchain&orientation=landscape",
+  "screenshots": [
+    "/images/projects/voting-system/ballot.png",
+    "/images/projects/voting-system/results.png",
+    "/images/projects/voting-system/admin.png"
+  ],
+  "features": [
+    "Zero-knowledge proof voter verification",
+    "Immutable vote recording on blockchain",
+    "Real-time transparent vote counting",
+    "IPFS-based candidate information storage",
+    "MetaMask wallet integration",
+    "Multi-election support with role-based access"
+  ],
+  "challenges": [
+    "Implementing zero-knowledge proofs for voter privacy",
+    "Optimizing gas costs for large-scale voting",
+    "Ensuring user-friendly Web3 experience",
+    "Handling network congestion during peak voting"
+  ],
+  "learnings": [
+    "Advanced Solidity smart contract development",
+    "Zero-knowledge cryptography implementation",
+    "Decentralized application architecture",
+    "Blockchain scalability and optimization techniques"
+  ]
 }

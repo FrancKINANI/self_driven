@@ -1,8 +1,43 @@
 {
+  "id": "autonomous-robot",
+  "slug": "autonomous-robot",
   "title": "Autonomous Robot",
   "description": "A robot that navigates and maps its environment using AI and SLAM algorithms.",
-  "tech": ["ROS2", "Python", "OpenCV", "SLAM"],
-  "github": "https://github.com/yourusername/autonomous-robot",
-  "live": "",
-  "impact": "Demonstrates real-time autonomous navigation and mapping."
+  "date": "2024-01-05",
+  "tags": ["Robotics", "AI", "Computer Vision", "SLAM"],
+  "tech": ["ROS2", "Python", "OpenCV", "SLAM", "Raspberry Pi", "LiDAR"],
+  "github": "https://github.com/selfdriven/autonomous-robot",
+  "live": "https://robot-demo.com",
+  "demo": "https://simulator.robot-demo.com",
+  "impact": "Demonstrates real-time autonomous navigation and mapping in complex environments",
+  "status": "completed",
+  "category": "Robotics",
+  "featured": false,
+  "published": true,
+  "image": "https://readdy.ai/api/search-image?query=Autonomous%20robot%20with%20sensors%20and%20cameras%20navigating%20indoor%20environment%2C%20SLAM%20mapping%20visualization%2C%20robotics%20laboratory%20with%20orange%20accent%20lighting&width=600&height=400&seq=autonomous-robot&orientation=landscape",
+  "screenshots": [
+    "/images/projects/autonomous-robot/navigation.png",
+    "/images/projects/autonomous-robot/mapping.png",
+    "/images/projects/autonomous-robot/sensors.png"
+  ],
+  "features": [
+    "Real-time SLAM mapping",
+    "Autonomous path planning",
+    "Obstacle detection and avoidance",
+    "Multi-sensor fusion",
+    "ROS2-based architecture",
+    "Web-based monitoring interface"
+  ],
+  "challenges": [
+    "Implementing robust SLAM in dynamic environments",
+    "Optimizing sensor fusion algorithms",
+    "Handling real-time processing constraints",
+    "Ensuring safe autonomous navigation"
+  ],
+  "learnings": [
+    "Advanced robotics and SLAM algorithms",
+    "Real-time system design and optimization",
+    "Sensor integration and calibration",
+    "ROS2 framework and distributed robotics"
+  ]
 }

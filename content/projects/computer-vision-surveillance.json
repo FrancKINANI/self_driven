@@ -1,8 +1,43 @@
 {
+  "id": "computer-vision-surveillance",
+  "slug": "computer-vision-surveillance",
   "title": "Computer Vision Surveillance",
   "description": "Real-time object detection and tracking system using YOLO v8 for security applications, capable of identifying and tracking multiple objects simultaneously.",
-  "tech": ["Python", "OpenCV", "YOLO", "FastAPI"],
-  "github": "https://github.com",
+  "date": "2024-04-10",
+  "tags": ["Computer Vision", "AI", "Security", "Real-time Processing"],
+  "tech": ["Python", "OpenCV", "YOLO v8", "FastAPI", "Redis", "Docker", "NVIDIA CUDA"],
+  "github": "https://github.com/selfdriven/cv-surveillance",
   "live": "https://cv-surveillance-demo.com",
-  "impact": "99.2% accuracy in object detection"
+  "demo": "https://demo.cv-surveillance.com",
+  "impact": "Achieved 99.2% accuracy in object detection with sub-100ms latency",
+  "status": "completed",
+  "category": "Computer Vision",
+  "featured": false,
+  "published": true,
+  "image": "https://readdy.ai/api/search-image?query=Computer%20vision%20surveillance%20system%20with%20multiple%20camera%20feeds%2C%20object%20detection%20overlays%2C%20security%20monitoring%20dashboard%2C%20AI%20powered%20tracking%20interface%20in%20dark%20theme&width=600&height=400&seq=cv-surveillance&orientation=landscape",
+  "screenshots": [
+    "/images/projects/cv-surveillance/detection.png",
+    "/images/projects/cv-surveillance/tracking.png",
+    "/images/projects/cv-surveillance/dashboard.png"
+  ],
+  "features": [
+    "Real-time multi-object detection and tracking",
+    "YOLO v8 integration with custom training",
+    "Multi-camera feed processing",
+    "Alert system for suspicious activities",
+    "GPU-accelerated inference",
+    "RESTful API for integration"
+  ],
+  "challenges": [
+    "Optimizing inference speed for real-time processing",
+    "Handling multiple camera streams simultaneously",
+    "Reducing false positive detection rates",
+    "Managing GPU memory efficiently"
+  ],
+  "learnings": [
+    "Advanced computer vision and object detection techniques",
+    "Real-time video processing optimization",
+    "GPU programming and CUDA optimization",
+    "Building scalable surveillance systems"
+  ]
 }

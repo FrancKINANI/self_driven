@@ -1,14 +1,16 @@
 import BlogPost from './BlogPost';
+import fs from 'fs';
+import path from 'path';
 
 export async function generateStaticParams() {
-  return [
-    { id: '1' },
-    { id: '2' },
-    { id: '3' },
-    { id: '4' },
-    { id: '5' },
-    { id: '6' },
-  ];
+  const blogDir = path.join(process.cwd(), 'content/blog');
+  const files = fs.readdirSync(blogDir);
+
+  return files
+    .filter((file) => file.endsWith('.md'))
+    .map((file) => ({
+      id: file.replace(/\.md$/, ''),
+    }));
 }
 
 export default function BlogPostPage({ params }: { params: { id: string } }) {

@@ -1,0 +1,43 @@
+{
+  "title": "🚀 Project Template - Copy This File",
+  "description": "This is a comprehensive template showing all available fields for projects. Copy this file, rename it (remove the underscore), and modify it for your own projects. The filename becomes the URL slug.",
+  "date": "2024-01-01",
+  "tags": ["Template", "Example", "Guide", "Documentation"],
+  "tech": ["React", "TypeScript", "Node.js", "MongoDB", "Docker", "AWS"],
+  "github": "https://github.com/yourusername/your-project",
+  "live": "https://your-project-demo.com",
+  "demo": "https://demo.your-project.com",
+  "impact": "Describe the key achievement, metric, or impact of your project (e.g., '50% performance improvement', 'Used by 1000+ users')",
+  "status": "completed",
+  "category": "Web Development",
+  "featured": false,
+  "published": true,
+  "image": "https://readdy.ai/api/search-image?query=Modern%20web%20application%20interface%20with%20clean%20design%20and%20professional%20layout&width=600&height=400&orientation=landscape",
+  "screenshots": [
+    "/images/projects/your-project/screenshot1.png",
+    "/images/projects/your-project/screenshot2.png",
+    "/images/projects/your-project/screenshot3.png"
+  ],
+  "features": [
+    "🎯 Feature 1: Describe what this feature does and why it's important",
+    "⚡ Feature 2: Another key feature of your project with benefits",
+    "🔒 Feature 3: Security, performance, or user experience feature",
+    "🚀 Feature 4: Additional functionality that makes your project stand out",
+    "📊 Feature 5: Analytics, monitoring, or data-related features",
+    "🎨 Feature 6: UI/UX improvements or design features"
+  ],
+  "challenges": [
+    "🔧 Technical Challenge: Describe a complex technical problem you solved",
+    "📈 Scalability Challenge: How you handled growth or performance issues",
+    "🔐 Security Challenge: Security considerations and implementations",
+    "⏰ Time Constraint: How you managed deadlines or resource limitations",
+    "🤝 Integration Challenge: Third-party APIs or system integrations"
+  ],
+  "learnings": [
+    "💡 Technical Learning: New technology, framework, or programming concept mastered",
+    "🏗️ Architecture Learning: System design or architectural patterns learned",
+    "🔄 Process Learning: Development methodology or workflow improvement",
+    "🎯 Domain Learning: Business domain or industry knowledge gained",
+    "🤝 Soft Skills: Communication, teamwork, or project management skills"
+  ]
+}

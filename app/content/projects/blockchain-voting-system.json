@@ -1,8 +1,0 @@
-{
-  "title": "Blockchain Voting System",
-  "description": "Decentralized voting platform built on Ethereum ensuring transparency and immutability of election results with zero-knowledge proof verification.",
-  "tech": ["Solidity", "React", "IPFS", "Metamask"],
-  "github": "https://github.com",
-  "live": "https://blockchain-vote-demo.com",
-  "impact": "Tested with 1000+ concurrent voters"
-}

@@ -1,8 +1,0 @@
-{
-  "title": "AI Content Generator",
-  "description": "Large language model fine-tuned for technical writing, capable of generating documentation, code comments, and technical articles with high accuracy.",
-  "tech": ["Python", "Transformers", "PyTorch", "FastAPI"],
-  "github": "https://github.com",
-  "live": "https://ai-content-writer.com",
-  "impact": "Reduced documentation time by 60%"
-}

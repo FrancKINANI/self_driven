@@ -5,10 +5,12 @@ A modern, dynamic portfolio website for an anonymous tech creator specializing i
 ## 🚀 Features
 
 ### ✨ Dynamic Content Management
-- **JSON-based content system** - Add new blogs and projects by simply adding JSON files
+- **File-based content system** - Add new blogs (Markdown) and projects (JSON) by simply adding files
 - **Automatic content loading** - No need to modify code for new content
+- **Dynamic routing** - URLs are automatically generated from filenames
 - **Content validation** - Built-in TypeScript schemas ensure data integrity
 - **Featured content** - Mark projects and blogs as featured for homepage display
+- **No static export required** - Content is loaded dynamically at runtime
 
 ### 🔒 Security & Performance
 - **Rate limiting** - Protects against abuse and spam
@@ -28,7 +30,7 @@ A modern, dynamic portfolio website for an anonymous tech creator specializing i
 - **Loading states** - Elegant loading indicators and error handling
 
 ### ⚡ Performance Optimized
-- **Static export** - Ultra-fast loading with static generation
+- **Dynamic content loading** - Fast server-side rendering with automatic caching
 - **Image optimization** - WebP/AVIF support with responsive images
 - **Code splitting** - Optimized bundle sizes
 - **Caching strategies** - Smart caching for better performance
@@ -38,8 +40,8 @@ A modern, dynamic portfolio website for an anonymous tech creator specializing i
 - **Framework**: Next.js 14 with App Router
 - **Language**: TypeScript
 - **Styling**: Tailwind CSS
-- **Content**: JSON-based with markdown support
-- **Deployment**: Static export (Vercel, Netlify, GitHub Pages compatible)
+- **Content**: File-based system with Markdown (blogs) and JSON (projects)
+- **Deployment**: Server-side rendering (Vercel, Netlify compatible)
 - **Icons**: Heroicons and custom SVGs
 
 ## 📁 Project Structure
@@ -53,8 +55,8 @@ A modern, dynamic portfolio website for an anonymous tech creator specializing i
 ├── components/            # Reusable UI components
 │   └── ui/               # Base UI components
 ├── content/              # Content management
-│   ├── blog/            # Blog posts (markdown/JSON)
-│   └── projects/        # Project data (JSON)
+│   ├── blog/            # Blog posts (Markdown files)
+│   └── projects/        # Project data (JSON files)
 ├── lib/                 # Utilities and configurations
 │   ├── types.ts         # TypeScript definitions
 │   ├── content-manager.ts # Content management system
@@ -95,13 +97,23 @@ A modern, dynamic portfolio website for an anonymous tech creator specializing i
 npm run build
 ```
 
-This creates a static export in the `out/` directory that can be deployed to any static hosting service.
+This creates an optimized production build that can be deployed to any hosting service that supports Node.js.
 
-## 📝 Adding Content
+## 📝 Content Management System
+
+The project uses a **dynamic file-based content system** that automatically loads content from the `content/` directory. Simply add files to the appropriate folders and they become immediately accessible via URLs.
+
+### How It Works
+
+- **Blog Posts**: Add `.md` files to `content/blog/` → Accessible at `/blog/filename`
+- **Projects**: Add `.json` files to `content/projects/` → Accessible at `/projects/filename`
+- **Dynamic Loading**: Content is loaded at runtime using the content loader functions
+- **Automatic 404**: Non-existent content automatically shows the 404 page
+- **No Code Changes**: Add content without touching any code
 
 ### Adding a New Project
 
-Create a new JSON file in `content/projects/`:
+Create a new JSON file in `content/projects/` (e.g., `my-awesome-project.json`):
 
 ```json
 {
@@ -135,7 +147,7 @@ Create a new JSON file in `content/projects/`:
 
 ### Adding a New Blog Post
 
-Create a new markdown file in `content/blog/`:
+Create a new Markdown file in `content/blog/` (e.g., `my-new-post.md`):
 
 ```markdown
 ---
@@ -145,10 +157,32 @@ tags: ["AI", "Learning"]
 category: "Technical"
 featured: false
 published: true
+description: "Brief description for SEO and previews"
+image: "https://example.com/image.jpg"
+readTime: "5 min read"
 ---
 
-Your blog post content here...
+# Your Blog Post Title
+
+Your blog post content here using **Markdown** formatting.
+
+## Subheading
+
+- Bullet points
+- Are supported
+- Along with other Markdown features
+
+### Code Examples
+
+```python
+def hello_world():
+    print("Hello, World!")
 ```
+
+The content supports full Markdown syntax and will be automatically parsed and styled.
+```
+
+**The URL will be**: `/blog/my-new-post`
 
 ## 🎨 Customization
 
@@ -200,14 +234,14 @@ export const featureFlags = {
 
 ## 🚀 Deployment
 
-### Static Hosting (Recommended)
+### Server-Side Rendering (Recommended)
 
-The project is configured for static export and can be deployed to:
+The project uses dynamic content loading and can be deployed to:
 
-- **Vercel**: Connect your GitHub repo for automatic deployments
-- **Netlify**: Drag and drop the `out/` folder or connect via Git
-- **GitHub Pages**: Use GitHub Actions for automatic deployment
-- **Any CDN**: Upload the `out/` folder contents
+- **Vercel**: Connect your GitHub repo for automatic deployments (recommended)
+- **Netlify**: Connect via Git for automatic deployments
+- **Railway**: Deploy with automatic builds
+- **Any Node.js hosting**: Upload and run with `npm start`
 
 ### Vercel Deployment
 
@@ -219,7 +253,8 @@ The project is configured for static export and can be deployed to:
 
 ```bash
 npm run build
-# Upload the 'out' directory to your hosting provider
+npm start
+# Or deploy the built application to your hosting provider
 ```
 
 ## 🔒 Security Features

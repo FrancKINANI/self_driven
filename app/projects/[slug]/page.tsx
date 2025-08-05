@@ -1,16 +1,17 @@
 import ProjectDetail from './ProjectDetail';
-import fs from 'fs';
-import path from 'path';
 
 export async function generateStaticParams() {
-  const projectsDir = path.join(process.cwd(), 'content/projects');
-  const files = fs.readdirSync(projectsDir);
-  
-  return files
-    .filter((file) => file.endsWith('.json'))
-    .map((file) => ({
-      slug: file.replace(/\.json$/, ''),
-    }));
+  // For static export, we'll define the known project slugs
+  return [
+    { slug: 'neural-trading-bot' },
+    { slug: 'ai-content-generator' },
+    { slug: 'blockchain-voting-system' },
+    { slug: 'autonomous-drone-swarm' },
+    { slug: 'autonomous-robot' },
+    { slug: 'computer-vision-surveillance' },
+    { slug: 'defi-yield-optimizer' },
+    { slug: 'smart-home-automation' },
+  ];
 }
 
 export default function ProjectPage({ params }: { params: { slug: string } }) {

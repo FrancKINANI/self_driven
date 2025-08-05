@@ -20,7 +20,6 @@ A modern, dynamic portfolio website for an anonymous tech creator specializing i
 - **Responsive layout** - Optimized for all screen sizes
 - **Touch-friendly** - Mobile gestures and interactions
 - **Progressive Web App ready** - Can be installed on mobile devices
-- **Dark/Light theme** - Automatic theme detection with manual toggle
 
 ### 🎨 Modern UI/UX
 - **Smooth animations** - Micro-interactions and page transitions

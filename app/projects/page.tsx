@@ -19,95 +19,24 @@ export default function ProjectsPage() {
   useEffect(() => {
     const fetchProjects = async () => {
       try {
-        // For static export, we'll use fallback data
-        // In production, you'd load from your content management system
-        const fallbackProjects: Project[] = [
-          {
-            id: 'neural-trading-bot',
-            slug: 'neural-trading-bot',
-            title: 'Neural Trading Bot',
-            description: 'An AI-powered cryptocurrency trading bot using deep reinforcement learning to analyze market patterns and execute trades with 73% accuracy rate.',
-            date: '2024-01-10',
-            tags: ['AI', 'Trading', 'Machine Learning', 'Cryptocurrency'],
-            tech: ['Python', 'TensorFlow', 'Binance API', 'Docker', 'Redis', 'PostgreSQL'],
-            github: 'https://github.com/selfdriven/neural-trading-bot',
-            live: 'https://trading-bot-demo.com',
-            impact: 'Generated 24% ROI over 6 months',
-            status: 'completed',
-            category: 'AI/ML',
-            featured: true,
-            published: true,
-            image: 'https://readdy.ai/api/search-image?query=Advanced%20AI%20trading%20bot%20interface%20with%20cryptocurrency%20charts%2C%20neural%20network%20visualizations%2C%20and%20real-time%20market%20data%20displays%20in%20dark%20blue%20theme%20with%20glowing%20orange%20accents%2C%20futuristic%20financial%20dashboard&width=600&height=400&seq=trading-bot&orientation=landscape'
-          },
-          {
-            id: 'autonomous-drone-swarm',
-            slug: 'autonomous-drone-swarm',
-            title: 'Autonomous Drone Swarm',
-            description: 'Multi-agent robotics system where drones collaborate to map unknown environments using distributed SLAM algorithms and edge computing.',
-            date: '2024-02-15',
-            tags: ['Robotics', 'AI', 'Computer Vision', 'Distributed Systems'],
-            tech: ['ROS2', 'C++', 'OpenCV', 'Raspberry Pi', 'SLAM', 'ArduPilot'],
-            github: 'https://github.com/selfdriven/drone-swarm',
-            live: 'https://drone-swarm-simulator.com',
-            impact: 'Successfully mapped 500m² warehouse in 12 minutes',
-            status: 'completed',
-            category: 'Robotics',
-            featured: true,
-            published: true,
-            image: 'https://readdy.ai/api/search-image?query=Autonomous%20drone%20swarm%20flying%20in%20formation%20with%20advanced%20sensors%20and%20cameras%2C%20high-tech%20robotics%20laboratory%20environment%20with%20multiple%20drones%2C%20futuristic%20warehouse%20mapping%20system%20with%20orange%20LED%20indicators&width=600&height=400&seq=drone-swarm&orientation=landscape'
-          },
-          {
-            id: 'defi-yield-optimizer',
-            slug: 'defi-yield-optimizer',
-            title: 'DeFi Yield Optimizer',
-            description: 'Smart contract system that automatically optimizes yield farming strategies across multiple protocols, reducing gas costs by 40% through batched transactions.',
-            date: '2024-03-01',
-            tags: ['Blockchain', 'DeFi', 'Smart Contracts', 'Web3'],
-            tech: ['Solidity', 'Web3.js', 'Hardhat', 'React', 'Ethers.js'],
-            github: 'https://github.com/selfdriven/defi-optimizer',
-            live: 'https://defi-optimizer-app.com',
-            impact: 'Managed $50K TVL with 18% APY',
-            status: 'completed',
-            category: 'Blockchain',
-            featured: true,
-            published: true,
-            image: 'https://readdy.ai/api/search-image?query=DeFi%20yield%20farming%20dashboard%20with%20smart%20contracts%20visualization%2C%20blockchain%20nodes%2C%20and%20cryptocurrency%20tokens%20flowing%20through%20decentralized%20networks%2C%20dark%20interface%20with%20orange%20highlights%20and%20geometric%20patterns&width=600&height=400&seq=defi-optimizer&orientation=landscape'
-          },
-          {
-            id: 'computer-vision-surveillance',
-            slug: 'computer-vision-surveillance',
-            title: 'Computer Vision Surveillance',
-            description: 'Real-time object detection and tracking system using YOLO v8 for security applications, capable of identifying and tracking multiple objects simultaneously.',
-            date: '2024-01-20',
-            tags: ['Computer Vision', 'AI', 'Security', 'Real-time'],
-            tech: ['Python', 'OpenCV', 'YOLO', 'FastAPI', 'WebRTC'],
-            github: 'https://github.com/selfdriven/cv-surveillance',
-            live: 'https://cv-surveillance-demo.com',
-            impact: '99.2% accuracy in object detection',
-            status: 'completed',
-            category: 'AI/ML',
-            featured: false,
-            published: true,
-            image: 'https://readdy.ai/api/search-image?query=Computer%20vision%20surveillance%20system%20with%20multiple%20camera%20feeds%2C%20object%20detection%20bounding%20boxes%2C%20real-time%20tracking%20interface%2C%20security%20monitoring%20dashboard%20with%20AI%20analysis%20in%20dark%20theme%20with%20orange%20accents&width=600&height=400&seq=surveillance-system&orientation=landscape'
-          },
-          {
-            id: 'blockchain-voting-system',
-            slug: 'blockchain-voting-system',
-            title: 'Blockchain Voting System',
-            description: 'Decentralized voting platform built on Ethereum ensuring transparency and immutability of election results with zero-knowledge proof verification.',
-            date: '2024-02-01',
-            tags: ['Blockchain', 'Voting', 'Democracy', 'Zero-Knowledge'],
-            tech: ['Solidity', 'React', 'IPFS', 'Metamask', 'zk-SNARKs'],
-            github: 'https://github.com/selfdriven/blockchain-voting',
-            live: 'https://blockchain-vote-demo.com',
-            impact: 'Tested with 1000+ concurrent voters',
-            status: 'completed',
-            category: 'Blockchain',
-            featured: false,
-            published: true,
-            image: 'https://readdy.ai/api/search-image?query=Blockchain%20voting%20system%20interface%20with%20digital%20ballots%2C%20encrypted%20votes%2C%20smart%20contract%20verification%2C%20democratic%20technology%20platform%20with%20secure%20voting%20mechanisms%20in%20cyberpunk%20style&width=600&height=400&seq=voting-blockchain&orientation=landscape'
-          }
+        // For static export, we'll load from our JSON files
+        const projectsData = [
+          await import('../../content/projects/neural-trading-bot.json').then(m => m.default),
+          await import('../../content/projects/ai-content-generator.json').then(m => m.default),
+          await import('../../content/projects/blockchain-voting-system.json').then(m => m.default),
+          await import('../../content/projects/autonomous-drone-swarm.json').then(m => m.default),
+          await import('../../content/projects/sample-project.json').then(m => m.default),
+          await import('../../content/projects/computer-vision-surveillance.json').then(m => m.default),
+          await import('../../content/projects/defi-yield-optimizer.json').then(m => m.default),
+          await import('../../content/projects/smart-home-automation.json').then(m => m.default),
         ];
+
+        const fallbackProjects: Project[] = projectsData.map(project => ({
+          ...project,
+          // Ensure required fields are present
+          slug: project.slug || project.id,
+          published: project.published !== false,
+        }));
 
         setProjects(fallbackProjects);
         setFilteredProjects(fallbackProjects);

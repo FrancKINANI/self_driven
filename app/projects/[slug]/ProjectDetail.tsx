@@ -1,68 +1,16 @@
-'use client';
-
 import Link from 'next/link';
 import Image from 'next/image';
-import { useState, useEffect } from 'react';
 import { notFound } from 'next/navigation';
+import { getProject } from '@/lib/content-loader';
 import { Project } from '@/lib/types';
 
 interface ProjectDetailProps {
   slug: string;
 }
 
-export default function ProjectDetail({ slug }: ProjectDetailProps) {
-  const [project, setProject] = useState<Project | null>(null);
-  const [loading, setLoading] = useState(true);
-
-  useEffect(() => {
-    const loadProject = async () => {
-      try {
-        // For static export, we'll use fallback data that matches our JSON files
-        // In production, you'd import the content directly or use a content management system
-        const projectsData: { [key: string]: Project } = {
-          'neural-trading-bot': await import('../../../content/projects/neural-trading-bot.json').then(m => m.default),
-          'ai-content-generator': await import('../../../content/projects/ai-content-generator.json').then(m => m.default),
-          'blockchain-voting-system': await import('../../../content/projects/blockchain-voting-system.json').then(m => m.default),
-          'autonomous-drone-swarm': await import('../../../content/projects/autonomous-drone-swarm.json').then(m => m.default),
-          'autonomous-robot': await import('../../../content/projects/sample-project.json').then(m => m.default),
-          'computer-vision-surveillance': await import('../../../content/projects/computer-vision-surveillance.json').then(m => m.default),
-          'defi-yield-optimizer': await import('../../../content/projects/defi-yield-optimizer.json').then(m => m.default),
-          'smart-home-automation': await import('../../../content/projects/smart-home-automation.json').then(m => m.default),
-        };
-
-        const projectData = projectsData[slug];
-        if (!projectData) {
-          throw new Error('Project not found');
-        }
-
-        // Ensure slug and id are set
-        projectData.slug = projectData.slug || slug;
-        projectData.id = projectData.id || slug;
-
-        setProject(projectData);
-      } catch (error) {
-        console.error('Error loading project:', error);
-        notFound();
-      } finally {
-        setLoading(false);
-      }
-    };
-
-    loadProject();
-  }, [slug]);
-
-  if (loading) {
-    return (
-      <div className="pt-24 pb-16 px-6 bg-gray-900 min-h-screen">
-        <div className="container mx-auto max-w-4xl">
-          <div className="text-center">
-            <div className="animate-spin rounded-full h-12 w-12 border-b-2 border-orange-400 mx-auto mb-4"></div>
-            <p className="text-gray-400">Loading project...</p>
-          </div>
-        </div>
-      </div>
-    );
-  }
+export default async function ProjectDetail({ slug }: ProjectDetailProps) {
+  // Load the project from JSON file
+  const project = await getProject(slug);
 
   if (!project) {
     notFound();

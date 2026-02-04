@@ -353,16 +353,3 @@ There are no automated tests included by default. Recommended steps:
 This project is licensed under MIT. See the LICENSE file in the repository.
 
 ---
-
-## Final Tips
-
-- Keep posts and projects small and focused — the site is designed for clear technical storytelling.
-- Use the templates — they include recommended metadata for SEO and consistent rendering.
-- If you need to integrate analytics or comments, prefer privacy-friendly and self-hosted solutions and update CSP accordingly.
-
-If you'd like, I can:
-- Convert the blog template into a shorter quick-start checklist file.
-- Add sample unit tests for content-manager functions.
-- Produce a small script to pre-render content into static pages for static export builds.
-
-Happy building! 🚀

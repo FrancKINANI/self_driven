@@ -2,6 +2,19 @@
 
 A modern, dynamic portfolio website for an anonymous tech creator specializing in AI, robotics, and blockchain projects. Built with Next.js, TypeScript, and Tailwind CSS.
 
+## 📌 Table of Contents
+
+- [Overview](#-overview)
+- [Project Structure](#-project-structure)
+- [Tech Stack](#-tech-stack)
+- [Getting Started](#-getting-started)
+- [Configuration](#-configuration)
+- [Content Management](#-content-management)
+- [Security & Performance](#-security--performance)
+- [Deployment](#-deployment)
+- [Troubleshooting](#-troubleshooting)
+- [License](#-license)
+
 ## 🚀 Features
 
 ### ✨ Dynamic Content Management
@@ -34,6 +47,10 @@ A modern, dynamic portfolio website for an anonymous tech creator specializing i
 - **Image optimization** - WebP/AVIF support with responsive images
 - **Code splitting** - Optimized bundle sizes
 - **Caching strategies** - Smart caching for better performance
+
+## ✨ Overview
+
+This portfolio is built around a **file-based content system** that loads blog posts and project entries at runtime. You can publish new content by dropping files into `content/blog/` or `content/projects/` without touching application code. The site uses the Next.js App Router for routing and SSR, with Tailwind CSS for styling and a middleware layer to apply security headers and rate limiting.
 
 ## 🛠️ Tech Stack
 
@@ -232,7 +249,25 @@ export const featureFlags = {
 };
 ```
 
+## 🗂️ Content Management
+
+Content lives in the `content/` directory:
+
+- **Blog posts** → `content/blog/*.md`
+- **Projects** → `content/projects/*.json`
+
+Each file is validated against a TypeScript schema. If a file is invalid or `published: false`, it will not appear in listings. For full examples and best practices, read [CONTENT_GUIDE.md](CONTENT_GUIDE.md).
+
+## 🔒 Security & Performance
+
+- **Security headers & CSP** are set in `middleware.ts` for every request.
+- **Rate limiting** helps protect API routes and pages.
+- **Caching** is configured for static assets and disabled for API routes.
+- **Image optimization** uses Next.js built-in support.
+
 ## 🚀 Deployment
+
+For a full production guide (Vercel, Netlify, Railway, and self-hosted Node), see [PRODUCTION.md](PRODUCTION.md).
 
 ### Server-Side Rendering (Recommended)
 
@@ -279,6 +314,14 @@ npm start
 3. Commit your changes (`git commit -m 'Add amazing feature'`)
 4. Push to the branch (`git push origin feature/amazing-feature`)
 5. Open a Pull Request
+
+## 🧰 Troubleshooting
+
+Common issues:
+
+- **Fonts failing during build**: ensure network access if using external resources, or rely on local font fallbacks defined in `app/globals.css`.
+- **ESLint prompt during CI**: run `npm run lint` in a configured environment or set up ESLint manually if first run.
+- **Content not showing**: confirm `published: true` and validate JSON/Markdown front matter.
 
 ## 📄 License
 

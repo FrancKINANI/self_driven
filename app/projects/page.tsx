@@ -21,7 +21,7 @@ export default async function ProjectsPage() {
             <ContentCard
               key={project.id}
               content={project}
-              type="projects"
+              type="project"
             />
           ))}
         </div>

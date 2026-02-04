@@ -2,6 +2,7 @@ import { NextResponse } from 'next/server';
 import type { NextRequest } from 'next/server';
 
 // Security headers configuration
+const isProduction = process.env.NODE_ENV === 'production';
 const securityHeaders = {
   // Prevent XSS attacks
   'X-XSS-Protection': '1; mode=block',
@@ -11,16 +12,20 @@ const securityHeaders = {
   
   // Prevent clickjacking
   'X-Frame-Options': 'DENY',
+
+  // Cross-origin isolation controls
+  'Cross-Origin-Opener-Policy': 'same-origin',
+  'Cross-Origin-Resource-Policy': 'same-site',
   
   // Referrer policy
-  'Referrer-Policy': 'origin-when-cross-origin',
+  'Referrer-Policy': 'strict-origin-when-cross-origin',
   
   // Content Security Policy
   'Content-Security-Policy': [
     "default-src 'self'",
-    "script-src 'self' 'unsafe-eval' 'unsafe-inline'", // Allow Next.js scripts
-    "style-src 'self' 'unsafe-inline' fonts.googleapis.com",
-    "font-src 'self' fonts.gstatic.com",
+    `script-src 'self' 'unsafe-inline'${isProduction ? '' : " 'unsafe-eval'"}`, // Next.js scripts
+    "style-src 'self' 'unsafe-inline' https://cdnjs.cloudflare.com",
+    "font-src 'self' https://cdnjs.cloudflare.com data:",
     "img-src 'self' data: https: blob:",
     "connect-src 'self' https:",
     "frame-src 'none'",
@@ -36,11 +41,12 @@ const securityHeaders = {
     'camera=()',
     'microphone=()',
     'geolocation=()',
-    'interest-cohort=()'
+    'interest-cohort=()',
+    'payment=()'
   ].join(', '),
   
   // Strict Transport Security (only in production)
-  ...(process.env.NODE_ENV === 'production' && {
+  ...(isProduction && {
     'Strict-Transport-Security': 'max-age=31536000; includeSubDomains; preload'
   })
 };
@@ -58,7 +64,7 @@ const rateLimitStore = new Map<string, { count: number; resetTime: number }>();
 
 function getRateLimitKey(request: NextRequest): string {
   const forwarded = request.headers.get('x-forwarded-for');
-  const ip = forwarded ? forwarded.split(',')[0] : 'unknown';
+  const ip = request.ip ?? (forwarded ? forwarded.split(',')[0].trim() : 'unknown');
   return ip;
 }
 
@@ -127,30 +133,32 @@ function isSuspiciousRequest(request: NextRequest): boolean {
   return suspiciousPatterns.some(pattern => pattern.test(fullUrl));
 }
 
-export function middleware(request: NextRequest) {
-  const response = NextResponse.next();
-  const userAgent = request.headers.get('user-agent') || '';
-  
-  // Apply security headers
+function applySecurityHeaders(response: NextResponse): NextResponse {
   Object.entries(securityHeaders).forEach(([key, value]) => {
     response.headers.set(key, value);
   });
+  return response;
+}
+
+export function middleware(request: NextRequest) {
+  const response = applySecurityHeaders(NextResponse.next());
+  const userAgent = request.headers.get('user-agent') || '';
   
   // Block suspicious requests
   if (isSuspiciousRequest(request)) {
     console.warn(`Blocked suspicious request: ${request.nextUrl.toString()}`);
-    return new NextResponse('Forbidden', { status: 403 });
+    return applySecurityHeaders(new NextResponse('Forbidden', { status: 403 }));
   }
   
   // Rate limiting
   if (isRateLimited(request)) {
     console.warn(`Rate limit exceeded for IP: ${getRateLimitKey(request)}`);
-    return new NextResponse('Too Many Requests', { 
+    return applySecurityHeaders(new NextResponse('Too Many Requests', { 
       status: 429,
       headers: {
         'Retry-After': '900' // 15 minutes
       }
-    });
+    }));
   }
   
   // Bot detection and handling
@@ -175,7 +183,7 @@ export function middleware(request: NextRequest) {
     if (!isLegitimateBot) {
       // Block unknown bots from API routes
       if (request.nextUrl.pathname.startsWith('/api/')) {
-        return new NextResponse('Forbidden', { status: 403 });
+        return applySecurityHeaders(new NextResponse('Forbidden', { status: 403 }));
       }
     }
     

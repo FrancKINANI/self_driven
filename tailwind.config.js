@@ -1,9 +1,15 @@
 /** @type {import('tailwindcss').Config} */
 module.exports = {
-  content: ["./{app,components,libs,pages,hooks}/**/*.{html,js,ts,jsx,tsx}"],
+  content: ["./{app,components,lib,pages,hooks}/**/*.{html,js,ts,jsx,tsx}"],
   theme: {
-    extend: {},
+    extend: {
+      fontFamily: {
+        pacifico: ["var(--font-pacifico)", "cursive"],
+        courgette: ["var(--font-courgette)", "cursive"],
+        heading: ["var(--font-pacifico)", "cursive"],
+        body: ["var(--font-courgette)", "cursive"],
+      },
+    },
   },
   plugins: [],
 }
-

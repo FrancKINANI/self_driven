@@ -316,10 +316,3 @@ When adding content:
 ## License
 
 This project is provided under the MIT License. See LICENSE in repository.
-
----
-
-If you want, I can:
-- Add a short automation script to pre-render content for static export.
-- Add example unit tests for lib/content-manager.ts.
-- Create a sample GitHub Actions workflow for CI builds.

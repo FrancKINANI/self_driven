@@ -1,3 +1,67 @@
+# SelfDriven.ai Portfolio
+
+A modern, dynamic portfolio website for an anonymous tech creator specializing in AI, robotics, and blockchain projects. Built with Next.js, TypeScript, and Tailwind CSS.
+
+## 📌 Table of Contents
+
+- [Overview](#-overview)
+- [Project Structure](#-project-structure)
+- [Tech Stack](#-tech-stack)
+- [Getting Started](#-getting-started)
+- [Configuration](#-configuration)
+- [Content Management](#-content-management)
+- [Security & Performance](#-security--performance)
+- [Deployment](#-deployment)
+- [Troubleshooting](#-troubleshooting)
+- [License](#-license)
+
+## 🚀 Features
+
+### ✨ Dynamic Content Management
+- **File-based content system** - Add new blogs (Markdown) and projects (JSON) by simply adding files
+- **Automatic content loading** - No need to modify code for new content
+- **Dynamic routing** - URLs are automatically generated from filenames
+- **Content validation** - Built-in TypeScript schemas ensure data integrity
+- **Featured content** - Mark projects and blogs as featured for homepage display
+- **No static export required** - Content is loaded dynamically at runtime
+
+### 🔒 Security & Performance
+- **Rate limiting** - Protects against abuse and spam
+- **Security headers** - XSS protection, CSRF prevention, content security policy
+- **Input sanitization** - All user inputs are validated and sanitized
+- **Bot detection** - Intelligent bot filtering with legitimate bot allowlisting
+
+### 📱 Mobile-First Design
+- **Responsive layout** - Optimized for all screen sizes
+- **Touch-friendly** - Mobile gestures and interactions
+- **Progressive Web App ready** - Can be installed on mobile devices
+
+### 🎨 Modern UI/UX
+- **Smooth animations** - Micro-interactions and page transitions
+- **Search functionality** - Find content quickly (coming soon for static export)
+- **Content filtering** - Filter projects by category, status, and tags
+- **Loading states** - Elegant loading indicators and error handling
+
+### ⚡ Performance Optimized
+- **Dynamic content loading** - Fast server-side rendering with automatic caching
+- **Image optimization** - WebP/AVIF support with responsive images
+- **Code splitting** - Optimized bundle sizes
+- **Caching strategies** - Smart caching for better performance
+
+## ✨ Overview
+
+This portfolio is built around a **file-based content system** that loads blog posts and project entries at runtime. You can publish new content by dropping files into `content/blog/` or `content/projects/` without touching application code. The site uses the Next.js App Router for routing and SSR, with Tailwind CSS for styling and a middleware layer to apply security headers and rate limiting.
+
+## 🛠️ Tech Stack
+
+- **Framework**: Next.js 14 with App Router
+- **Language**: TypeScript
+- **Styling**: Tailwind CSS
+- **Content**: File-based system with Markdown (blogs) and JSON (projects)
+- **Deployment**: Server-side rendering (Vercel, Netlify compatible)
+- **Icons**: Heroicons and custom SVGs
+
+## 📁 Project Structure
 # SelfDriven.ai — Portfolio (improved documentation)
 
 A modern, dynamic portfolio website for an anonymous tech creator specializing in AI, robotics, and blockchain projects. Built with Next.js (App Router), TypeScript and Tailwind CSS. This document focuses on practical, copy-paste-ready guidance for running the site and authoring content.
@@ -252,6 +316,27 @@ Tailwind:
 - Customize `tailwind.config.js` and `app/globals.css`.
 - The project includes Google fonts via `next/font/google` in `app/layout.tsx`.
 
+## 🗂️ Content Management
+
+Content lives in the `content/` directory:
+
+- **Blog posts** → `content/blog/*.md`
+- **Projects** → `content/projects/*.json`
+
+Each file is validated against a TypeScript schema. If a file is invalid or `published: false`, it will not appear in listings. For full examples and best practices, read [CONTENT_GUIDE.md](CONTENT_GUIDE.md).
+
+## 🔒 Security & Performance
+
+- **Security headers & CSP** are set in `middleware.ts` for every request.
+- **Rate limiting** helps protect API routes and pages.
+- **Caching** is configured for static assets and disabled for API routes.
+- **Image optimization** uses Next.js built-in support.
+
+## 🚀 Deployment
+
+For a full production guide (Vercel, Netlify, Railway, and self-hosted Node), see [PRODUCTION.md](PRODUCTION.md).
+
+### Server-Side Rendering (Recommended)
 Next.js:
 - `next.config.mjs` currently sets `trailingSlash: true` and `unoptimized` images for static export compatibility.
 - For SSR deployments (Vercel, Netlify, Railway), you can enable image optimization by adjusting `images.unoptimized`.
@@ -307,6 +392,15 @@ Linting & types:
 
 ---
 
+## 🧰 Troubleshooting
+
+Common issues:
+
+- **Fonts failing during build**: ensure network access if using external resources, or rely on local font fallbacks defined in `app/globals.css`.
+- **ESLint prompt during CI**: run `npm run lint` in a configured environment or set up ESLint manually if first run.
+- **Content not showing**: confirm `published: true` and validate JSON/Markdown front matter.
+
+## 📄 License
 ## Contributing
 
 1. Fork the repo

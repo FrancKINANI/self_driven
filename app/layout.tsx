@@ -1,23 +1,5 @@
 import type { Metadata } from "next";
-import { Courgette, Pacifico } from "next/font/google";
 import "./globals.css";
-
-const pacifico = Pacifico({
-  weight: '400',
-  subsets: ['latin'],
-  display: 'swap',
-  variable: '--font-pacifico',
-})
-
-
-const courgette = Courgette({
-  weight: '400',
-  subsets: ['latin'],
-  display: 'swap',
-  variable: '--font-courgette',
-});
-
-
 
 export const metadata: Metadata = {
   title: "Readdy Site",
@@ -32,7 +14,7 @@ export default function RootLayout({
   return (
     <html lang="en" suppressHydrationWarning={true}>
       <body
-        className={`${courgette.variable} ${pacifico.variable} antialiased`}
+        className="font-body antialiased"
       >
         {children}
       </body>

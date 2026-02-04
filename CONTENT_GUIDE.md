@@ -8,6 +8,7 @@ This guide explains how to add and manage content in your SelfDriven.ai portfoli
 2. **Projects**: Add `.json` files to `content/projects/`
 3. **URLs**: Filenames become URLs (e.g., `my-post.md` → `/blog/my-post`)
 4. **Live Updates**: Content is loaded dynamically - no code changes needed!
+5. **Preview locally**: `npm run dev` → open [http://localhost:3000](http://localhost:3000)
 
 ## 📚 Blog Posts
 
@@ -16,7 +17,9 @@ This guide explains how to add and manage content in your SelfDriven.ai portfoli
 1. Create a new `.md` file in `content/blog/`
 2. Add front matter (metadata) at the top
 3. Write your content using Markdown
-4. Save the file - it's immediately live!
+4. Save the file
+5. Run `npm run dev` to preview locally
+6. Commit and push to publish (if deploying via Git)
 
 ### Front Matter Fields
 
@@ -79,7 +82,9 @@ After 6 months of testing...
 1. Create a new `.json` file in `content/projects/`
 2. Use the template structure below
 3. Fill in your project details
-4. Save the file - it's immediately accessible!
+4. Save the file
+5. Run `npm run dev` to preview locally
+6. Commit and push to publish (if deploying via Git)
 
 ### Project JSON Structure
 
@@ -176,6 +181,18 @@ After 6 months of testing...
 - TypeScript schemas ensure data integrity
 - Invalid content is handled gracefully
 
+### Images & Assets
+
+- **External images**: use full URLs (`https://...`)
+- **Local images**: place them in `public/images/` and reference as `/images/...`
+- **Recommended sizes**: 1200–1920px wide for hero images
+
+### SEO & Metadata Tips
+
+- Keep titles descriptive and unique.
+- Add a `description` for blog and project previews.
+- Use relevant `tags` and `category` values for filtering.
+
 ### Featured Content
 
 - Set `featured: true` to display on homepage
@@ -201,6 +218,7 @@ After 6 months of testing...
 1. Check file was saved properly
 2. Refresh the browser
 3. Verify no syntax errors in front matter/JSON
+4. Ensure `published: true` is present or omit it (default is true)
 
 ## 📁 File Organization
 

@@ -7,7 +7,7 @@ on:
     branches: [main]
 
 permissions:
-  contents: read
+  contents: write
   pages: write
   id-token: write
 
@@ -31,10 +31,19 @@ jobs:
       - name: Build application
         run: npm run build
 
-      - name: Deploy to GitHub Pages
-        uses: peaceiris/actions-gh-pages@v4
-        with:
-          github_token: ${{ secrets.GITHUB_TOKEN }}
-          publish_dir: ./out
-          keep_files: true
-          remote_repo: https://x-access-token:${{ secrets.GITHUB_TOKEN }}@github.com/FrancKINANI/self_driven.git
+      - name: Copy build output to docs
+        run: |
+          mkdir -p docs
+          cp -r out/* docs/
+          touch docs/.nojekyll
+
+      - name: Commit and push docs
+        env:
+          GIT_AUTHOR_NAME: github-actions
+          GIT_AUTHOR_EMAIL: github-actions@github.com
+          GIT_COMMITTER_NAME: github-actions
+          GIT_COMMITTER_EMAIL: github-actions@github.com
+        run: |
+          git add docs/
+          git commit -m "Deploy to GitHub Pages: $(date)" || echo "No changes to commit"
+          git push origin main

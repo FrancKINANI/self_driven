@@ -37,3 +37,4 @@ jobs:
           github_token: ${{ secrets.GITHUB_TOKEN }}
           publish_dir: ./out
           keep_files: true
+          remote_repo: https://x-access-token:${{ secrets.GITHUB_TOKEN }}@github.com/FrancKINANI/self_driven.git

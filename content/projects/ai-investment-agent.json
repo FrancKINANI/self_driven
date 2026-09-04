@@ -1,0 +1,48 @@
+{
+  "id": "ai-investment-agent",
+  "slug": "ai-investment-agent",
+  "title": "Ledgerline — AI Investment Workspace",
+  "description": "A private, owner-controlled multi-agent investment research workspace: Mission Control, agent room, policy checks, paper portfolio, decision journal, and a fail-safe that never touches real capital.",
+  "date": "2026-08-24",
+  "tags": [
+    "AI Agents",
+    "Multi-agent",
+    "TypeScript",
+    "Finance",
+    "Privacy"
+  ],
+  "tech": [
+    "TypeScript",
+    "Next.js",
+    "Node.js",
+    "Drizzle ORM",
+    "PostgreSQL",
+    "pnpm",
+    "Docker"
+  ],
+  "github": "https://github.com/FrancKINANI/ai-investment-agent",
+  "impact": "Observability-before-authority design: research agents with a compile-time seal blocking any real-capital action",
+  "status": "in-progress",
+  "category": "AI/ML",
+  "featured": true,
+  "published": true,
+  "image": "/covers/ai-investment-agent.png",
+  "features": [
+    "Mission Control: research desk, current work, decisions, policy posture",
+    "Agent Room: focused conversations with specialist agents and scoped memory",
+    "Shared vs private memory with an audited promotion workflow",
+    "Decision journal, policy checks, and paper portfolio",
+    "Immutable owner activity trail",
+    "Compile-time execution seal — real-capital actions are unavailable by design"
+  ],
+  "challenges": [
+    "Designing memory so observability grows before authority",
+    "Keeping every agent output as research records, never execution",
+    "Enforcing ownership scoping server-side"
+  ],
+  "learnings": [
+    "Multi-agent system design with bounded, safe roles",
+    "Auditable memory architectures",
+    "Safe-by-construction financial tooling"
+  ]
+}

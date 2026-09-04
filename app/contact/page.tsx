@@ -1,8 +1,5 @@
 'use client';
 
-import { useState } from 'react';
-import Link from 'next/link';
-
 const collaborationTypes = [
 	{
 		title: 'Technical Collaboration',
@@ -11,7 +8,7 @@ const collaborationTypes = [
 	},
 	{
 		title: 'Mentorship & Learning',
-		description: 'Sharing knowledge with fellow autodidacts, discussing learning strategies',
+		description: 'Sharing knowledge with fellow self-taught builders, discussing learning strategies',
 		icon: 'ri-graduation-cap-line',
 	},
 	{
@@ -21,85 +18,26 @@ const collaborationTypes = [
 	},
 	{
 		title: 'Research Discussion',
-		description: 'Academic discussions about AI, robotics, or blockchain technologies',
+		description: 'Academic discussions about AI, edge computing, or robotics technologies',
 		icon: 'ri-search-line',
 	},
 ];
 
-const socialLinks = [
-	{
-		name: 'GitHub',
-		url: 'https://github.com',
-		icon: 'ri-github-line',
-		description: 'Open source contributions and project repositories',
-	},
-	{
-		name: 'LinkedIn',
-		url: 'https://linkedin.com',
-		icon: 'ri-linkedin-line',
-		description: 'Professional network and career discussions',
-	},
-	{
-		name: 'Dev.to',
-		url: 'https://dev.to',
-		icon: 'ri-code-line',
-		description: 'Technical articles and community engagement',
-	},
-	{
-		name: 'IndieHackers',
-		url: 'https://indiehackers.com',
-		icon: 'ri-lightbulb-line',
-		description: 'Startup journey and indie project updates',
-	},
-];
-
 export default function ContactPage() {
-	const [formData, setFormData] = useState({
-		name: '',
-		email: '',
-		subject: '',
-		message: '',
-		collaborationType: '',
-	});
-	const [isSubmitting, setIsSubmitting] = useState(false);
-	const [submitStatus, setSubmitStatus] = useState('');
-
-	const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
-		e.preventDefault();
-		setIsSubmitting(true);
-
-		setTimeout(() => {
-			setSubmitStatus('Message sent! I\'ll get back to you within 48 hours.');
-			setIsSubmitting(false);
-			setFormData({ name: '', email: '', subject: '', message: '', collaborationType: '' });
-		}, 1000);
-	};
-
-	const handleChange = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement>) => {
-		setFormData(prev => ({
-			...prev,
-			[e.target.name]: e.target.value,
-		}));
-	};
-
 	return (
-		<div className="pt-24 pb-16 px-6 bg-gray-900 min-h-screen">
+		<div className="min-h-screen px-6 pt-28 pb-16">
 			<div className="container mx-auto">
-				<div className="mb-8">
-					<Link
-						href="/"
-						className="inline-flex items-center text-orange-400 hover:text-orange-300 transition-colors cursor-pointer mb-6"
-					>
-						<i className="ri-arrow-left-line w-4 h-4 flex items-center justify-center mr-2"></i>
-						Retour à l'accueil
-					</Link>
-				</div>
-
 				<div className="text-center mb-16">
-					<h1 className="text-4xl md:text-6xl font-bold mb-6 text-white">Let's Connect</h1>
-					<p className="text-xl text-gray-400 max-w-3xl mx-auto">
+					<p className="fade-in-up mb-3 font-maple text-sm font-semibold uppercase tracking-[0.3em] text-orange-400">
+						say hi
+					</p>
+					<h1 className="fade-in-up text-4xl md:text-6xl font-extrabold tracking-tight mb-6" style={{ animationDelay: '80ms' }}>
+						Let's connect
+						<span className="text-gradient block">and build something.</span>
+					</h1>
+					<p className="fade-in-up text-xl text-gray-400 max-w-3xl mx-auto" style={{ animationDelay: '160ms' }}>
 						Always open to discussing innovative projects, sharing knowledge,
-						or collaborating on the next breakthrough in AI, robotics, or Web3.
+						or collaborating on the next breakthrough in AI, edge computing, or robotics.
 					</p>
 				</div>
 
@@ -119,149 +57,41 @@ export default function ContactPage() {
 								</div>
 							))}
 						</div>
-
-						<h2 className="text-3xl font-bold mb-8 text-orange-400">Find Me Online</h2>
-						<div className="grid sm:grid-cols-2 gap-4">
-							{socialLinks.map((link, index) => (
-								<a
-									key={index}
-									href={link.url}
-									className="flex items-center space-x-4 bg-gray-800/50 rounded-2xl p-4 hover:bg-gray-800/70 transition-colors cursor-pointer"
-								>
-									<div className="w-10 h-10 flex items-center justify-center bg-orange-500/20 rounded-lg">
-										<i className={`${link.icon} text-orange-400`}></i>
-									</div>
-									<div>
-										<h3 className="font-semibold text-white">{link.name}</h3>
-										<p className="text-sm text-gray-400">{link.description}</p>
-									</div>
-								</a>
-							))}
-						</div>
 					</div>
 
 					<div>
 						<div className="bg-gray-800/50 rounded-2xl p-8">
-							<h2 className="text-3xl font-bold mb-8 text-orange-400">Send a Message</h2>
-
-							<form id="contact-form" onSubmit={handleSubmit} className="space-y-6">
-								<div className="grid sm:grid-cols-2 gap-4">
-									<div>
-										<label htmlFor="name" className="block text-sm font-medium mb-2 text-white">Name</label>
-										<input
-											type="text"
-											id="name"
-											name="name"
-											value={formData.name}
-											onChange={handleChange}
-											required
-											className="w-full px-4 py-3 bg-gray-700 border border-gray-600 rounded-lg focus:border-orange-500 focus:outline-none transition-colors text-sm"
-											placeholder="Your name"
-										/>
-									</div>
-									<div>
-										<label htmlFor="email" className="block text-sm font-medium mb-2 text-white">Email</label>
-										<input
-											type="email"
-											id="email"
-											name="email"
-											value={formData.email}
-											onChange={handleChange}
-											required
-											className="w-full px-4 py-3 bg-gray-700 border border-gray-600 rounded-lg focus:border-orange-500 focus:outline-none transition-colors text-sm"
-											placeholder="your@email.com"
-										/>
-									</div>
-								</div>
-
-								<div>
-									<label htmlFor="collaborationType" className="block text-sm font-medium mb-2 text-white">Collaboration Type</label>
-									<select
-										id="collaborationType"
-										name="collaborationType"
-										value={formData.collaborationType}
-										onChange={handleChange}
-										className="w-full px-4 py-3 bg-gray-700 border border-gray-600 rounded-lg focus:border-orange-500 focus:outline-none transition-colors text-sm pr-8 text-white"
-									>
-										<option value="" className="text-white">Select collaboration type</option>
-										<option value="technical" className="text-white">Technical Collaboration</option>
-										<option value="mentorship" className="text-white">Mentorship & Learning</option>
-										<option value="project" className="text-white">Project Opportunities</option>
-										<option value="research" className="text-white">Research Discussion</option>
-										<option value="other" className="text-white">Other</option>
-									</select>
-								</div>
-
-								<div>
-									<label htmlFor="subject" className="block text-sm font-medium mb-2 text-white">Subject</label>
-									<input
-										type="text"
-										id="subject"
-										name="subject"
-										value={formData.subject}
-										onChange={handleChange}
-										required
-										className="w-full px-4 py-3 bg-gray-700 border border-gray-600 rounded-lg focus:border-orange-500 focus:outline-none transition-colors text-sm"
-										placeholder="What would you like to discuss?"
-									/>
-								</div>
-
-								<div>
-									<label htmlFor="message" className="block text-sm font-medium mb-2 text-white">Message</label>
-									<textarea
-										id="message"
-										name="message"
-										rows={6}
-										value={formData.message}
-										onChange={handleChange}
-										required
-										maxLength={500}
-										className="w-full px-4 py-3 bg-gray-700 border border-gray-600 rounded-lg focus:border-orange-500 focus:outline-none transition-colors text-sm resize-none"
-										placeholder="Tell me about your project or idea..."
-									></textarea>
-									<div className="text-right text-sm text-gray-400 mt-1">
-										{formData.message.length}/500 characters
-									</div>
-								</div>
-
-								<button
-									type="submit"
-									disabled={isSubmitting}
-									className="w-full flex items-center justify-center px-8 py-4 bg-orange-500 hover:bg-orange-600 disabled:bg-orange-500/50 text-black font-semibold rounded-lg transition-colors cursor-pointer whitespace-nowrap"
-								>
-									{isSubmitting ? (
-										<>
-											<i className="ri-loader-line w-5 h-5 flex items-center justify-center mr-2 animate-spin"></i>
-											Sending...
-										</>
-									) : (
-										<>
-											<i className="ri-send-plane-line w-5 h-5 flex items-center justify-center mr-2"></i>
-											Send Message
-										</>
-									)}
-								</button>
-
-								{submitStatus && (
-									<div className="mt-4 p-4 bg-green-500/20 border border-green-500/30 rounded-lg">
-										<p className="text-green-400">{submitStatus}</p>
-									</div>
-								)}
-							</form>
-						</div>
-
-						<div className="mt-8 bg-gray-800/30 rounded-2xl p-6">
-							<h3 className="text-xl font-semibold mb-4 flex items-center text-white">
-								<i className="ri-time-line w-5 h-5 flex items-center justify-center mr-2 text-orange-400"></i>
-								Response Time
-							</h3>
-							<p className="text-gray-300 mb-3">
-								I typically respond within 24-48 hours. For urgent technical discussions,
-								feel free to reach out via LinkedIn.
+							<h2 className="text-3xl font-bold mb-8 text-orange-400">Find Me Online</h2>
+							<p className="text-gray-300 leading-relaxed mb-8">
+								The best way to reach me is through GitHub — open an issue or discussion
+								on any project, or send me a message.
 							</p>
-							<p className="text-sm text-gray-400">
-								Note: I'm currently based in UTC timezone and most active during standard business hours.
-							</p>
+
+							<a
+								href="https://github.com/FrancKINANI"
+								target="_blank"
+								rel="noopener noreferrer"
+								className="group flex items-center space-x-4 rounded-2xl border border-white/10 bg-white/[0.03] p-6 transition-all duration-300 hover:-translate-y-1 hover:border-orange-400/50 hover:bg-white/[0.05] cursor-pointer mb-8"
+							>
+								<div className="w-12 h-12 flex items-center justify-center bg-orange-500/20 rounded-xl">
+									<i className="ri-github-line text-2xl text-orange-400"></i>
+								</div>
+								<div>
+									<h3 className="font-semibold text-white text-lg">GitHub</h3>
+									<p className="text-gray-400">github.com/FrancKINANI — projects, code and discussions</p>
+								</div>
+							</a>
+
+							<div className="bg-gray-800/30 rounded-2xl p-6">
+								<h3 className="text-xl font-semibold mb-4 flex items-center text-white">
+									<i className="ri-time-line w-5 h-5 flex items-center justify-center mr-2 text-orange-400"></i>
+									Response Time
+								</h3>
+								<p className="text-gray-300">
+									I typically respond within a few days. For anything urgent, GitHub discussions
+									are the fastest channel to reach me.
+								</p>
+							</div>
 						</div>
 					</div>
 				</div>

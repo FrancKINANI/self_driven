@@ -1,0 +1,46 @@
+{
+  "id": "agentpacknest",
+  "slug": "agentpacknest",
+  "title": "agentpacknest",
+  "description": "Portable, reproducible environments for AI coding agents. Captures an agent's config, skills, memory, and encrypted secrets into a self-contained, versioned bundle that runs anywhere.",
+  "date": "2026-09-02",
+  "tags": [
+    "Rust",
+    "AI Agents",
+    "DevTools",
+    "CLI",
+    "Reproducibility"
+  ],
+  "tech": [
+    "Rust",
+    "CLI",
+    "Age/encryption",
+    "TOML",
+    "mise"
+  ],
+  "github": "https://github.com/FrancKINANI/agentpacknest",
+  "impact": "One command reproduces a full coding-agent environment on a new machine, with secure secret handling",
+  "status": "in-progress",
+  "category": "Tools",
+  "featured": false,
+  "published": true,
+  "image": "/covers/agentpacknest.png",
+  "features": [
+    "pn init — capture a harness installation into a bundle",
+    "pn pack — copy config, memory, skills, secrets into the bundle",
+    "pn run — launch the agent defined in the bundle",
+    "pn info / pn diff — reproducibility metadata and freshness checks",
+    "pn unlock / pn rekey — encrypted secret handling with passphrase rotation",
+    "Versioned, signed, self-contained bundles (not a new agent harness)"
+  ],
+  "challenges": [
+    "Abstracting across multiple agent harnesses (Pi, Aider, …)",
+    "Encrypting secrets while keeping bundles portable",
+    "Reproducing environments reliably on a fresh machine"
+  ],
+  "learnings": [
+    "Designing packaging/runtime layers over existing tools",
+    "Rust CLI design and secure secret management",
+    "Environment reproducibility for AI workflows"
+  ]
+}

@@ -2,22 +2,26 @@
   "title": "Neural Trading Bot",
   "description": "An AI-powered cryptocurrency trading bot using deep reinforcement learning to analyze market patterns and execute trades with 73% accuracy rate.",
   "date": "2024-01-10",
-  "tags": ["AI", "Trading", "Machine Learning", "Cryptocurrency"],
-  "tech": ["Python", "TensorFlow", "Binance API", "Docker", "Redis", "PostgreSQL"],
-  "github": "https://github.com/selfdriven/neural-trading-bot",
-  "live": "https://trading-bot-demo.com",
-  "demo": "https://demo.trading-bot.com",
-  "impact": "Generated 24% ROI over 6 months",
-  "status": "completed",
-  "category": "AI/ML",
-  "featured": true,
-  "published": true,
-  "image": "https://readdy.ai/api/search-image?query=Advanced%20AI%20trading%20bot%20interface%20with%20cryptocurrency%20charts%2C%20neural%20network%20visualizations%2C%20and%20real-time%20market%20data%20displays%20in%20dark%20blue%20theme%20with%20glowing%20orange%20accents%2C%20futuristic%20financial%20dashboard&width=600&height=400&seq=trading-bot&orientation=landscape",
-  "screenshots": [
-    "/images/projects/trading-bot/dashboard.png",
-    "/images/projects/trading-bot/analytics.png",
-    "/images/projects/trading-bot/performance.png"
+  "tags": [
+    "AI",
+    "Trading",
+    "Machine Learning",
+    "Cryptocurrency"
   ],
+  "tech": [
+    "Python",
+    "TensorFlow",
+    "Binance API",
+    "Docker",
+    "Redis",
+    "PostgreSQL"
+  ],
+  "impact": "Roadmap concept — in development",
+  "status": "planned",
+  "category": "AI/ML",
+  "featured": false,
+  "published": true,
+  "image": "/covers/neural-trading-bot.png",
   "features": [
     "Real-time market data analysis",
     "Deep reinforcement learning algorithms",

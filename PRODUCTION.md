@@ -1,101 +1,91 @@
 # 🚀 Production Deployment Guide
 
-This guide explains how to deploy the SelfDriven.ai portfolio to production and how to operate it safely.
+How the Julius · SelfDriven portfolio is built and deployed.
 
 ## ✅ Prerequisites
 
-- Node.js **18+**
-- npm, pnpm, or yarn
-- A hosting provider (Vercel, Netlify, Railway, or self-hosted Node)
+- Node.js **20.9+** (minimum for Next.js 16; Node 18 is not supported)
+- npm
+- A GitHub repository with Pages enabled (this repo: `FrancKINANI/self_driven`)
 
 ## 🔐 Environment Variables
 
-Create a `.env.local` file locally and set production values in your hosting provider:
+All optional — sensible defaults are baked in (`app/layout.tsx` metadata):
 
 ```env
-SITE_NAME=SelfDriven.ai
-SITE_URL=https://your-domain.com
+SITE_NAME=Julius · SelfDriven
+SITE_URL=https://franckinani.github.io/self_driven
 ```
 
-> **Note:** `SITE_URL` is used for canonical links and SEO metadata.
+`SITE_URL` is used for SEO metadata (canonical links, Open Graph).
 
-## 🧱 Build & Run (Self-Hosted)
+## 📦 Build
 
 ```bash
 npm install
-npm run build
-npm start
+npm run build      # static export → out/
+npm run lint       # eslint (flat config)
+npm run typecheck  # tsc --noEmit
 ```
 
-This runs the server in production mode on port **3000** by default. You can configure a reverse proxy (Nginx, Caddy, or Traefik) to expose the site on ports 80/443.
+This project uses `output: "export"` — the result is **fully static** (`out/`). There is no server, middleware, or API layer at runtime, so a plain static host is all that's needed.
 
-## ☁️ Vercel (Recommended)
+## ☁️ GitHub Pages (current setup)
 
-1. Push your repo to GitHub/GitLab.
-2. Import the repo into Vercel.
-3. Set environment variables in **Project → Settings → Environment Variables**.
-4. Deploy.
+Deployment is handled by `.github/workflows/nextjs.yml`:
 
-Vercel automatically handles HTTPS and edge caching.
+1. On push to `main`, it installs deps and runs `next build`.
+2. `actions/configure-pages@v5` injects the `basePath` (`/self_driven`) and disables server-side image optimization.
+3. The `out/` directory is uploaded (`upload-pages-artifact`) and published (`deploy-pages`).
 
-## ☁️ Netlify
+Live site: https://franckinani.github.io/self_driven/
 
-1. Connect your Git repo.
-2. Set **Build Command**: `npm run build`
-3. Set **Publish Directory**: `.next` (SSR requires Netlify’s Next.js runtime).
-4. Add environment variables.
+To preview the production export locally:
 
-## ☁️ Railway / Render / Fly.io
+```bash
+npm run build
+python3 -m http.server -d out 8899
+# open http://localhost:8899
+```
 
-1. Create a new Node service.
-2. Set **Start Command**: `npm start`
-3. Add environment variables.
-4. Expose port **3000**.
+## ☁️ Other static hosts (Vercel / Netlify / etc.)
 
-## 🔒 Security Checklist
+The site is a pure static export, so any static hosting works:
 
-- ✅ Security headers and CSP are enforced in `middleware.ts`.
-- ✅ Rate limiting is enabled by default (in-memory).
-- ✅ Bot detection is enabled for API routes.
+- **Vercel**: import the repo — `output: "export"` is detected automatically.
+- **Netlify**: build command `npm run build`, publish directory `out`.
+- **GitHub Pages alternative**: publish `out/` with any static-pages action.
 
-### Recommended Production Hardening
-
-- Use a **managed rate limit store** (Redis) if traffic increases.
-- Set **WAF rules** if exposing public APIs.
-- Keep `NODE_ENV=production`.
+> Note: `next start` does **not** work with `output: "export"` — serve the `out/` directory instead.
 
 ## 📦 Content Publishing Workflow
 
-You can publish content without redeploying by adding files in `content/` (if your hosting supports filesystem changes).  
-If you deploy via Git, update content and push a commit.
-
-For more details and templates, read [CONTENT_GUIDE.md](CONTENT_GUIDE.md).
+Content is read at **build time**. To publish content changes: edit files in `content/`, then commit and push — the workflow rebuilds and redeploys the static site. See CONTENT_GUIDE.md for templates and best practices.
 
 ## 🧪 Validate Before Launch
-
-Run the checks below before production:
 
 ```bash
 npm run build
 npm run lint
+npm run typecheck
 ```
 
-> If ESLint prompts for configuration, configure it once and commit the settings.
+## 🧩 Caching
 
-## 🧩 CDN & Caching Notes
-
-- Static assets are cached with **1 year** max-age.
-- API routes have **no-cache** headers.
-- Images are optimized by Next.js automatically.
+- Static assets are served from the host's CDN (GitHub Pages CDN for this repo).
+- Images are `unoptimized: true` (required for static export) — serve pre-sized PNGs from `public/covers/`.
 
 ## 🆘 Troubleshooting
 
-**Build fails due to fonts**  
-If external fonts cannot be fetched, use the local fallbacks defined in `app/globals.css`.
+**Fonts look wrong / fall back to system fonts**
+Maple Mono is self-hosted via `@fontsource/maple-mono` (bundled into the export) — there is no external font CDN. Headings fall back to monospace, body to sans, so degradation is graceful.
 
-**Content not visible**  
+**Content not visible**
 Check:
 - `published: true`
 - Valid JSON / front matter
-- Correct file extension (`.md` for blog, `.json` for projects)
+- Correct extension (`.md` for blog, `.json` for projects)
+- Rebuild required (content is read at build time)
 
+**Images missing after deploy**
+Ensure paths are root-relative (`/covers/...`) so the injected `/self_driven` basePath resolves them — the CI export adds the prefix automatically.

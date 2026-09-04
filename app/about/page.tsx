@@ -1,67 +1,52 @@
-
 'use client';
 
 import Link from 'next/link';
 
 const skills = [
-  { category: "AI & Machine Learning", items: ["Python", "TensorFlow", "PyTorch", "Scikit-learn", "OpenCV", "Transformers"] },
-  { category: "Robotics", items: ["ROS2", "C++", "Raspberry Pi", "Arduino", "Computer Vision", "SLAM"] },
-  { category: "Blockchain", items: ["Solidity", "Web3.js", "Hardhat", "IPFS", "DeFi Protocols", "Smart Contracts"] },
-  { category: "Web Development", items: ["React", "Next.js", "TypeScript", "Node.js", "FastAPI", "PostgreSQL"] },
-  { category: "DevOps", items: ["Docker", "AWS", "CI/CD", "Linux", "Git", "Monitoring"] }
+  { category: "AI & Machine Learning", items: ["Python", "PyTorch", "LangChain", "RAG", "MLflow", "Local LLMs"] },
+  { category: "Edge & Computer Vision", items: ["YOLOv8", "ONNX", "SAR Processing", "FastAPI", "Docker", "Microservices"] },
+  { category: "Robotics", items: ["ROS1 Noetic", "Gazebo", "RViz", "SLAM", "Navigation Stack"] },
+  { category: "Software Development", items: ["Rust", "TypeScript", "Java", "Next.js", "Node.js", "PostgreSQL"] },
+  { category: "Mobile & More", items: ["Android", "Java", "Firebase", "Dart", "Flutter", "C++"] }
 ];
 
 const journey = [
   {
-    year: "2019",
-    title: "The Beginning",
-    description: "Started with basic Python scripting while working a completely unrelated job. Spent evenings learning algorithms and data structures."
-  },
-  {
-    year: "2020",
-    title: "First AI Project",
-    description: "Built my first neural network for image classification. Failed spectacularly, but learned the fundamentals of deep learning."
-  },
-  {
-    year: "2021",
-    title: "Robotics Discovery",
-    description: "Discovered ROS and built my first autonomous robot. Combined AI with physical systems for the first time."
-  },
-  {
-    year: "2022",
-    title: "Crypto Deep Dive",
-    description: "Entered the Web3 space, learned Solidity, and built several DeFi projects. Lost money, gained knowledge."
-  },
-  {
     year: "2023",
-    title: "Production Systems",
-    description: "Deployed first production AI system. Learned the difference between lab experiments and real-world applications."
+    title: "The Beginning",
+    description: "Started building on GitHub — first programs in C, then Java. Curious about how complex systems work, I began learning by doing."
   },
   {
     year: "2024",
-    title: "Current Focus",
-    description: "Combining all three domains: AI-powered autonomous systems with blockchain integration. The future is interdisciplinary."
+    title: "Robotics Discovery",
+    description: "Built Mome, a mobile robot simulation with ROS1 Noetic, Gazebo, and RViz — my first deep dive into mapping, localization, and autonomous navigation."
+  },
+  {
+    year: "2025",
+    title: "Software at Scale",
+    description: "Shipped Android apps (IMessenger, ShopEasy), Flutter apps (CityPulse, Local-Lens), and full SaaS platforms — learning production patterns along the way."
+  },
+  {
+    year: "2026",
+    title: "AI, Edge & Local",
+    description: "Deep focus on AI: a local RAG system (LocalNotebook), vessel detection from Sentinel-1 SAR imagery on constrained edge hardware, and agent tooling like agentpacknest and Ledgerline."
   }
 ];
 
 export default function AboutPage() {
   return (
-    <div className="pt-24 pb-16 px-6 bg-gray-900 min-h-screen">
+    <div className="min-h-screen px-6 pt-28 pb-16">
       <div className="container mx-auto">
-        <div className="mb-8">
-          <Link 
-            href="/"
-            className="inline-flex items-center text-orange-400 hover:text-orange-300 transition-colors cursor-pointer mb-6"
-          >
-            <i className="ri-arrow-left-line w-4 h-4 flex items-center justify-center mr-2"></i>
-            Retour à l'accueil
-          </Link>
-        </div>
-
         <div className="text-center mb-16">
-          <h1 className="text-4xl md:text-6xl font-bold mb-6 text-white">About the Lab</h1>
-          <p className="text-xl text-gray-400 max-w-3xl mx-auto">
-            The story behind SelfDriven.ai and the philosophy of learning through building.
+          <p className="fade-in-up mb-3 font-maple text-sm font-semibold uppercase tracking-[0.3em] text-orange-400">
+            my story
+          </p>
+          <h1 className="fade-in-up text-4xl md:text-6xl font-extrabold tracking-tight mb-6" style={{ animationDelay: '80ms' }}>
+            Self-driven,
+            <span className="text-gradient block">curiosity-powered.</span>
+          </h1>
+          <p className="fade-in-up text-xl text-gray-400 max-w-3xl mx-auto" style={{ animationDelay: '160ms' }}>
+            The story behind Julius · SelfDriven and the philosophy of learning through building.
           </p>
         </div>
 
@@ -70,19 +55,19 @@ export default function AboutPage() {
             <h2 className="text-3xl font-bold mb-6 text-orange-400">The Philosophy</h2>
             <div className="space-y-4 text-gray-300 leading-relaxed">
               <p>
-                In a world of endless tutorials and bootcamps, I chose a different path: learning by building. 
-                No formal computer science degree, no tech company background—just curiosity and the willingness 
-                to fail fast and iterate.
+                I chose a different path: learning by building. No formal computer science degree, no tech company
+                background — just curiosity and the willingness to fail fast and iterate. That's the "self-driven"
+                part of everything I do.
               </p>
               <p>
-                This lab represents five years of self-directed learning across AI, robotics, and blockchain. 
-                Every project here started as a question: "What if I could build...?" followed by months of 
+                This site represents years of self-directed learning across AI, edge intelligence, and robotics.
+                Every project here started as a question — "What if I could build...?" — followed by months of
                 research, coding, debugging, and refining.
               </p>
               <p>
-                The anonymous approach isn't about hiding—it's about focusing. When your work speaks louder 
-                than your personal brand, you're free to take risks, experiment, and push boundaries without 
-                the pressure of maintaining an image.
+                The approach is simple: keep exploring, keep shipping, and let the work speak for itself. 
+                From mobile apps to satellite-vessel detection on edge hardware, I'm driven by hard problems
+                and the autonomy to solve them my own way.
               </p>
             </div>
           </div>
@@ -94,19 +79,19 @@ export default function AboutPage() {
               <ul className="space-y-2 text-gray-300">
                 <li className="flex items-center">
                   <i className="ri-arrow-right-line w-4 h-4 flex items-center justify-center mr-3 text-orange-400"></i>
-                  Multi-agent AI systems for autonomous robotics
+                  Local & privacy-first AI (RAG, small language models)
                 </li>
                 <li className="flex items-center">
                   <i className="ri-arrow-right-line w-4 h-4 flex items-center justify-center mr-3 text-orange-400"></i>
-                  Decentralized AI model training and inference
+                  Edge AI for remote sensing and computer vision
                 </li>
                 <li className="flex items-center">
                   <i className="ri-arrow-right-line w-4 h-4 flex items-center justify-center mr-3 text-orange-400"></i>
-                  Edge computing for real-time AI applications
+                  Robotics simulation and autonomous navigation
                 </li>
                 <li className="flex items-center">
                   <i className="ri-arrow-right-line w-4 h-4 flex items-center justify-center mr-3 text-orange-400"></i>
-                  Blockchain-based reputation systems for autonomous agents
+                  Tooling that makes AI coding agents portable and reproducible
                 </li>
               </ul>
             </div>
@@ -186,7 +171,7 @@ export default function AboutPage() {
           </p>
           <Link 
             href="/contact" 
-            className="inline-flex items-center px-8 py-4 bg-orange-500 hover:bg-orange-600 text-black font-semibold rounded-lg transition-colors cursor-pointer whitespace-nowrap"
+            className="btn-glow inline-flex items-center gap-2 rounded-xl bg-orange-500 px-8 py-4 font-semibold text-white transition-all duration-300 hover:-translate-y-0.5 hover:bg-orange-600 cursor-pointer whitespace-nowrap"
           >
             <i className="ri-mail-line w-5 h-5 flex items-center justify-center mr-2"></i>
             Get In Touch

@@ -2,14 +2,22 @@
   "title": "🧪 Test Project - Dynamic Loading",
   "description": "A test project to verify the dynamic content loading system works for projects",
   "date": "2024-01-02",
-  "tags": ["Test", "Dynamic", "System"],
-  "tech": ["Next.js", "TypeScript", "Dynamic Loading"],
+  "tags": [
+    "Test",
+    "Dynamic",
+    "System"
+  ],
+  "tech": [
+    "Next.js",
+    "TypeScript",
+    "Dynamic Loading"
+  ],
   "github": "https://github.com/FrancKINANI/self_driven",
   "status": "completed",
   "category": "Testing",
   "featured": false,
-  "published": true,
-  "image": "https://readdy.ai/api/search-image?query=Software%20testing%20dashboard%20with%20green%20checkmarks%20and%20success%20indicators&width=600&height=400&orientation=landscape",
+  "published": false,
+  "image": "/covers/hello-world.png",
   "features": [
     "✅ Dynamic JSON loading",
     "✅ Automatic URL generation",

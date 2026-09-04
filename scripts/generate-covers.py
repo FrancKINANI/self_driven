@@ -1,0 +1,516 @@
+#!/usr/bin/env python3
+"""Generate project cover SVGs (1200x800) in a shared dark/blueprint style.
+
+Usage: python3 scripts/generate-covers.py <out_dir>
+Then rasterize with: rsvg-convert -w 1200 -h 800 file.svg -o file.png
+"""
+import os
+import sys
+
+OUT = sys.argv[1] if len(sys.argv) > 1 else "/tmp/covers_svg"
+
+ACCENTS = {
+    "orange": ("#ffb14e", "#ff7a1f"),
+    "rose": ("#ff8a9b", "#ff4d6d"),
+    "violet": ("#c9a4ff", "#a855f7"),
+    "cyan": ("#7dd8ff", "#38bdf8"),
+    "green": ("#86efac", "#22c55e"),
+}
+
+FONT = "Maple Mono"
+
+GRID = """<pattern id="grid" width="44" height="44" patternUnits="userSpaceOnUse">
+  <path d="M44 0H0V44" fill="none" stroke="rgba(255,255,255,0.05)" stroke-width="1"/>
+</pattern>"""
+
+
+def frame(chip1, chip2, accent):
+    a1, a2 = ACCENTS[accent]
+    return f"""
+<rect x="0" y="0" width="1200" height="800" fill="#0a0d15"/>
+<rect x="0" y="0" width="1200" height="800" fill="url(#bgV)"/>
+<rect x="0" y="0" width="1200" height="800" fill="url(#grid)" opacity="0.6"/>
+<circle cx="600" cy="330" r="360" fill="url(#halo)" opacity="0.9"/>
+<rect x="30" y="30" width="1140" height="740" rx="26" fill="none" stroke="rgba(255,255,255,0.10)" stroke-width="2"/>
+<rect x="30" y="30" width="1140" height="6" rx="3" fill="{a2}"/>
+<rect x="58" y="66" rx="7" width="150" height="30" fill="rgba(255,255,255,0.05)" stroke="rgba(255,255,255,0.14)"/>
+<text x="133" y="86" font-family="{FONT}" font-size="13" fill="#9aa4b5" text-anchor="middle">{chip1}</text>
+<rect x="1142" y="66" rx="7" width="0" height="0" fill="none"/>
+"""
+
+
+def bg_defs(a1, a2, glow):
+    return f"""
+<linearGradient id="bgV" x1="0" y1="0" x2="0.8" y2="1">
+  <stop offset="0" stop-color="#101624"/>
+  <stop offset="0.55" stop-color="#0a0d15"/>
+  <stop offset="1" stop-color="#070a10"/>
+</linearGradient>
+<radialGradient id="halo">
+  <stop offset="0" stop-color="{a1}" stop-opacity="0.20"/>
+  <stop offset="0.55" stop-color="{a1}" stop-opacity="0.07"/>
+  <stop offset="1" stop-color="{a1}" stop-opacity="0"/>
+</radialGradient>
+<radialGradient id="glow">
+  <stop offset="0" stop-color="{glow}" stop-opacity="0.55"/>
+  <stop offset="1" stop-color="{glow}" stop-opacity="0"/>
+</radialGradient>
+"""
+
+
+def center(w=1200, h=800, cy=360):
+    return f'<g transform="translate({w / 2},{cy})">'
+
+
+def chip(x, y, w, text, color="#ffb14e"):
+    return f"""
+<rect x="{x - w/2}" y="{y - 13}" width="{w}" height="26" rx="13" fill="rgba(255,255,255,0.05)" stroke="rgba(255,255,255,0.16)"/>
+<circle cx="{x - w/2 + 14}" cy="{y}" r="3" fill="{color}"/>
+<text x="{x}" y="{y + 4}" font-family="{FONT}" font-size="12" fill="#d7dee8" text-anchor="middle">{text}</text>"""
+
+
+def foot(left, right, a1):
+    return f"""
+<text x="66" y="746" font-family="{FONT}" font-size="14" fill="#5b6574">{left}</text>
+<text x="1134" y="746" font-family="{FONT}" font-size="14" fill="#5b6574" text-anchor="end">{right}</text>
+<circle cx="600" cy="742" r="5" fill="{a1}" opacity="0.85"/>
+"""
+
+
+def build(slug, title, motif_fn, accent="orange", chip1="self-driven", chip2="public build"):
+    a1, a2 = ACCENTS[accent]
+    glow = a2
+    parts = [
+        '<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="800" viewBox="0 0 1200 800">',
+        "<defs>", GRID, bg_defs(a1, a2, glow), "</defs>",
+    ]
+    parts.append(frame(chip1, chip2, accent))
+    parts.append(center())
+    parts.append(motif_fn(a1, a2))
+    parts.append("</g>")
+    parts.append(foot(f"{slug}", title, a1))
+    parts.append("</svg>")
+    return "\n".join(parts)
+
+
+# ---------- motif functions (draw around 0,0) ----------
+def m_maritime(a1, a2):
+    return f"""
+<circle r="150" fill="none" stroke="{a2}" stroke-opacity="0.55" stroke-width="2.5"/>
+<circle r="104" fill="none" stroke="{a2}" stroke-opacity="0.28" stroke-width="1.5"/>
+<circle r="58" fill="none" stroke="{a2}" stroke-opacity="0.22" stroke-width="1.5"/>
+<path d="M0 0 L150 0 A150 150 0 0 0 106 106 Z" fill="{a1}" opacity="0.16"/>
+<path d="M0 0 L140 -54 A150 150 0 0 1 150 0 Z" fill="{a2}" opacity="0.28"/>
+<circle r="7" fill="{a1}"/><circle r="3" fill="#fff"/>
+<g stroke="{a1}" stroke-width="5" stroke-linecap="round" opacity="0.9">
+ <path d="M-108 96 l-22 -16 44 -10 -12 32 -20 -6z"/>
+</g>
+<g fill="{a2}">
+ <rect x="128" y="-66" width="22" height="10" rx="2" transform="rotate(12)"/>
+ <rect x="-150" y="34" width="22" height="10" rx="2" transform="rotate(-8)"/>
+ <rect x="40" y="-148" width="18" height="9" rx="2"/>
+</g>
+<g stroke="#5fd3ff" stroke-width="3" fill="none" opacity="0.85">
+ <path d="M-192 -150 l34 -14 -4 30 18 4 -18 22 -14 -16 -26 8z" fill="#5fd3ff" fill-opacity="0.15"/>
+ <path d="M-212 -104 l52 -2" stroke-dasharray="6 6"/>
+</g>
+<path d="M-260 210 q130 -34 260 0 t260 0 t260 0" fill="none" stroke="#2a3446" stroke-width="3"/>
+<path d="M-260 240 q130 34 260 0 t260 0 t260 0" fill="none" stroke="#222b3b" stroke-width="3"/>
+{chip(-140, -210, 150, "SAR · Sentinel-1")}{chip(160, 210, 170, "YOLOv8 · INT8")}"""
+
+
+def m_local_rag(a1, a2):
+    return f"""
+<g stroke="{a1}" stroke-width="4" fill="none" stroke-linecap="round">
+ <path d="M-330 40 h250" stroke-dasharray="2 10"/>
+ <path d="M-40 40 h80" stroke-dasharray="2 10"/>
+ <path d="M120 40 h230" stroke-dasharray="2 10"/>
+ <path d="M0 140 h240" stroke-dasharray="2 10"/>
+</g>
+<g fill="rgba(255,255,255,0.06)" stroke="#4a5870" stroke-width="2">
+ <rect x="-330" y="-70" width="130" height="150" rx="10"/>
+ <rect x="-330" y="-40" width="130" height="8" rx="4" fill="{a2}" fill-opacity="0.8" stroke="none"/>
+ <rect x="-312" y="-18" width="90" height="9" rx="4.5" fill="rgba(255,255,255,0.22)" stroke="none"/>
+ <rect x="-312" y="2" width="66" height="9" rx="4.5" fill="rgba(255,255,255,0.16)" stroke="none"/>
+</g>
+<g stroke="{a1}" stroke-width="2.5" fill="none">
+ <circle cx="-40" cy="0" r="58"/><ellipse cx="-40" cy="0" rx="58" ry="24"/>
+ <path d="M-40 -58 v16 M-40 42 v16 M-98 0 h16 M18 0 h16"/>
+ <ellipse cx="-40" cy="0" rx="24" ry="58" stroke-opacity="0.5"/>
+</g>
+<circle cx="-40" cy="0" r="12" fill="{a2}" opacity="0.8"/>
+<g>
+ <rect x="120" y="-84" width="200" height="150" rx="14" fill="rgba(255,255,255,0.05)" stroke="{a1}" stroke-opacity="0.7" stroke-width="2.5"/>
+ <path d="M150 -46 h140 M150 -22 h96 M150 2 h120" stroke="rgba(255,255,255,0.5)" stroke-width="7" stroke-linecap="round"/>
+ <circle cx="286" cy="-46" r="16" fill="{a2}"/>
+</g>
+<g stroke="{a1}" stroke-width="3" fill="{a2}" fill-opacity="0.9">
+ <path d="M410 -60 l16 30 30 16 -30 16 -16 30 -16 -30 -30 -16 30 -16 z"/>
+</g>
+{chip(-200, -190, 190, "local · private · RAG")}{chip(210, -190, 150, "MLflow · RAGAS")}"""
+
+
+def m_ledgerline(a1, a2):
+    return f"""
+<g stroke="#2a3446" stroke-width="2" fill="none">
+ <path d="M-330 120 H330"/>
+</g>
+<g>
+ <rect x="-330" y="-170" width="150" height="110" rx="10" fill="rgba(255,255,255,0.05)" stroke="{a1}" stroke-opacity="0.5" stroke-width="2"/>
+ <rect x="-308" y="-148" width="70" height="10" rx="5" fill="rgba(255,255,255,0.25)"/>
+ <path d="M-308 -112 v36 m18 -20 v44 m18 -30 v64 m18 -14 v34" stroke="{a2}" stroke-width="7" stroke-linecap="round"/>
+ <rect x="-320" y="-30" width="80" height="10" rx="5" fill="{a2}"/>
+</g>
+<g>
+ <rect x="-140" y="-170" width="150" height="110" rx="10" fill="rgba(255,255,255,0.05)" stroke="{a1}" stroke-opacity="0.5" stroke-width="2"/>
+ <circle cx="-78" cy="-126" r="18" fill="none" stroke="{a1}" stroke-width="3"/>
+ <path d="M-87 -126 a12 12 0 0 1 18 0 M-84 -122 l5 5 9 -9" stroke="{a1}" stroke-width="3" fill="none" stroke-linecap="round"/>
+ <path d="M-118 -60 h74" stroke="#5b6574" stroke-width="6" stroke-linecap="round"/>
+</g>
+<g>
+ <rect x="50" y="-170" width="150" height="110" rx="10" fill="rgba(255,255,255,0.05)" stroke="{a1}" stroke-opacity="0.5" stroke-width="2"/>
+ <path d="M70 -160 v64 M118 -160 v96 M166 -160 v44" stroke="{a1}" stroke-width="8" stroke-linecap="round" opacity="0.9"/>
+ <path d="M70 -160 v64 M118 -160 v96 M166 -160 v44" stroke="#ffd9a8" stroke-width="3" stroke-linecap="round" opacity="0.5"/>
+</g>
+<g>
+ <rect x="240" y="-170" width="90" height="110" rx="10" fill="rgba(255,255,255,0.05)" stroke="{a1}" stroke-opacity="0.5" stroke-width="2"/>
+ <text x="285" y="-92" font-family="{FONT}" font-size="11" fill="#9aa4b5" text-anchor="middle">paper</text>
+ <text x="285" y="-76" font-family="{FONT}" font-size="11" fill="#9aa4b5" text-anchor="middle">only</text>
+</g>
+<g>
+ <path d="M0 -30 l170 0 v-30 l180 60 -180 60 v-30 h-170 z" fill="{a2}" opacity="0.15" stroke="{a2}" stroke-width="2.5"/>
+ <path d="M0 -18 h140 v26 h-140 z" fill="none" stroke="{a1}" stroke-width="2"/>
+ <circle cx="0" cy="-18" r="9" fill="{a2}"/>
+ <rect x="14" y="-6" width="13" height="26" rx="6.5" fill="rgba(0,0,0,0.25)" stroke="{a1}" stroke-width="2"/>
+</g>
+{chip(-210, 120, 150, "Mission Control")}{chip(-20, 120, 160, "Agent Room")}{chip(190, 120, 170, "compile-time seal")}"""
+
+
+def m_agentpack(a1, a2):
+    return f"""
+<g fill="none" stroke-linecap="round" stroke-linejoin="round">
+ <rect x="-330" y="-170" width="300" height="210" rx="14" fill="rgba(10,13,21,0.7)" stroke="#2a3446" stroke-width="2"/>
+ <path d="M-330 -170 h300 l0 26 h-300 z" fill="{a2}" fill-opacity="0.85"/>
+ <circle cx="-306" cy="-157" r="5" fill="#0a0d15"/><circle cx="-286" cy="-157" r="5" fill="#0a0d15"/><circle cx="-266" cy="-157" r="5" fill="#0a0d15"/>
+ <text x="-200" y="-151" font-family="{FONT}" font-size="13" fill="#0a0d15">pn pack</text>
+ <path d="M-300 -110 h90 M-300 -80 h150 M-300 -50 h70" stroke="#9aa4b5" stroke-width="6"/>
+ <circle cx="-210" cy="-110" r="16" fill="none" stroke="{a1}" stroke-width="3"/>
+</g>
+<g>
+ <rect x="30" y="-170" width="260" height="180" rx="12" fill="rgba(255,255,255,0.04)" stroke="{a1}" stroke-opacity="0.55" stroke-width="2.5"/>
+ <path d="M62 -40 h196" stroke="{a1}" stroke-width="3" stroke-dasharray="10 8" opacity="0.5"/>
+ <path d="M110 -150 v120 M170 -150 v120 M230 -150 v120" stroke="#4a5870" stroke-width="3"/>
+ <path d="M110 -150 h120 v120 h-120 z" fill="none" stroke="#4a5870" stroke-width="2.5"/>
+ <rect x="150" y="-104" width="22" height="16" rx="3" fill="{a2}" opacity="0.9"/>
+ <path d="M150 -96 h22" stroke="#0a0d15" stroke-width="3"/>
+</g>
+<g>
+ <rect x="-80" y="-150" width="90" height="90" rx="14" fill="rgba(255,255,255,0.05)" stroke="{a2}" stroke-width="2.5"/>
+ <circle cx="-35" cy="-105" r="16" fill="none" stroke="{a2}" stroke-width="3"/>
+ <path d="M-45 -105 a13 13 0 0 1 20 0" stroke="{a2}" stroke-width="3" fill="none" stroke-linecap="round"/>
+ <path d="M-35 -80 v-16 a8 8 0 0 0-8-8" stroke="{a2}" stroke-width="2.5" fill="none" stroke-linecap="round" opacity="0.7"/>
+ <path d="M-35 -80 v10" stroke="{a2}" stroke-width="4" stroke-linecap="round"/>
+</g>
+{chip(-200, 150, 200, "config · skills · secrets")}{chip(60, 180, 180, "encrypted · versioned")}"""
+
+
+def m_mome(a1, a2):
+    return f"""
+<g stroke="#2a3446" stroke-width="2" fill="rgba(255,255,255,0.02)">
+ <path d="M-330 -120 v240 h660 v-240 z"/>
+ <path d="M-330 -80 h660 M-330 -40 h660 M-330 0 h660 M-330 40 h660 M-330 80 h660 M-330 120 h660" stroke-opacity="0.6"/>
+ <path d="M-260 -120 v240 M-180 -120 v240 M-100 -120 v240 M-20 -120 v240 M60 -120 v240 M140 -120 v240 M220 -120 v240 M300 -120 v240" stroke-opacity="0.6"/>
+</g>
+<g fill="none" stroke="{a1}" stroke-width="3">
+ <path d="M-210 96 q30 -150 60 -60 t60 -40 t40 -50" stroke-dasharray="2 12" opacity="0.9"/>
+ <circle cx="-212" cy="100" r="6" fill="{a1}"/>
+</g>
+<rect x="96" y="-86" width="58" height="40" rx="8" fill="none" stroke="{a2}" stroke-width="3"/>
+<path d="M125 -86 v-18 M125 -86 l-18 -6 M125 -86 l18 -6" stroke="{a2}" stroke-width="3" fill="none"/>
+<g>
+ <rect x="-120" y="-98" width="240" height="130" rx="26" fill="#101724" stroke="{a1}" stroke-width="3"/>
+ <rect x="-88" y="-76" width="72" height="26" rx="8" fill="none" stroke="#5fd3ff" stroke-width="2.5" opacity="0.9"/>
+ <path d="M-52 -63 v-8 a8 8 0 0 0 -8 -8" fill="none" stroke="#5fd3ff" stroke-width="2.5" opacity="0.8"/>
+ <circle cx="-52" cy="-50" r="4" fill="#5fd3ff"/>
+ <rect x="16" y="-76" width="72" height="26" rx="8" fill="none" stroke="#5fd3ff" stroke-width="2.5" opacity="0.9"/>
+ <circle cx="52" cy="-50" r="4" fill="#5fd3ff"/>
+ <rect x="-88" y="-20" width="176" height="16" rx="8" fill="none" stroke="{a2}" stroke-width="2.5" opacity="0.7"/>
+</g>
+<g stroke="#9aa4b5" stroke-width="3.5" fill="#0a0d15">
+ <rect x="-148" y="20" width="46" height="52" rx="10" fill="#151c2c"/>
+ <circle cx="-125" cy="46" r="12" fill="#ffb14e"/>
+ <circle cx="-125" cy="46" r="5" fill="#0a0d15"/>
+ <rect x="100" y="20" width="46" height="52" rx="10" fill="#151c2c"/>
+ <circle cx="123" cy="46" r="12" fill="#ffb14e"/>
+ <circle cx="123" cy="46" r="5" fill="#0a0d15"/>
+</g>
+<path d="M-116 46 h70 M44 46 h56" stroke="{a1}" stroke-width="4"/>
+<rect x="64" y="88" width="30" height="30" fill="none" stroke="{a2}" stroke-width="4"/>
+{chip(-220, -170, 200, "map · localize · navigate")}{chip(200, -170, 160, "Gazebo + RViz")}"""
+
+
+def m_momegen(a1, a2):
+    return f"""
+<g stroke="#2a3446" stroke-width="2" fill="rgba(255,255,255,0.02)">
+ <circle cx="0" cy="-40" r="270" fill="none" stroke-dasharray="4 10" opacity="0.5"/>
+ <circle cx="0" cy="-40" r="200" fill="none" stroke-dasharray="2 8" opacity="0.4"/>
+</g>
+<g stroke="#5b6574" stroke-width="2" fill="none">
+ <rect x="-330" y="-170" width="660" height="290" rx="16"/>
+ <path d="M-280 -150 h560 M-280 -110 h560 M-280 -70 h560 M-280 -30 h560 M-280 10 h560 M-280 50 h560 M-280 90 h560" stroke-opacity="0.5"/>
+ <path d="M-280 -120 h560" stroke="{a2}" stroke-opacity="0.7" stroke-dasharray="14 10"/>
+</g>
+<g stroke="{a1}" stroke-width="2.5" fill="none">
+ <circle cx="0" cy="-40" r="150"/>
+ <circle cx="0" cy="-40" r="120" stroke-opacity="0.5"/>
+ <path d="M-120 10 A60 60 0 0 1 120 10"/>
+ <path d="M-150 -40 h60 M150 -40 h-60 M0 -190 v40 M0 110 v-40" stroke-opacity="0.7"/>
+</g>
+<g stroke="{a2}" stroke-width="3.5" fill="none">
+ <rect x="-128" y="-22" width="80" height="76" rx="12"/>
+ <rect x="48" y="-22" width="80" height="76" rx="12"/>
+ <path d="M-128 -22 h80 v76 h-80 z"/>
+ <circle cx="-88" cy="16" r="8" fill="{a2}" stroke="none"/>
+ <circle cx="88" cy="16" r="8" fill="{a2}" stroke="none"/>
+</g>
+<g fill="none" stroke="#5fd3ff" stroke-width="3">
+ <circle cx="-210" cy="-160" r="12"/><circle cx="210" cy="-160" r="12"/>
+ <circle cx="-210" cy="90" r="12"/><circle cx="210" cy="90" r="12"/>
+ <path d="M-198 -150 L-40 -40 M40 -40 L198 -150 M-198 78 L-40 -12 M40 -12 L198 78" stroke-opacity="0.5" stroke-dasharray="6 6"/>
+</g>
+{chip(-230, 160, 150, "URDF · xacro")}{chip(-30, 160, 170, "ROS1 Noetic")}{chip(170, 160, 150, "navigation")}"""
+
+
+def m_trading(a1, a2):
+    return f"""
+<g fill="none" stroke-linecap="round">
+ <path d="M-310 130 H310 V-150" stroke="#2a3446" stroke-width="2.5"/>
+ <g stroke="#4a5870" stroke-width="3">
+  <path d="M-280 100 v-60 M-240 80 v-30 M-200 90 v-80 M-160 60 v40 M-120 90 v-110 M-80 50 v10 M-40 80 v-60 M0 70 v-30 M40 90 v-80 M80 60 v50 M120 80 v-90 M160 60 v20 M200 90 v-120 M240 50 v40 M280 80 v-60"/>
+ </g>
+ <path d="M-280 100 q80 -30 40 -60 t60 -80 t60 30 t70 -100" stroke="{a1}" stroke-width="5"/>
+ <circle cx="-50" cy="-110" r="6" fill="{a2}"/>
+</g>
+<g>
+ <path d="M-200 -140 h120 l-26 -26 h-94 z" fill="{a2}" fill-opacity="0.9"/>
+ <path d="M-80 -166 h60 l-26 -26 h-34 z" fill="{a2}" fill-opacity="0.55"/>
+ <text x="-140" y="-119" font-family="{FONT}" font-size="14" fill="#0a0d15" text-anchor="middle" font-weight="bold">BACKTEST</text>
+</g>
+{chip(-230, 190, 160, "neural nets")}{chip(10, 190, 180, "RL agents")}{chip(230, 190, 150, "risk first")}"""
+
+
+def m_drone(a1, a2):
+    return f"""
+<g fill="none" stroke-linecap="round">
+ <path d="M-320 150 H320 V-160" stroke="#2a3446" stroke-width="2.5"/>
+ <path d="M-280 110 l70 -40 40 50 90 -70 40 30" stroke="{a1}" stroke-width="4"/>
+ <path d="M-70 100 l60 -70 110 40" stroke="{a2}" stroke-width="4" opacity="0.8"/>
+</g>
+<g>
+ <path d="M-280 60 l-34 -18 v-30 h34 v30 z" fill="{a1}" opacity="0.35"/>
+ <rect x="-296" y="-40" width="14" height="40" rx="7" fill="#9aa4b5" opacity="0.8"/>
+</g>
+<g stroke="#101624" stroke-width="3">
+ <path d="M-76 -40 l-16 -12 v-24 h16 v24 z" fill="{a2}"/>
+ <rect x="-84" y="-86" width="16" height="34" rx="8" fill="#9aa4b5" opacity="0.9"/>
+ <path d="M-60 8 l-4 12" stroke="{a2}" stroke-width="2.5"/>
+</g>
+<g stroke="#101624" stroke-width="3">
+ <path d="M60 -110 l-16 -12 v-24 h16 v24 z" fill="{a1}"/>
+ <rect x="52" y="-156" width="16" height="34" rx="8" fill="#9aa4b5" opacity="0.9"/>
+</g>
+{chip(-240, 190, 170, "swarm · formation")}{chip(20, 190, 170, "collision-free")}{chip(240, 190, 150, "autonomy")}"""
+
+
+def m_defi(a1, a2):
+    return f"""
+<g fill="none" stroke-linecap="round" stroke-linejoin="round">
+ <polygon points="0,-160 140,-80 140,80 0,160 -140,80 -140,-80" fill="rgba(255,255,255,0.03)" stroke="{a1}" stroke-width="3"/>
+ <polygon points="0,-106 92,-53 92,53 0,106 -92,53 -92,-53" fill="none" stroke="{a2}" stroke-width="2" stroke-dasharray="3 6"/>
+ <circle cx="0" cy="-106" r="10" fill="{a2}"/><circle cx="92" cy="-53" r="10" fill="{a2}"/>
+ <circle cx="92" cy="53" r="10" fill="{a2}"/><circle cx="0" cy="106" r="10" fill="{a2}"/>
+ <circle cx="-92" cy="53" r="10" fill="{a2}"/><circle cx="-92" cy="-53" r="10" fill="{a2}"/>
+ <circle cx="0" cy="0" r="16" fill="{a1}"/>
+</g>
+<path d="M-190 -190 h80 v34 h-80 z M-160 -214 h40 v24 h-40 z" fill="{a2}" opacity="0.8"/>
+{chip(-240, 210, 180, "yield optimizer")}{chip(0, 210, 150, "DEX · pools")}{chip(220, 210, 160, "gas-aware")}"""
+
+
+def m_voting(a1, a2):
+    return f"""
+<g fill="none" stroke-linecap="round" stroke-linejoin="round">
+ <g stroke="{a2}" stroke-width="3">
+  <path d="M-210 -80 h60 v60 h-60 z"/><path d="M-180 -60 h30 M-180 -38 h30" stroke-width="5"/>
+ </g>
+ <path d="M-140 -50 h120" stroke="{a1}" stroke-width="4" stroke-dasharray="2 14"/>
+ <g stroke="{a2}" stroke-width="3">
+  <path d="M20 -100 h70 v70 h-70 z"/><path d="M55 -78 h30 M55 -50 h30" stroke-width="5"/>
+ </g>
+ <path d="M100 -65 h110" stroke="{a1}" stroke-width="4" stroke-dasharray="2 14"/>
+ <g stroke="{a2}" stroke-width="3">
+  <path d="M190 -40 h60 v60 h-60 z"/><path d="M220 -18 h30" stroke-width="5"/>
+ </g>
+</g>
+<path d="M-300 80 q90 -30 170 0 t170 0 t170 0" fill="none" stroke="#2a3446" stroke-width="3"/>
+<path d="M-300 112 q90 30 170 0 t170 0 t170 0" fill="none" stroke="#222b3b" stroke-width="3"/>
+{chip(-250, 200, 180, "immutable chain")}{chip(30, 200, 170, "cryptographic")}{chip(250, 200, 140, "vote")}"""
+
+
+def m_vision(a1, a2):
+    return f"""
+<g>
+ <rect x="-230" y="-140" width="460" height="280" rx="18" fill="#101724" stroke="#4a5870" stroke-width="2.5"/>
+ <path d="M-230 -20 h90 q40 0 40 -40 v-20 q0 -20 20 -20 h110 M110 20 q20 0 20 -20 v-140 M-90 20 q-20 0 -20 -20 v-60 q0 -20 -20 -20 h-100" fill="none" stroke="#2a3446" stroke-width="2"/>
+ <path d="M-160 -80 q60 10 120 -30 t120 10" fill="none" stroke="#5b6574" stroke-width="2" opacity="0.8"/>
+</g>
+<g fill="none" stroke-linecap="round">
+ <rect x="-190" y="-120" width="110" height="80" rx="6" stroke="{a1}" stroke-width="3.5"/>
+ <rect x="-40" y="-110" width="70" height="90" rx="6" stroke="{a2}" stroke-width="3.5"/>
+ <rect x="90" y="-70" width="80" height="60" rx="6" stroke="#5fd3ff" stroke-width="3.5"/>
+</g>
+<g font-family="{FONT}" font-size="11" fill="#9aa4b5">
+ <text x="-135" y="-96" text-anchor="middle">ship 0.92</text>
+ <text x="-5" y="-86" text-anchor="middle">boat 0.87</text>
+</g>
+{chip(-230, 190, 170, "real-time CV")}{chip(10, 190, 170, "tracking")}{chip(230, 190, 160, "edge camera")}"""
+
+
+def m_content(a1, a2):
+    return f"""
+<g fill="none" stroke-linecap="round">
+ <path d="M-190 -130 h120 l40 40 v150 h-160 z" stroke="{a1}" stroke-width="3"/>
+ <path d="M-70 -130 v40 h40" stroke="{a1}" stroke-width="3"/>
+ <path d="M-170 -80 h96 M-170 -50 h64" stroke="#9aa4b5" stroke-width="6"/>
+ <path d="M-150 30 h-40 a20 20 0 0 1 20 -20 h20 z" fill="{a2}" opacity="0.9"/>
+</g>
+<path d="M-70 -30 q160 -60 250 20" stroke="{a2}" stroke-width="4" stroke-dasharray="2 10" opacity="0.9"/>
+<g fill="none" stroke-linecap="round">
+ <path d="M240 -90 q14 -40 34 -60" stroke="{a1}" stroke-width="5"/>
+ <path d="M240 -90 q14 -40 34 -60" transform="rotate(72 240 -90)" stroke="{a1}" stroke-width="5"/>
+ <path d="M240 -90 q14 -40 34 -60" transform="rotate(144 240 -90)" stroke="{a1}" stroke-width="5"/>
+ <path d="M240 -90 q14 -40 34 -60" transform="rotate(216 240 -90)" stroke="{a1}" stroke-width="5"/>
+ <path d="M240 -90 q14 -40 34 -60" transform="rotate(288 240 -90)" stroke="{a1}" stroke-width="5"/>
+</g>
+<path d="M-190 150 h380" stroke="#2a3446" stroke-width="3"/>
+{chip(-240, 190, 170, "text · image · video")}{chip(10, 190, 150, "generation")}{chip(220, 190, 160, "LLM-driven")}"""
+
+
+def m_home(a1, a2):
+    return f"""
+<g fill="none" stroke-linecap="round" stroke-linejoin="round">
+ <path d="M0 -160 L-170 -30 v190 h340 v-190 z" stroke="{a1}" stroke-width="3.5" fill="rgba(255,255,255,0.03)"/>
+ <path d="M-40 -160 v60 h80 v-60" fill="none" stroke="{a2}" stroke-width="3"/>
+ <rect x="-80" y="30" width="60" height="60" rx="4" stroke="{a1}" stroke-width="3"/>
+ <rect x="30" y="30" width="60" height="60" rx="4" stroke="{a1}" stroke-width="3"/>
+ <path d="M-50 -10 v-60 h40 v60" fill="none" stroke="{a2}" stroke-width="3" opacity="0.7"/>
+</g>
+<g stroke="{a2}" stroke-width="2.5" opacity="0.85">
+ <path d="M-260 -30 h50 M-260 0 h70"/>
+</g>
+<g fill="none" stroke="{a1}" stroke-width="2.5">
+ <circle cx="0" cy="-180" r="16"/>
+ <path d="M0 -164 v-20" stroke-width="4"/>
+ <path d="M-160 40 h-46 M160 40 h46" stroke="#2a3446" stroke-width="3"/>
+</g>
+<circle cx="206" cy="-120" r="10" fill="none" stroke="#5fd3ff" stroke-width="2.5"/>
+<circle cx="232" cy="-92" r="14" fill="none" stroke="#5fd3ff" stroke-width="2.5"/>
+<circle cx="170" cy="-84" r="7" fill="none" stroke="#5fd3ff" stroke-width="2.5"/>
+<path d="M206 -110 L226 -94 M196 -92 l-18 18" stroke="#5fd3ff" stroke-width="2.5" opacity="0.7"/>
+{chip(-260, 180, 150, "automation")}{chip(-40, 180, 180, "sensors · scenes")}{chip(190, 180, 170, "offline first")}"""
+def m_hello(a1, a2):
+    return f"""
+<g fill="none" stroke-linecap="round">
+ <rect x="-330" y="-150" width="660" height="300" rx="14" fill="rgba(13,17,27,0.92)" stroke="#4a5870" stroke-width="2"/>
+ <path d="M-330 -106 h660" stroke="#2a3446" stroke-width="1.5"/>
+ <circle cx="-300" cy="-128" r="6" fill="{a2}"/><circle cx="-280" cy="-128" r="6" fill="#ffd166"/><circle cx="-260" cy="-128" r="6" fill="#86efac"/>
+ <text x="-30" y="-122" font-family="{FONT}" font-size="13" fill="#5b6574" text-anchor="middle">hello-world.sh</text>
+</g>
+<g font-family="{FONT}" font-size="17">
+ <text x="-302" y="-76" fill="{a1}">&gt;</text>
+ <text x="-278" y="-76" fill="#d7dee8">whoami</text>
+ <text x="-112" y="-76" fill="#8b95a5">julius - self-taught builder</text>
+ <text x="-302" y="-40" fill="{a1}">&gt;</text>
+ <text x="-278" y="-40" fill="#d7dee8">pwd</text>
+ <text x="-112" y="-40" fill="#8b95a5">/home/julius/src/self_driven</text>
+ <text x="-302" y="-4" fill="{a1}">&gt;</text>
+ <text x="-278" y="-4" fill="#d7dee8">npm run build</text>
+ <text x="-112" y="-4" fill="#86efac">compiled in 4.2s</text>
+ <text x="-302" y="32" fill="{a1}">&gt;</text>
+ <text x="-278" y="32" fill="#d7dee8">hello, world !</text>
+ <rect x="86" y="20" width="10" height="20" fill="{a1}"/>
+</g>
+<g stroke="{a2}" stroke-width="2.5" fill="none" opacity="0.9">
+ <path d="M-220 150 q60 -16 110 -4" stroke-dasharray="4 8"/>
+ <path d="M220 150 q-60 -16 -110 -4" stroke-dasharray="4 8"/>
+</g>
+{chip(-230, -205, 160, "learn in public")}{chip(180, -205, 170, "hello, world !")}{chip(0, 205, 190, "passion · curiosity · tinkering")}"""
+
+
+def m_buildpublic(a1, a2):
+    return f"""
+<g fill="none" stroke="#9aa4b5" stroke-width="3" stroke-linecap="round">
+ <path d="M0 -150 L-64 60 M0 -150 L64 60 M-46 20 h92"/>
+ <path d="M0 -150 L0 60" stroke-width="2" stroke-opacity="0.4"/>
+ <path d="M-38 -30 h76 M-30 -80 h60 M-20 -120 h40" stroke-opacity="0.8"/>
+ <path d="M0 -150 a26 26 0 0 1 52 0" stroke="{a2}" stroke-width="4"/>
+ <circle cx="52" cy="-150" r="6" fill="{a1}"/>
+</g>
+<g fill="none" stroke="{a1}" stroke-linecap="round">
+ <path d="M0 -170 a110 110 0 0 1 104 -38" stroke-width="2.5" stroke-dasharray="3 9" stroke-opacity="0.55"/>
+ <path d="M0 -182 a190 190 0 0 1 180 -62" stroke-width="2" stroke-dasharray="3 12" stroke-opacity="0.4"/>
+ <path d="M0 -196 a270 270 0 0 1 236 -70" stroke-width="1.5" stroke-dasharray="2 14" stroke-opacity="0.3"/>
+ <circle cx="104" cy="-208" r="5" fill="{a2}"/>
+ <circle cx="180" cy="-244" r="4" fill="{a2}"/>
+ <circle cx="236" cy="-266" r="3" fill="{a2}"/>
+</g>
+<path d="M-270 96 h112 l22 -30 l28 58 l32 -92 l26 56 h26 l22 8 h132" fill="none" stroke="{a2}" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" opacity="0.9"/>
+<path d="M-270 124 h540" stroke="#2a3446" stroke-width="2"/>
+{chip(-250, -220, 190, "no more private builds")}{chip(200, -220, 170, "shipping out loud")}{chip(-70, 210, 180, "commit · ship · repeat")}"""
+
+
+VARIANTS = {
+    "maritime-edge-ai-intel-platform": ("maritime_edge_ai", m_maritime, "orange", "Sentinel-1 · SAR"),
+    "notebooklm-local": ("local_notebooklm", m_local_rag, "violet", "private RAG workbench"),
+    "ai-investment-agent": ("ledgerline", m_ledgerline, "orange", "research only · never trades"),
+    "agentpacknest": ("agentpacknest", m_agentpack, "cyan", "portable agent environments"),
+    "Mome": ("mome", m_mome, "orange", "4-wheel robot · ROS1 Gazebo"),
+    "Mome_gen": ("mome_gen", m_momegen, "cyan", "URDF · xacro · nav stack"),
+    "neural-trading-bot": ("neural_trading_bot", m_trading, "rose", "roadmap"),
+    "autonomous-drone-swarm": ("drone_swarm", m_drone, "cyan", "roadmap"),
+    "defi-yield-optimizer": ("defi_yield", m_defi, "violet", "roadmap"),
+    "blockchain-voting-system": ("blockchain_voting", m_voting, "green", "roadmap"),
+    "computer-vision-surveillance": ("cv_surveillance", m_vision, "orange", "roadmap"),
+    "ai-content-generator": ("ai_content_gen", m_content, "violet", "roadmap"),
+    "smart-home-automation": ("smart_home", m_home, "green", "roadmap"),
+}
+
+
+BLOG_VARIANTS = {
+    "hello-world": ("hello world", m_hello, "orange", "learn in public"),
+    "why-i-build-in-public": ("building in public", m_buildpublic, "violet", "commit · ship · repeat"),
+    "maritime-edge-ai-vessel-detection": ("field note · maritime", m_maritime, "cyan", "detecting ships"),
+    "localnotebook-private-rag-with-mlops": ("field note · localnotebook", m_local_rag, "green", "private RAG · MLOps"),
+    "ledgerline-ai-investment-agent-safety-by-design": ("field note · ledgerline", m_ledgerline, "rose", "cannot trade · by design"),
+    "agentpacknest-portable-agent-environments": ("field note · agentpacknest", m_agentpack, "orange", "reproducible agents"),
+    "mome-ros-mobile-robot-simulation": ("field note · mome", m_mome, "violet", "ROS1 · Gazebo · nav"),
+}
+
+
+def main():
+    os.makedirs(OUT, exist_ok=True)
+    for slug, (title, fn, accent, tag) in VARIANTS.items():
+        svg = build(slug, title, fn, accent, chip1=tag, chip2="julius · selfdriven")
+        path = os.path.join(OUT, f"{slug}.svg")
+        with open(path, "w") as f:
+            f.write(svg)
+        print(f"wrote {path}")
+    for slug, (title, fn, accent, tag) in BLOG_VARIANTS.items():
+        svg = build(slug, title, fn, accent, chip1=tag, chip2="field note · julius")
+        path = os.path.join(OUT, f"{slug}.svg")
+        with open(path, "w") as f:
+            f.write(svg)
+        print(f"wrote {path}")
+
+
+if __name__ == "__main__":
+    main()

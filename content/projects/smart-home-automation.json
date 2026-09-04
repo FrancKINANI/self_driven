@@ -4,22 +4,28 @@
   "title": "Smart Home Automation System",
   "description": "IoT-based home automation system with voice control, mobile app, and AI-powered energy optimization for modern smart homes.",
   "date": "2024-06-01",
-  "tags": ["IoT", "Smart Home", "AI", "Mobile Development", "Voice Control"],
-  "tech": ["Python", "React Native", "Node.js", "MQTT", "TensorFlow", "Raspberry Pi", "Arduino"],
-  "github": "https://github.com/selfdriven/smart-home-automation",
-  "live": "https://smart-home-demo.com",
-  "demo": "https://demo.smart-home.com",
-  "impact": "Reduced energy consumption by 35% while improving home comfort and security",
-  "status": "completed",
-  "category": "IoT",
-  "featured": true,
-  "published": true,
-  "image": "https://readdy.ai/api/search-image?query=Smart%20home%20automation%20system%20with%20IoT%20devices%2C%20mobile%20app%20interface%2C%20voice%20control%2C%20energy%20monitoring%20dashboard%2C%20modern%20connected%20home%20technology&width=600&height=400&seq=smart-home&orientation=landscape",
-  "screenshots": [
-    "/images/projects/smart-home/dashboard.png",
-    "/images/projects/smart-home/mobile-app.png",
-    "/images/projects/smart-home/energy-analytics.png"
+  "tags": [
+    "IoT",
+    "Smart Home",
+    "AI",
+    "Mobile Development",
+    "Voice Control"
   ],
+  "tech": [
+    "Python",
+    "React Native",
+    "Node.js",
+    "MQTT",
+    "TensorFlow",
+    "Raspberry Pi",
+    "Arduino"
+  ],
+  "impact": "Roadmap concept — in development",
+  "status": "planned",
+  "category": "IoT",
+  "featured": false,
+  "published": true,
+  "image": "/covers/smart-home-automation.png",
   "features": [
     "Voice control integration with Alexa and Google Assistant",
     "Mobile app for remote control and monitoring",

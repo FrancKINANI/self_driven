@@ -20,6 +20,9 @@ export async function getAllBlogPosts(): Promise<BlogPost[]> {
   const posts: BlogPost[] = [];
 
   for (const file of files) {
+    // Skip template files (underscore prefix)
+    if (file.startsWith('_')) continue;
+
     if (file.endsWith('.md')) {
       try {
         const filePath = path.join(blogDir, file);
@@ -41,9 +44,12 @@ export async function getAllBlogPosts(): Promise<BlogPost[]> {
           featured: data.featured || false,
           published: data.published !== false,
           readTime: data.readTime || calculateReadTime(content),
-          image: data.image || generateDefaultImage(data.title || 'Blog Post'),
+          image: data.image || generateDefaultImage(),
           seo: data.seo || {}
         };
+
+        // Only published posts appear in lists
+        if (!post.published) continue;
 
         posts.push(post);
       } catch (error) {
@@ -82,9 +88,12 @@ export async function getBlogPost(slug: string): Promise<BlogPost | null> {
       featured: data.featured || false,
       published: data.published !== false,
       readTime: data.readTime || calculateReadTime(content),
-      image: data.image || generateDefaultImage(data.title || 'Blog Post'),
+      image: data.image || generateDefaultImage(),
       seo: data.seo || {}
     };
+
+    // Unpublished posts are not accessible
+    if (!post.published) return null;
 
     return post;
   } catch (error) {
@@ -105,6 +114,9 @@ export async function getAllProjects(): Promise<Project[]> {
   const projects: Project[] = [];
 
   for (const file of files) {
+    // Skip template files (underscore prefix)
+    if (file.startsWith('_')) continue;
+
     if (file.endsWith('.json')) {
       try {
         const filePath = path.join(projectsDir, file);
@@ -119,6 +131,9 @@ export async function getAllProjects(): Promise<Project[]> {
           slug: data.slug || slug,
           published: data.published !== false
         };
+
+        // Only published projects appear in lists
+        if (!project.published) continue;
 
         projects.push(project);
       } catch (error) {
@@ -151,6 +166,9 @@ export async function getProject(slug: string): Promise<Project | null> {
       published: data.published !== false
     };
 
+    // Unpublished projects are not accessible
+    if (!project.published) return null;
+
     return project;
   } catch (error) {
     console.error(`Error loading project ${slug}:`, error);
@@ -166,8 +184,7 @@ function calculateReadTime(content: string): string {
   return `${minutes} min read`;
 }
 
-// Helper function to generate default images
-function generateDefaultImage(title: string): string {
-  const encodedTitle = encodeURIComponent(title);
-  return `https://readdy.ai/api/search-image?query=${encodedTitle}&width=400&height=250&orientation=landscape`;
+// Local fallback cover for items without an image (kept local — no external image service)
+function generateDefaultImage(): string {
+  return '/covers/hello-world.png';
 }

@@ -1,17 +1,14 @@
-'use client';
-
 import Link from 'next/link';
-import Image from 'next/image';
 import { notFound } from 'next/navigation';
 import { getBlogPost } from '@/lib/content-loader';
-import { BlogPost as BlogPostType } from '@/lib/types';
+import SafeImage from '@/components/ui/SafeImage';
 
 interface BlogPostProps {
   postId: string;
 }
 
 export default async function BlogPost({ postId }: BlogPostProps) {
-  // Load the blog post from markdown file
+  // Load the blog post from markdown file (server-side at build time)
   const post = await getBlogPost(postId);
 
   if (!post) {
@@ -31,7 +28,7 @@ export default async function BlogPost({ postId }: BlogPostProps) {
   };
 
   return (
-    <div className="pt-24 pb-16 px-6 bg-gray-900 min-h-screen">
+    <div className="min-h-screen px-6 pt-28 pb-16">
       <div className="container mx-auto max-w-4xl">
         <div className="mb-8">
           <Link 
@@ -48,21 +45,17 @@ export default async function BlogPost({ postId }: BlogPostProps) {
         <article>
           {post.image && (
             <div className="h-64 md:h-80 overflow-hidden rounded-2xl mb-8 relative">
-              <Image
+              <SafeImage
                 src={post.image}
                 alt={post.title}
-                fill
                 className="object-cover object-top"
                 sizes="(max-width: 768px) 100vw, (max-width: 1200px) 80vw, 1200px"
-                onError={(e) => {
-                  e.currentTarget.style.display = 'none';
-                }}
               />
             </div>
           )}
 
           <header className="mb-8">
-            <div className="flex items-center gap-4 mb-4 text-sm text-gray-400">
+            <div className="flex flex-wrap items-center gap-x-4 gap-y-2 mb-4 text-sm text-gray-400">
               <span className="px-3 py-1 bg-orange-500/20 text-orange-400 rounded-full">
                 {post.category}
               </span>

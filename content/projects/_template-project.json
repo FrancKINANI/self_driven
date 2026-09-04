@@ -2,8 +2,20 @@
   "title": "🚀 Project Template - Copy This File",
   "description": "This is a comprehensive template showing all available fields for projects. Copy this file, rename it (remove the underscore), and modify it for your own projects. The filename becomes the URL slug.",
   "date": "2024-01-01",
-  "tags": ["Template", "Example", "Guide", "Documentation"],
-  "tech": ["React", "TypeScript", "Node.js", "MongoDB", "Docker", "AWS"],
+  "tags": [
+    "Template",
+    "Example",
+    "Guide",
+    "Documentation"
+  ],
+  "tech": [
+    "React",
+    "TypeScript",
+    "Node.js",
+    "MongoDB",
+    "Docker",
+    "AWS"
+  ],
   "github": "https://github.com/yourusername/your-project",
   "live": "https://your-project-demo.com",
   "demo": "https://demo.your-project.com",
@@ -11,8 +23,8 @@
   "status": "completed",
   "category": "Web Development",
   "featured": false,
-  "published": true,
-  "image": "https://readdy.ai/api/search-image?query=Modern%20web%20application%20interface%20with%20clean%20design%20and%20professional%20layout&width=600&height=400&orientation=landscape",
+  "published": false,
+  "image": "/covers/hello-world.png",
   "screenshots": [
     "/images/projects/your-project/screenshot1.png",
     "/images/projects/your-project/screenshot2.png",

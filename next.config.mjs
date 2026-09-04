@@ -8,10 +8,15 @@ const nextConfig = {
   compress: true,
   poweredByHeader: false,
 
-  // Image optimization (keeping unoptimized for static export)
+  // Image optimization (kept unoptimized for static export / GitHub Pages)
   images: {
     unoptimized: true,
-    domains: ['readdy.ai'],
+    remotePatterns: [
+      {
+        protocol: 'https',
+        hostname: 'readdy.ai',
+      },
+    ],
     formats: ['image/webp', 'image/avif'],
     deviceSizes: [640, 750, 828, 1080, 1200, 1920, 2048, 3840],
     imageSizes: [16, 32, 48, 64, 96, 128, 256, 384],
@@ -19,26 +24,6 @@ const nextConfig = {
 
   typescript: {
     // ignoreBuildErrors: true,
-  },
-
-  // Experimental features (removed problematic ones for static export)
-  experimental: {
-    scrollRestoration: true,
-  },
-
-  // Webpack optimizations
-  webpack: (config, { dev, isServer }) => {
-    // Fix for static export
-    if (!isServer) {
-      config.resolve.fallback = {
-        ...config.resolve.fallback,
-        fs: false,
-        path: false,
-        crypto: false,
-      };
-    }
-
-    return config;
   },
 
   // Environment variables

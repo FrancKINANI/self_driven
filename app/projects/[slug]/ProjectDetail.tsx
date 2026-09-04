@@ -1,17 +1,20 @@
-'use client';
-
 import Link from 'next/link';
-import Image from 'next/image';
 import { notFound } from 'next/navigation';
 import { getProject } from '@/lib/content-loader';
-import { Project } from '@/lib/types';
+import SafeImage from '@/components/ui/SafeImage';
 
 interface ProjectDetailProps {
   slug: string;
 }
 
+const STATUS_STYLES: Record<string, { dot: string; text: string; label: string }> = {
+  completed: { dot: 'bg-emerald-400', text: 'text-emerald-400', label: 'shipped' },
+  'in-progress': { dot: 'bg-amber-400', text: 'text-amber-400', label: 'building' },
+  planned: { dot: 'bg-sky-400', text: 'text-sky-400', label: 'planned' },
+};
+
 export default async function ProjectDetail({ slug }: ProjectDetailProps) {
-  // Load the project from JSON file
+  // Load the project from JSON file (server-side at build time)
   const project = await getProject(slug);
 
   if (!project) {
@@ -30,21 +33,10 @@ export default async function ProjectDetail({ slug }: ProjectDetailProps) {
     }
   };
 
-  const getStatusColor = (status: string) => {
-    switch (status) {
-      case 'completed':
-        return 'bg-green-500/20 text-green-400';
-      case 'in-progress':
-        return 'bg-yellow-500/20 text-yellow-400';
-      case 'planned':
-        return 'bg-blue-500/20 text-blue-400';
-      default:
-        return 'bg-gray-500/20 text-gray-400';
-    }
-  };
+  const status = project.status ? STATUS_STYLES[project.status] : null;
 
   return (
-    <div className="pt-24 pb-16 px-6 bg-gray-900 min-h-screen">
+    <div className="min-h-screen px-6 pt-28 pb-16">
       <div className="container mx-auto max-w-4xl">
         {/* Back Navigation */}
         <div className="mb-8">
@@ -63,15 +55,11 @@ export default async function ProjectDetail({ slug }: ProjectDetailProps) {
           {/* Hero Image */}
           {project.image && (
             <div className="h-64 md:h-80 overflow-hidden rounded-2xl mb-8 relative">
-              <Image
+              <SafeImage
                 src={project.image}
                 alt={project.title}
-                fill
                 className="object-cover object-top"
                 sizes="(max-width: 768px) 100vw, (max-width: 1200px) 80vw, 1200px"
-                onError={(e) => {
-                  e.currentTarget.style.display = 'none';
-                }}
               />
             </div>
           )}
@@ -83,9 +71,10 @@ export default async function ProjectDetail({ slug }: ProjectDetailProps) {
                 {project.category}
               </span>
               <span>{formatDate(project.date)}</span>
-              {project.status && (
-                <span className={`px-3 py-1 rounded-full text-xs ${getStatusColor(project.status)}`}>
-                  {project.status.replace('-', ' ')}
+              {status && (
+                <span className={`flex items-center gap-1.5 rounded-full border border-white/10 bg-white/[0.03] px-3 py-1 font-maple text-[10px] uppercase tracking-widest ${status.text}`}>
+                  <span className={`h-1.5 w-1.5 rounded-full ${status.dot}`} />
+                  {status.label}
                 </span>
               )}
             </div>
@@ -210,15 +199,11 @@ export default async function ProjectDetail({ slug }: ProjectDetailProps) {
               <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-4">
                 {project.screenshots.map((screenshot, index) => (
                   <div key={index} className="relative h-48 rounded-lg overflow-hidden bg-gray-800">
-                    <Image
+                    <SafeImage
                       src={screenshot}
                       alt={`${project.title} screenshot ${index + 1}`}
-                      fill
                       className="object-cover hover:scale-105 transition-transform duration-300"
                       sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
-                      onError={(e) => {
-                        e.currentTarget.style.display = 'none';
-                      }}
                     />
                   </div>
                 ))}

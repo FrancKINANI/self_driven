@@ -4,10 +4,10 @@ module.exports = {
   theme: {
     extend: {
       fontFamily: {
-        pacifico: ["var(--font-pacifico)", "cursive"],
-        courgette: ["var(--font-courgette)", "cursive"],
-        heading: ["var(--font-pacifico)", "cursive"],
-        body: ["var(--font-courgette)", "cursive"],
+        sans: ["var(--font-sans)", "ui-sans-serif", "system-ui", "-apple-system", "Segoe UI", "Roboto", "Helvetica Neue", "Arial", "sans-serif"],
+        maple: ["var(--font-maple-mono)", "ui-monospace", "SF Mono", "Monaco", "Inconsolata", "Cascadia Mono", "monospace"],
+        heading: ["var(--font-maple-mono)", "ui-monospace", "SF Mono", "Monaco", "Inconsolata", "Cascadia Mono", "monospace"],
+        body: ["var(--font-sans)", "ui-sans-serif", "system-ui", "-apple-system", "Segoe UI", "Roboto", "Helvetica Neue", "Arial", "sans-serif"],
       },
     },
   },

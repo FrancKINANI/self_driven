@@ -4,22 +4,26 @@
   "title": "AI Content Generator",
   "description": "Large language model fine-tuned for technical writing, capable of generating documentation, code comments, and technical articles with high accuracy.",
   "date": "2024-02-15",
-  "tags": ["AI", "NLP", "Content Generation", "Machine Learning"],
-  "tech": ["Python", "Transformers", "PyTorch", "FastAPI", "Docker", "Redis"],
-  "github": "https://github.com/selfdriven/ai-content-generator",
-  "live": "https://ai-content-writer.com",
-  "demo": "https://demo.ai-content-writer.com",
-  "impact": "Reduced documentation time by 60% for development teams",
-  "status": "completed",
-  "category": "AI/ML",
-  "featured": true,
-  "published": true,
-  "image": "https://readdy.ai/api/search-image?query=AI%20content%20generation%20interface%20with%20text%20editor%2C%20neural%20network%20visualization%2C%20automated%20writing%20assistant%2C%20technical%20documentation%20generator%20in%20modern%20dark%20theme&width=600&height=400&seq=ai-content&orientation=landscape",
-  "screenshots": [
-    "/images/projects/ai-content/editor.png",
-    "/images/projects/ai-content/templates.png",
-    "/images/projects/ai-content/analytics.png"
+  "tags": [
+    "AI",
+    "NLP",
+    "Content Generation",
+    "Machine Learning"
   ],
+  "tech": [
+    "Python",
+    "Transformers",
+    "PyTorch",
+    "FastAPI",
+    "Docker",
+    "Redis"
+  ],
+  "impact": "Roadmap concept — in development",
+  "status": "planned",
+  "category": "AI/ML",
+  "featured": false,
+  "published": true,
+  "image": "/covers/ai-content-generator.png",
   "features": [
     "Fine-tuned language model for technical writing",
     "Multiple content templates (docs, blogs, comments)",

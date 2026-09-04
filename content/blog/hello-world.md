@@ -1,115 +1,48 @@
 ---
-title: "Hello World: My Journey into AI Development"
-date: "2024-01-01"
-tags: ["AI", "Learning", "Python", "Neural Networks", "Beginner"]
+title: "Hello World: Meet Julius"
+date: "2026-08-30"
+tags: ["Personal", "AI", "Robotics", "Getting Started"]
 category: "Personal"
 featured: true
 published: true
-description: "My first steps into AI development - building a neural network from scratch and the lessons learned along the way"
-image: "https://readdy.ai/api/search-image?query=Neural%20network%20visualization%20with%20glowing%20nodes%20and%20connections%2C%20AI%20development%20workspace%20with%20code%20and%20data%20visualizations&width=600&height=400&orientation=landscape"
+description: "A real introduction: who I am, why this site exists, and what I am building."
+image: "/covers/hello-world.png"
 readTime: "4 min read"
-excerpt: "The story of my first AI project - from complete beginner to building a working neural network, including all the mistakes and breakthroughs along the way."
+excerpt: "After years of building in private, this site is where I introduce myself properly — the projects, the detours, and what I am working on now."
 ---
 
-# Hello World: My Journey into AI Development
+Every software project starts with a hello world. This site is mine.
 
-Welcome to my first blog post on SelfDriven.ai! 🎉
+A quick introduction: I am Julius, a self-driven developer who spends most of my time on AI, machine learning, local AI, and robotics. Everything I build is public on my GitHub, and this site is where I write about how the work actually gets done.
 
-This is more than just a "hello world" - it's the story of how I took my first steps into the fascinating world of artificial intelligence. If you're just starting your AI journey, this post is for you.
+## Why This Site
 
-## The Beginning: Why AI?
+For a long time this site presented a fictional persona with made-up projects. I am done with that. This version of the site is about the real work: repositories you can open, code you can read, and problems I actually spent months on.
 
-Like many developers, I was initially intimidated by AI and machine learning. The math seemed overwhelming, the concepts abstract, and the field dominated by PhD researchers. But curiosity got the better of me when I realized AI wasn't just academic theory - it was solving real problems and creating incredible opportunities.
+The blog posts here are written after the fact, from the commit history. When I say a system detects vessels on satellite radar imagery, there is a repository that shows exactly how. When I say a RAG pipeline is fully local, there is a docker-compose file that proves it. The writing is commentary on the code, never a substitute for it.
 
-## My First Project: A Simple Neural Network
+## What I Am Working On
 
-I decided to start with the classic "Hello World" of AI: building a neural network from scratch to recognize handwritten digits. No frameworks, no shortcuts - just pure Python and mathematics.
+The projects page holds the current picture, but the short version is:
 
-### The Challenge
+- Maritime Edge AI, an edge platform that runs vessel detection on real Sentinel-1 SAR satellite scenes with an INT8-quantized YOLOv8 model, on constrained CPU-only hardware
+- LocalNotebook, a local, privacy-first NotebookLM alternative with retrieval, reranking, and full MLOps tracking
+- Ledgerline, a multi-agent investment research workspace where observability grows faster than authority and agents are sealed off from real capital by design
+- agentpacknest, a Rust CLI that captures an AI coding agent's environment, memory, and secrets into one portable bundle
+- Mome and Mome Gen, ROS1 simulations of a four-wheel robot doing mapping, localization, and autonomous navigation
 
-```python
-# My first attempt at a neural network (spoiler: it didn't work)
-def neural_network(input_data):
-    # I had no idea what I was doing
-    result = input_data * 0.5 + 0.3
-    return result
-```
+The future projects page lists the concepts I am still shaping. Some of them will ship, some will be abandoned, and the record will show both.
 
-Yeah, that's not how neural networks work. 😅
+## How I Work
 
-### The Learning Process
+I do not follow a single framework or stack. Each project picks the tools that fit the problem: Python and FastAPI for the edge platform, TypeScript and Next.js for the agent workspace, Rust for the CLI, ROS1 and Gazebo for the robots. The common thread is that everything must run, and ideally run locally, without depending on services I do not control.
 
-After countless tutorials, YouTube videos, and Stack Overflow searches, I finally understood the key concepts:
+I also keep a strict habit: unfinished work stays public and honestly labeled. A README that says in-progress is a promise, not an admission.
 
-- **Neurons**: Simple mathematical functions that process inputs
-- **Layers**: Groups of neurons working together
-- **Weights and Biases**: The "knowledge" the network learns
-- **Backpropagation**: How the network learns from mistakes
+## What to Expect Here
 
-### The Breakthrough
+The blog will cover the engineering story behind each project: the design decisions, the failures that taught me the most, and the specifics of edge deployment, RAG evaluation, multi-agent safety, and robot navigation. All of it ties back to repositories you can explore.
 
-```python
-import numpy as np
+If you are learning similar things on your own, I hope the record of how these projects were actually built is useful to you. The best part of building in public is that the notes I write for my future self end up helping other people too.
 
-class SimpleNeuralNetwork:
-    def __init__(self, input_size, hidden_size, output_size):
-        # Initialize weights randomly
-        self.W1 = np.random.randn(input_size, hidden_size) * 0.1
-        self.W2 = np.random.randn(hidden_size, output_size) * 0.1
-        self.b1 = np.zeros((1, hidden_size))
-        self.b2 = np.zeros((1, output_size))
-
-    def forward(self, X):
-        # Forward propagation
-        self.z1 = np.dot(X, self.W1) + self.b1
-        self.a1 = self.sigmoid(self.z1)
-        self.z2 = np.dot(self.a1, self.W2) + self.b2
-        self.a2 = self.sigmoid(self.z2)
-        return self.a2
-
-    def sigmoid(self, x):
-        return 1 / (1 + np.exp(-np.clip(x, -250, 250)))
-```
-
-When I finally saw my network correctly classify its first handwritten digit, I felt like I had unlocked a superpower! 🚀
-
-## Key Lessons Learned
-
-### 1. Start Simple, Think Big
-Don't try to build GPT-4 on day one. Master the fundamentals first.
-
-### 2. Math is Your Friend
-You don't need a PhD, but understanding basic linear algebra and calculus helps tremendously.
-
-### 3. Debugging AI is Different
-Traditional debugging techniques don't always work. Sometimes your code is perfect, but your data or model architecture isn't.
-
-### 4. Patience is Essential
-AI models can take time to train, and results aren't always immediate.
-
-## What's Next?
-
-This first project opened up an entire world of possibilities. I'm now working on:
-
-- **Computer Vision**: Teaching machines to "see" and understand images
-- **Natural Language Processing**: Helping computers understand human language
-- **Reinforcement Learning**: Creating AI that learns through trial and error
-
-## Resources That Helped Me
-
-- **3Blue1Brown's Neural Network Series**: Best visual explanations ever
-- **Andrew Ng's Machine Learning Course**: Solid mathematical foundation
-- **Hands-On Machine Learning**: Practical implementation guide
-- **Kaggle**: Real datasets and competitions to practice
-
-## Final Thoughts
-
-Starting in AI felt overwhelming, but taking that first step was the hardest part. Every expert was once a beginner, and every complex system started with simple components.
-
-If you're thinking about diving into AI, my advice is simple: **just start**. Pick a small project, get your hands dirty with code, and don't worry about understanding everything immediately.
-
-The future belongs to those who can work alongside AI, and that future starts with your first "Hello World" moment.
-
----
-
-**What was your first AI project?** I'd love to hear about your journey in the comments or connect with me on social media. Let's learn and build the future together! 🤖✨
+Hello world. Let's build.

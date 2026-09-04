@@ -4,9 +4,9 @@ date: "2024-01-01"
 tags: ["Template", "Guide", "Documentation", "Writing"]
 category: "Tutorial"
 featured: false
-published: true
+published: false
 description: "A comprehensive template for creating blog posts. Copy this file, rename it (remove the underscore), and modify it for your own content."
-image: "https://readdy.ai/api/search-image?query=Blog%20writing%20template%20with%20modern%20design%20and%20clean%20layout&width=600&height=400&orientation=landscape"
+image: "/covers/hello-world.png"
 readTime: "5 min read"
 excerpt: "Learn how to create engaging blog posts using this comprehensive template with examples and best practices."
 ---

@@ -1,0 +1,44 @@
+{
+  "id": "Mome_gen",
+  "slug": "Mome_gen",
+  "title": "Mome Gen — 4-Wheel ROS Robot",
+  "description": "A generated four-wheel mobile robot simulation with ROS1 Noetic, Gazebo, and RViz for mapping, localization, and autonomous navigation tasks.",
+  "date": "2024-07-13",
+  "tags": [
+    "Robotics",
+    "ROS1",
+    "Gazebo",
+    "Simulation",
+    "Mobile Robot"
+  ],
+  "tech": [
+    "ROS1 Noetic",
+    "Gazebo",
+    "RViz",
+    "Python",
+    "xacro",
+    "Navigation Stack"
+  ],
+  "github": "https://github.com/FrancKINANI/Mome_gen",
+  "impact": "Working four-wheel robot simulation package (URDF, launch files, planners) on Ubuntu 20.04",
+  "status": "completed",
+  "category": "Robotics",
+  "featured": false,
+  "published": true,
+  "image": "/covers/Mome_gen.png",
+  "features": [
+    "Four-wheel mobile robot URDF (xacro)",
+    "Gazebo world and sensor integration",
+    "Mapping, localization, and navigation launch stacks",
+    "RViz visualization configuration"
+  ],
+  "challenges": [
+    "Designing a drivable four-wheel kinematic model in URDF",
+    "Configuring local and global planners"
+  ],
+  "learnings": [
+    "URDF modeling for mobile robots",
+    "ROS navigation stack configuration",
+    "Simulating wheeled platforms end-to-end"
+  ]
+}

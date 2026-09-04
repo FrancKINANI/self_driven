@@ -4,8 +4,20 @@
   "title": "Autonomous Robot",
   "description": "A robot that navigates and maps its environment using AI and SLAM algorithms.",
   "date": "2024-01-05",
-  "tags": ["Robotics", "AI", "Computer Vision", "SLAM"],
-  "tech": ["ROS2", "Python", "OpenCV", "SLAM", "Raspberry Pi", "LiDAR"],
+  "tags": [
+    "Robotics",
+    "AI",
+    "Computer Vision",
+    "SLAM"
+  ],
+  "tech": [
+    "ROS2",
+    "Python",
+    "OpenCV",
+    "SLAM",
+    "Raspberry Pi",
+    "LiDAR"
+  ],
   "github": "https://github.com/selfdriven/autonomous-robot",
   "live": "https://robot-demo.com",
   "demo": "https://simulator.robot-demo.com",
@@ -13,8 +25,8 @@
   "status": "completed",
   "category": "Robotics",
   "featured": false,
-  "published": true,
-  "image": "https://readdy.ai/api/search-image?query=Autonomous%20robot%20with%20sensors%20and%20cameras%20navigating%20indoor%20environment%2C%20SLAM%20mapping%20visualization%2C%20robotics%20laboratory%20with%20orange%20accent%20lighting&width=600&height=400&seq=autonomous-robot&orientation=landscape",
+  "published": false,
+  "image": "/covers/hello-world.png",
   "screenshots": [
     "/images/projects/autonomous-robot/navigation.png",
     "/images/projects/autonomous-robot/mapping.png",

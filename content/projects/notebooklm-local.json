@@ -1,0 +1,52 @@
+{
+  "id": "notebooklm-local",
+  "slug": "notebooklm-local",
+  "title": "LocalNotebook — RAG System with MLOps",
+  "description": "A local, privacy-first NotebookLM alternative with multi-source ingestion, semantic retrieval, reranking, and grounded generation — backed by full MLOps experiment tracking.",
+  "date": "2026-05-14",
+  "tags": [
+    "RAG",
+    "LLM",
+    "Local AI",
+    "NLP",
+    "MLOps",
+    "Privacy"
+  ],
+  "tech": [
+    "Python",
+    "LangChain",
+    "ChromaDB",
+    "FastAPI",
+    "Ollama",
+    "MLflow",
+    "DVC",
+    "RAGAS",
+    "Docker",
+    "Streamlit"
+  ],
+  "github": "https://github.com/FrancKINANI/notebooklm-local",
+  "impact": "Comparative RAG evaluation of a 1.2B hybrid SSM+Attention model against llama3:8b, fully tracked in MLflow",
+  "status": "completed",
+  "category": "AI/ML",
+  "featured": true,
+  "published": true,
+  "image": "/covers/notebooklm-local.png",
+  "features": [
+    "Multi-source ingestion (PDF, TXT, HTML, MD) with chunking",
+    "Semantic retrieval + cross-encoder reranking on ChromaDB",
+    "Grounded generation with a local LLM (no cloud dependency)",
+    "RAGAS evaluation: faithfulness, answer relevancy, context precision/recall",
+    "MLflow experiment tracking and DVC data versioning",
+    "FastAPI backend + Streamlit interface, Docker Compose deployment"
+  ],
+  "challenges": [
+    "Fairly comparing architecturally distinct models (SSM+Attn vs Transformer)",
+    "Keeping the whole pipeline local and reproducible",
+    "Measuring retrieval quality beyond simple similarity"
+  ],
+  "learnings": [
+    "Production-grade RAG system architecture",
+    "MLOps discipline: tracking, versioning, and evaluation",
+    "Running small language models efficiently on local hardware"
+  ]
+}

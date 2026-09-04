@@ -1,0 +1,43 @@
+# CI/Automation Hook Definitions
+
+# Hook: pre-commit
+# Runs before each git commit
+# Purpose: Validate code quality, run linting, check for TODOs
+
+pre-commit:
+  commands:
+    - echo "Running pre-commit checks..."
+    - npx eslint .
+    - npx eslint --fix .
+  enabled: true
+
+# Hook: post-merge
+# Runs after git merge operations
+# Purpose: Update dependencies, rebuild if needed
+
+post-merge:
+  commands:
+    - echo "Running post-merge checks..."
+    - pnpm install --frozen-lockfile
+  enabled: true
+
+# Hook: pre-push
+# Runs before git push
+# Purpose: Run full test suite, verify build
+
+pre-push:
+  commands:
+    - echo "Running pre-push checks..."
+    - pnpm test
+    - pnpm build
+  enabled: true
+
+# Hook: spec-created
+# Runs after a new spec is created
+# Purpose: Index the spec, trigger related workflows
+
+spec-created:
+  commands:
+    - echo "New spec created, indexing..."
+    - pnpm speckit-index
+  enabled: false

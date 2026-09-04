@@ -1,0 +1,52 @@
+{
+  "id": "maritime-edge-ai-intel-platform",
+  "slug": "maritime-edge-ai-intel-platform",
+  "title": "Maritime Edge AI Intelligence Platform",
+  "description": "A high-performance microservice-based edge platform that ingests, preprocesses, and detects marine vessels on real Sentinel-1 SAR satellite imagery with an INT8-quantized YOLOv8 detector.",
+  "date": "2026-06-26",
+  "tags": [
+    "Edge AI",
+    "Computer Vision",
+    "SAR",
+    "Satellite",
+    "Microservices",
+    "YOLOv8",
+    "Remote Sensing"
+  ],
+  "tech": [
+    "Python",
+    "YOLOv8",
+    "ONNX",
+    "FastAPI",
+    "Docker",
+    "Redis",
+    "SQLite",
+    "GCP"
+  ],
+  "github": "https://github.com/FrancKINANI/maritime-edge-ai-intel-platform",
+  "impact": "Operational vessel detection from real Copernicus Sentinel-1 radar scenes on constrained edge hardware",
+  "status": "in-progress",
+  "category": "AI/ML",
+  "featured": true,
+  "published": true,
+  "image": "/covers/maritime-edge-ai-intel-platform.png",
+  "features": [
+    "Ingests real Sentinel-1 IW GRDH scenes (not simulated)",
+    "5 preprocessing pipelines (raw to MVSSD-enhanced full chain)",
+    "INT8-quantized YOLOv8 ONNX detection with NMS post-processing",
+    "GCP georeferencing: pixel to (lat, lon) with zero error at control points",
+    "AIS ground truth via Global Fishing Watch API v3 for dark vessel detection",
+    "TLE-based satellite tracking (SatNOGS + Celestrak fallback)",
+    "Territorial waters / EEZ / high seas zone classification and 3 operational modes"
+  ],
+  "challenges": [
+    "Constrained, CPU-only satellite environment — quantization and latency tuning",
+    "Aligning radar geometry with vessel ground truth from AIS",
+    "Coordinating multiple microservices with shared Redis cache"
+  ],
+  "learnings": [
+    "Real SAR data processing and radar geometry",
+    "Model quantization and deployment on edge targets",
+    "Microservice orchestration for a remote-sensing pipeline"
+  ]
+}

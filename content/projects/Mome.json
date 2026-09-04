@@ -1,0 +1,46 @@
+{
+  "id": "Mome",
+  "slug": "Mome",
+  "title": "Mome — Mobile Robot Simulation",
+  "description": "A mobile robot simulation in ROS1 Noetic, Gazebo, and RViz covering mapping, localization, and autonomous navigation of a four-wheel robot through a simulated environment.",
+  "date": "2024-07-17",
+  "tags": [
+    "Robotics",
+    "ROS1",
+    "Gazebo",
+    "Simulation",
+    "Navigation",
+    "SLAM"
+  ],
+  "tech": [
+    "ROS1 Noetic",
+    "Gazebo",
+    "RViz",
+    "Python",
+    "xacro",
+    "Navigation Stack"
+  ],
+  "github": "https://github.com/FrancKINANI/Mome",
+  "impact": "Full mapping → localization → autonomous navigation pipeline running in simulation on Ubuntu 20.04",
+  "status": "completed",
+  "category": "Robotics",
+  "featured": false,
+  "published": true,
+  "image": "/covers/Mome.png",
+  "features": [
+    "Environment mapping with onboard sensors",
+    "Robot localization within the mapped environment",
+    "Autonomous navigation across the map",
+    "Launch files for Gazebo, RViz, and navigation",
+    "URDF robot description (xacro) and planner configuration"
+  ],
+  "challenges": [
+    "Tuning costmaps and planners for a four-wheel robot",
+    "Bringing up ROS1 Noetic + Gazebo + RViz on Ubuntu 20.04"
+  ],
+  "learnings": [
+    "ROS1 architecture and package structure",
+    "SLAM, localization, and navigation stack fundamentals",
+    "Simulation-first robotics development"
+  ]
+}

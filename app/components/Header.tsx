@@ -1,128 +1,129 @@
 'use client';
 
 import Link from 'next/link';
-import { useState, useEffect } from 'react';
-import SearchBar from '@/components/ui/SearchBar';
+import { usePathname } from 'next/navigation';
+import { useState } from 'react';
+
+const links = [
+  { href: '/', label: 'Home' },
+  { href: '/projects', label: 'Projects' },
+  { href: '/future-projects', label: 'Future Projects' },
+  { href: '/blog', label: 'Blog' },
+  { href: '/about', label: 'About' },
+  { href: '/contact', label: 'Contact' },
+];
 
 export default function Header() {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
-  const [isSearchOpen, setIsSearchOpen] = useState(false);
+  const pathname = usePathname() || '/';
+
+  const isActive = (href: string) => {
+    if (href === '/') return pathname === '/';
+    return pathname === href || pathname.startsWith(`${href}/`);
+  };
 
   return (
-    <header className="fixed top-0 w-full bg-gray-900/95 backdrop-blur-sm border-b border-gray-800 z-50">
+    <header className="fixed top-0 z-50 w-full border-b border-white/5 bg-[#05060b]/75 backdrop-blur-xl">
+      {/* Gradient hairline */}
+      <div className="absolute top-0 left-0 right-0 h-px bg-gradient-to-r from-transparent via-orange-500/40 to-transparent" />
+
       <nav className="container mx-auto px-6 py-4">
-        <div className="flex items-center justify-between">
-          <Link href="/" className="text-2xl font-bold text-orange-400 font-pacifico">
-            SelfDriven.ai
+        <div className="flex items-center justify-between gap-4">
+          {/* Terminal brand */}
+          <Link
+            href="/"
+            className="group flex items-baseline gap-1 font-maple text-base sm:text-lg font-semibold whitespace-nowrap"
+          >
+            <span className="text-orange-400">julius</span>
+            <span className="text-gray-500">@</span>
+            <span className="text-white transition-colors group-hover:text-orange-300">selfdriven</span>
+            <span
+              aria-hidden="true"
+              className="ml-1 inline-block h-[1.05em] w-[0.55em] translate-y-[0.18em] bg-orange-400 animate-cursor"
+            />
           </Link>
 
-          {/* Desktop Navigation */}
-          <div className="hidden lg:flex items-center space-x-8">
-            <Link href="/" className="text-gray-300 hover:text-orange-400 transition-colors cursor-pointer">
-              Home
-            </Link>
-            <Link href="/projects" className="text-gray-300 hover:text-orange-400 transition-colors cursor-pointer">
-              Projects
-            </Link>
-            <Link href="/blog" className="text-gray-300 hover:text-orange-400 transition-colors cursor-pointer">
-              Blog
-            </Link>
-            <Link href="/about" className="text-gray-300 hover:text-orange-400 transition-colors cursor-pointer">
-              About
-            </Link>
-            <Link href="/contact" className="text-gray-300 hover:text-orange-400 transition-colors cursor-pointer">
-              Contact
-            </Link>
+          {/* Desktop nav — indexed, mono */}
+          <div className="hidden lg:flex items-center gap-6">
+            {links.map((link, i) => (
+              <Link
+                key={link.href}
+                href={link.href}
+                className={`nav-link group flex items-baseline gap-1.5 text-xs font-semibold uppercase tracking-[0.16em] transition-colors cursor-pointer ${
+                  isActive(link.href) ? 'active text-orange-400' : 'text-gray-400 hover:text-white'
+                }`}
+              >
+                <span className="text-[10px] font-bold text-orange-500/60">
+                  {String(i + 1).padStart(2, '0')}
+                </span>
+                {link.label}
+              </Link>
+            ))}
           </div>
 
-          {/* Search and Mobile Menu */}
-          <div className="flex items-center gap-4">
-            {/* Desktop Search */}
-            <div className="hidden md:block">
-              <SearchBar
-                className="w-64"
-                onResultClick={() => setIsSearchOpen(false)}
-              />
-            </div>
-
-            {/* Mobile Search Toggle */}
-            <button
-              className="md:hidden p-2 text-gray-300 hover:text-orange-400 transition-colors"
-              onClick={() => setIsSearchOpen(!isSearchOpen)}
+          <div className="flex items-center gap-3">
+            {/* GitHub chip */}
+            <a
+              href="https://github.com/FrancKINANI"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="hidden lg:inline-flex items-center gap-2 rounded-md border border-white/10 bg-white/[0.03] px-3.5 py-1.5 font-maple text-xs font-semibold text-gray-300 transition-all duration-300 hover:-translate-y-0.5 hover:border-orange-400/60 hover:text-orange-400"
             >
-              <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
-              </svg>
-            </button>
+              <i className="ri-github-line text-sm"></i>
+              github ↗
+            </a>
 
-            {/* Mobile Menu Toggle */}
+            {/* Mobile menu toggle */}
             <button
-              className="lg:hidden p-2 text-gray-300 hover:text-orange-400 transition-colors"
+              className="lg:hidden p-2 text-gray-300 transition-colors hover:text-orange-400"
               onClick={() => setIsMenuOpen(!isMenuOpen)}
+              aria-label="Toggle menu"
+              aria-expanded={isMenuOpen}
             >
-              <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d={isMenuOpen ? "M6 18L18 6M6 6l12 12" : "M4 6h16M4 12h16M4 18h16"} />
-              </svg>
+              {isMenuOpen ? (
+                <i className="ri-close-line text-2xl"></i>
+              ) : (
+                <i className="ri-menu-line text-2xl"></i>
+              )}
             </button>
           </div>
         </div>
 
-        {/* Mobile Search Bar */}
-        {isSearchOpen && (
-          <div className="md:hidden mt-4 pb-4 border-t border-gray-800">
-            <div className="pt-4">
-              <SearchBar
-                onResultClick={() => {
-                  setIsSearchOpen(false);
-                  setIsMenuOpen(false);
-                }}
-              />
-            </div>
+        {/* Mobile nav */}
+        <div
+          className={`lg:hidden overflow-hidden transition-all duration-300 ${
+            isMenuOpen ? 'max-h-96 opacity-100' : 'max-h-0 opacity-0'
+          }`}
+        >
+          <div className="mt-4 flex flex-col gap-1 border-t border-white/5 pt-4">
+            {links.map((link, i) => (
+              <Link
+                key={link.href}
+                href={link.href}
+                onClick={() => setIsMenuOpen(false)}
+                className={`flex items-baseline gap-3 rounded-md px-3 py-2.5 font-maple text-sm transition-colors cursor-pointer ${
+                  isActive(link.href)
+                    ? 'bg-orange-500/10 font-semibold text-orange-400'
+                    : 'text-gray-300 hover:bg-white/[0.04] hover:text-white'
+                }`}
+              >
+                <span className="text-[10px] font-bold text-orange-500/60">
+                  {String(i + 1).padStart(2, '0')}
+                </span>
+                {link.label}
+              </Link>
+            ))}
+            <a
+              href="https://github.com/FrancKINANI"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="mt-2 flex items-center gap-3 rounded-md px-3 py-2.5 font-maple text-sm text-gray-300 transition-colors hover:bg-white/[0.04] hover:text-white"
+            >
+              <i className="ri-github-line"></i>
+              github ↗
+            </a>
           </div>
-        )}
-
-        {/* Mobile Navigation Menu */}
-        {isMenuOpen && (
-          <div className="lg:hidden mt-4 pb-4 border-t border-gray-800">
-            <div className="flex flex-col space-y-4 pt-4">
-              <Link
-                href="/"
-                className="text-gray-300 hover:text-orange-400 transition-colors cursor-pointer"
-                onClick={() => setIsMenuOpen(false)}
-              >
-                Home
-              </Link>
-              <Link
-                href="/projects"
-                className="text-gray-300 hover:text-orange-400 transition-colors cursor-pointer"
-                onClick={() => setIsMenuOpen(false)}
-              >
-                Projects
-              </Link>
-              <Link
-                href="/blog"
-                className="text-gray-300 hover:text-orange-400 transition-colors cursor-pointer"
-                onClick={() => setIsMenuOpen(false)}
-              >
-                Blog
-              </Link>
-              <Link
-                href="/about"
-                className="text-gray-300 hover:text-orange-400 transition-colors cursor-pointer"
-                onClick={() => setIsMenuOpen(false)}
-              >
-                About
-              </Link>
-              <Link
-                href="/contact"
-                className="text-gray-300 hover:text-orange-400 transition-colors cursor-pointer"
-                onClick={() => setIsMenuOpen(false)}
-              >
-                Contact
-              </Link>
-            </div>
-          </div>
-        )}
+        </div>
       </nav>
     </header>
   );

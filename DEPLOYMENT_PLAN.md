@@ -1,190 +1,55 @@
-# GitHub Pages Deployment Plan for self_driven (readdy-site)
+# GitHub Pages Deployment — self_driven
 
 ## Project Overview
-- **Framework**: Next.js 14.2.31
-- **Current Remote**: `origin` → `https://github.com/FrancKINANI/self_driven.git`
-- **Current Branch**: `main`
-- **Project Type**: Portfolio/Site with blog, projects, about, contact pages
+- **Framework**: Next.js 16 (App Router, `output: "export"`) + React 19 — **Node.js 20.9+ required**
+- **Remote**: `origin` → `https://github.com/FrancKINANI/self_driven.git`
+- **Branch**: `main`
+- **Site**: https://franckinani.github.io/self_driven/
 
-## Deployment Approach
-**Recommended**: Use `next build` + `gh-pages` package to deploy the built output to the `gh-pages` branch.
+## How It Deploys (current, working)
 
-This approach:
-- Preserves dynamic Next.js features (API routes, SSR where needed)
-- Generates static HTML in `out/` directory
-- deploys to `https://FrancKINANI.github.io/self_driven/`
-- Uses GitHub Actions for automated deployment on push
+The repo uses the **GitHub Actions Pages workflow** (`.github/workflows/nextjs.yml`) — no `gh-pages` branch, no `gh-pages` package, no committed `docs/` output:
 
-## Step-by-Step Plan
+1. Push to `main` triggers the workflow.
+2. `actions/setup-node` (Node 20), `npm ci`, then `next build` (Turbopack).
+3. `actions/configure-pages@v5` injects the `basePath` (`/self_driven`) + disables image optimization for the static export.
+4. `out/` is uploaded via `upload-pages-artifact` and published via `deploy-pages`.
+5. GitHub Pages serves the site at `/self_driven/`.
 
-### Step 1: Install the `gh-pages` package
+### Key facts
+
+- **`output: "export"`** in `next.config.mjs` → fully static site in `out/`. No server, middleware, or API layer runs (the old `middleware.ts` / `app/api` were removed — they never functioned on static hosting).
+- **Images**: `next/image` with `unoptimized: true`; all covers are local `public/covers/*.png` referenced root-relative (`/covers/...`) so the injected basePath resolves.
+- **Fonts**: Maple Mono self-hosted via `@fontsource/maple-mono` — no external font CDN.
+- **Trailing slashes**: `trailingSlash: true` — links include the `/`.
+
+## Local preview of the production export
+
 ```bash
-npm install --save-dev gh-pages
-```
-
-### Step 2: Add deployment scripts to package.json
-Update the `"scripts"` section in `/home/julius/lab/self_driven/package.json`:
-
-```json
-"scripts": {
-  "dev": "next dev",
-  "build": "next build",
-  "start": "next start",
-  "lint": "next lint",
-  "deploy": "next build && npx gh-pages -d out",
-  "predeploy": "next build"
-}
-```
-
-### Step 3: Configure next.config.mjs for static export
-Uncomment and update the `output` configuration:
-
-```javascript
-/** @type {import('next').NextConfig} */
-const nextConfig = {
-  output: "export",  // ADD: Enable static export
-  trailingSlash: true,
-  skipTrailingSlashRedirect: true,
-  
-  // ... rest of config
-};
-```
-
-**Important**: Since we're using static export, we need to handle:
-- **Image optimization**: Already configured with `unoptimized: true`
-- **Domain**: Add your custom domain if needed (create `CNAME` file)
-- **404 handling**: GitHub Pages with static export requires `_redirects` file
-
-### Step 4: Create `_redirects` file (for client-side routing)
-Create `/home/julius/lab/self_driven/out/_redirects` with:
-```
-/* /index.html 200
-```
-This ensures SPA routing works on GitHub Pages.
-
-Alternatively, add this to the `out/` directory after building.
-
-### Step 5: Add GitHub Actions workflow
-Create `.github/workflows/deploy.yml`:
-
-```yaml
-name: Deploy to GitHub Pages
-
-on:
-  push:
-    branches: [main]
-  pull_request:
-    branches: [main]
-
-jobs:
-  build-and-deploy:
-    runs-on: ubuntu-latest
-    steps:
-      - name: Checkout repository
-        uses: actions/checkout@v4
-        with:
-          fetch-depth: 0
-
-      - name: Set up Node.js
-        uses: actions/setup-node@v4
-        with:
-          node-version: '20'
-
-      - name: Install dependencies
-        run: npm ci
-
-      - name: Build application
-        run: npm run build
-
-      - name: Deploy to GitHub Pages
-        uses: peaceiris/actions-gh-pages@v4
-        with:
-          github_token: ${{ secrets.GITHUB_TOKEN }}
-          publish_dir: ./out
-          keep_files: true
-          silent: true
-```
-
-### Step 6: Initialize deployment (first time only)
-```bash
-# Add the gh-pages branch tracking
 npm run build
-
-# Deploy initially
-npx gh-pages -d out
+python3 -m http.server -d out 8899
+# open http://localhost:8899
 ```
 
-### Step 7: Push and verify
-```bash
-git add .
-git commit -m "Add deployment configuration"
-git push origin main
-```
+(Dev server: `npm run dev` → http://localhost:3000.)
 
-After the push, GitHub Actions will automatically deploy to GitHub Pages.
+## Scratchpad (historical)
 
-### Step 8: Verify deployment
-Visit: `https://FrancKINANI.github.io/self_driven/`
+Earlier approaches that are **no longer used**:
+- `gh-pages` package + `gh-pages` branch (see old `deploy` script) — replaced by the Actions Pages workflow.
+- Committing `docs/` as the publish directory — superseded by `out/` from CI; `docs/` was untracked and removed from the repo.
+- `deploy.yml` workflow — deleted; `nextjs.yml` is the active one.
 
-## Configuration Details
+## Checklist after deploy
 
-### next.config.mjs Adjustments
-```javascript
-const nextConfig = {
-  output: "export",  // Enables next build to generate static HTML in out/
-  
-  // Keep these for GitHub Pages compatibility:
-  trailingSlash: true,
-  skipTrailingSlashRedirect: true,
-  
-  images: {
-    unoptimized: true,  // Critical for static export
-    domains: ['readdy.ai'],
-    // ... rest of image config
-  },
-  
-  typescript: {
-    // ignoreBuildErrors: true,  // Optional: remove comment if you want build errors to fail the build
-  },
-};
-```
-
-### CNAME file (optional)
-Create `/home/julius/lab/self_driven/CNAME` with your custom domain:
-```
-self_driven.github.io
-```
-Or:
-```
-readdy.ai
-```
-
-### Post-Deployment Checklist
-- [ ] Visit the GitHub Pages URL and verify all pages load
-- [ ] Test navigation between pages (about, blog, projects, contact)
-- [ ] Check mobile responsiveness
-- [ ] Verify API routes (if any are used - they won't work with pure static export)
-- [ ] Set up custom domain if desired (via GitHub Pages settings)
-- [ ] Configure HTTPS (automatic with GitHub Pages)
-
-## Alternative: Full GitHub Actions Workflow
-The `.github/workflows/deploy.yml` workflow above handles everything automatically:
-1. On every push to `main`, it builds the app
-2. Deploys the `out/` directory to the `gh-pages` branch
-3. Your site is live at `https://<username>.github.io/<repo>/`
-
-## Notes
-- **Static Export Trade-off**: With `output: "export"`, all pages are pre-rendered as static HTML. This means:
-  - ✅ Faster load times
-  - ✅ Better SEO out of the box
-  - ✅ Simple deployment
-  - ❌ API routes won't work (they'll return 404)
-  - ❌ `next/image` requires `unoptimized: true`
-  
-- If you need dynamic functionality (API routes, server-side rendering), consider using the `gh-pages` package without `output: "export"`, but the workflow becomes more complex.
+- [ ] https://franckinani.github.io/self_driven/ loads
+- [ ] All routes return 200: `/`, `/projects/`, `/future-projects/`, `/blog/`, `/about/`, `/contact/`
+- [ ] Navigation works on every page (global header/footer)
+- [ ] Covers render on project + blog cards and detail pages
+- [ ] No external image/font requests (covers + Maple Mono are self-hosted)
 
 ## Troubleshooting
-- **404 on refresh**: Ensure `_redirects` file is in `out/` directory
-- **Images not loading**: Verify `unoptimized: true` is set and image domains are correct
-- **Build errors**: Run `npm run build` locally first to identify issues
-- **Custom domain**: Add `CNAME` file and configure in GitHub Pages settings
+
+- **404 on refresh / deep link**: `trailingSlash: true` + exported `404.html`; GitHub Pages serves SPA-style routes from generated HTML. If a route 404s, rebuild and redeploy.
+- **Images not loading after deploy**: make sure paths are root-relative (`/covers/...`), not absolute URLs to the repo.
+- **Build fails in CI but passes locally**: confirm the lockfile is committed (`package-lock.json`) and Node version in CI is 20.9+.

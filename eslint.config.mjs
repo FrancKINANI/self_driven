@@ -1,21 +1,21 @@
-import { dirname } from "path";
-import { fileURLToPath } from "url";
-import { FlatCompat } from "@eslint/eslintrc";
+import { defineConfig, globalIgnores } from "eslint/config";
+import nextVitals from "eslint-config-next/core-web-vitals";
+import nextTypescript from "eslint-config-next/typescript";
 
-const __filename = fileURLToPath(import.meta.url);
-const __dirname = dirname(__filename);
-
-const compat = new FlatCompat({
-  baseDirectory: __dirname,
-});
-
-const eslintConfig = [
-  ...compat.extends("next/core-web-vitals", "next/typescript"),
+export default defineConfig([
+  ...nextVitals,
+  ...nextTypescript,
+  globalIgnores([
+    ".next/**",
+    "out/**",
+    "docs/**",
+    "node_modules/**",
+  ]),
   {
     rules: {
-      "@typescript-eslint/no-explicit-any": "off"
-    }
-  }
-];
-
-export default eslintConfig;
+      "@typescript-eslint/no-explicit-any": "off",
+      // Copy uses apostrophes/quotes heavily; keep JSX readable.
+      "react/no-unescaped-entities": "off",
+    },
+  },
+]);

@@ -13,7 +13,10 @@ export const metadata: Metadata = {
     template: "%s · Julius · SelfDriven",
   },
   description: "Self-driven developer building AI, edge, and robotics projects. Sharing the journey of learning complex systems independently.",
-  metadataBase: new URL("https://franckinani.github.io/self_driven"),
+  // Origin only: Next appends the configured basePath (/self_driven) to
+  // file-based metadata URLs (opengraph-image.png etc.), so including the
+  // path here would double it.
+  metadataBase: new URL("https://franckinani.github.io"),
 };
 
 export default function RootLayout({

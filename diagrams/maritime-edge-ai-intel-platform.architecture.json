@@ -1,0 +1,126 @@
+{
+  "schema_version": 1,
+  "diagram_type": "architecture",
+  "meta": {
+    "title": "Maritime Edge AI Intel Platform",
+    "visual_preset": "editorial"
+  },
+  "components": [
+    {
+      "id": "preprocessor",
+      "type": "cloud",
+      "label": "Preprocessor",
+      "pos": [
+        100,
+        300
+      ]
+    },
+    {
+      "id": "ingestor",
+      "type": "cloud",
+      "label": "Ingestor",
+      "pos": [
+        300,
+        300
+      ]
+    },
+    {
+      "id": "aggregator",
+      "type": "cloud",
+      "label": "Aggregator",
+      "pos": [
+        500,
+        300
+      ]
+    },
+    {
+      "id": "detector",
+      "type": "backend",
+      "label": "Detector",
+      "pos": [
+        700,
+        300
+      ]
+    },
+    {
+      "id": "satmon",
+      "type": "cloud",
+      "label": "Sat Monitor",
+      "pos": [
+        900,
+        300
+      ]
+    },
+    {
+      "id": "ground_dash",
+      "type": "external",
+      "label": "Ground UI",
+      "pos": [
+        500,
+        100
+      ]
+    },
+    {
+      "id": "redis",
+      "type": "database",
+      "label": "Redis",
+      "pos": [
+        500,
+        500
+      ]
+    },
+    {
+      "id": "models",
+      "type": "external",
+      "label": "Models",
+      "pos": [
+        100,
+        100
+      ]
+    }
+  ],
+  "connections": [
+    {
+      "from": "preprocessor",
+      "to": "redis"
+    },
+    {
+      "from": "ingestor",
+      "to": "redis"
+    },
+    {
+      "from": "detector",
+      "to": "redis"
+    },
+    {
+      "from": "aggregator",
+      "to": "redis"
+    },
+    {
+      "from": "satmon",
+      "to": "redis"
+    },
+    {
+      "from": "redis",
+      "to": "detector"
+    },
+    {
+      "from": "redis",
+      "to": "aggregator"
+    },
+    {
+      "from": "ground_dash",
+      "to": "detector"
+    },
+    {
+      "from": "ground_dash",
+      "to": "satmon"
+    },
+    {
+      "from": "models",
+      "to": "detector",
+      "fromSide": "bottom",
+      "toSide": "top"
+    }
+  ]
+}

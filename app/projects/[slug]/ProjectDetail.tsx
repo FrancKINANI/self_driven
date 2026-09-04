@@ -159,35 +159,27 @@ export default async function ProjectDetail({ slug }: ProjectDetailProps) {
             </div>
           )}
 
-          {/* Interactive architecture diagram */}
+          {/* Interactive architecture diagram — opens full-screen present mode */}
           {project.diagram && (
             <section className="mb-10">
-              <div className="mb-4 flex flex-wrap items-center justify-between gap-3">
-                <h2 className="text-2xl font-bold text-orange-400">System Architecture</h2>
-                <a
-                  href={assetSrc(project.diagram)}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex items-center gap-2 font-maple text-xs font-semibold uppercase tracking-widest text-gray-400 transition-colors hover:text-orange-300"
-                >
-                  open full screen
-                  <i className="ri-external-link-line"></i>
-                </a>
-              </div>
-              <div className="panel overflow-hidden rounded-xl">
-                <div className="flex items-center gap-1.5 border-b border-white/5 bg-white/[0.02] px-4 py-2">
-                  <span className="h-2.5 w-2.5 rounded-full bg-white/15" />
-                  <span className="h-2.5 w-2.5 rounded-full bg-white/15" />
-                  <span className="h-2.5 w-2.5 rounded-full bg-white/15" />
-                  <span className="ml-2 font-maple text-[11px] text-gray-500">interactive — try theme, search &amp; focus</span>
-                </div>
-                <iframe
-                  src={`${assetSrc(project.diagram)}?embed=1`}
-                  title={`${project.title} — interactive system architecture`}
-                  className="h-[520px] w-full border-0 bg-[#0a0d15] md:h-[680px]"
-                  loading="lazy"
-                />
-              </div>
+              <h2 className="mb-4 text-2xl font-bold text-orange-400">System Architecture</h2>
+              <a
+                href={`${assetSrc(project.diagram)}?present=1`}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="group flex w-full items-center justify-between gap-4 rounded-xl border border-white/10 bg-white/[0.02] px-5 py-4 transition-colors hover:border-orange-400/40 hover:bg-orange-500/5"
+              >
+                <span className="flex items-center gap-3 font-maple text-sm text-gray-300 transition-colors group-hover:text-orange-300">
+                  <span className="text-orange-400">$</span>
+                  visualize --architecture
+                </span>
+                <span className="flex shrink-0 items-center gap-1.5 font-maple text-[11px] font-semibold uppercase tracking-widest text-gray-500 transition-colors group-hover:text-orange-300">
+                  open interactive diagram
+                  <svg className="h-3.5 w-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14" />
+                  </svg>
+                </span>
+              </a>
             </section>
           )}
 

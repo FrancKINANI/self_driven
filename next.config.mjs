@@ -8,28 +8,16 @@ const nextConfig = {
   compress: true,
   poweredByHeader: false,
 
-  // Image optimization (kept unoptimized for static export / GitHub Pages)
+  // Custom loader (lib/image-loader.ts) prepends the GitHub Pages basePath to
+  // every image src. This is required for static export: plain unoptimized
+  // images would keep root-relative /covers/... paths that 404 at /self_driven.
   images: {
-    unoptimized: true,
-    remotePatterns: [
-      {
-        protocol: 'https',
-        hostname: 'readdy.ai',
-      },
-    ],
-    formats: ['image/webp', 'image/avif'],
-    deviceSizes: [640, 750, 828, 1080, 1200, 1920, 2048, 3840],
-    imageSizes: [16, 32, 48, 64, 96, 128, 256, 384],
+    loader: "custom",
+    loaderFile: "./lib/image-loader.ts",
   },
 
   typescript: {
     // ignoreBuildErrors: true,
-  },
-
-  // Environment variables
-  env: {
-    SITE_NAME: 'SelfDriven.ai',
-    SITE_URL: process.env.VERCEL_URL ? `https://${process.env.VERCEL_URL}` : 'http://localhost:3000',
   },
 };
 

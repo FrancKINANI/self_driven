@@ -13,7 +13,7 @@ export const metadata: Metadata = {
     template: "%s · Julius · SelfDriven",
   },
   description: "Self-driven developer building AI, edge, and robotics projects. Sharing the journey of learning complex systems independently.",
-  metadataBase: new URL(process.env.SITE_URL || "https://franckinani.github.io/self_driven"),
+  metadataBase: new URL("https://franckinani.github.io/self_driven"),
 };
 
 export default function RootLayout({

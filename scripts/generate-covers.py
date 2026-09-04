@@ -466,6 +466,109 @@ def m_buildpublic(a1, a2):
 <path d="M-270 96 h112 l22 -30 l28 58 l32 -92 l26 56 h26 l22 8 h132" fill="none" stroke="{a2}" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" opacity="0.9"/>
 <path d="M-270 124 h540" stroke="#2a3446" stroke-width="2"/>
 {chip(-250, -220, 190, "no more private builds")}{chip(200, -220, 170, "shipping out loud")}{chip(-70, 210, 180, "commit · ship · repeat")}"""
+def m_ant(a1, a2):
+    return f"""
+<g fill="none" stroke-linecap="round">
+ <rect x="-140" y="-170" width="280" height="230" rx="30" fill="rgba(17,23,36,0.9)" stroke="#4a5870" stroke-width="3"/>
+ <rect x="-108" y="-136" width="216" height="18" rx="9" fill="rgba(255,255,255,0.06)" stroke="#5b6574"/>
+ <circle cx="-84" cy="-127" r="4" fill="{a2}"/><circle cx="-66" cy="-127" r="4" fill="{a2}"/><circle cx="-48" cy="-127" r="4" fill="{a2}"/>
+ <path d="M-100 -60 q80 -18 180 0 v40 q-90 14 -180 0 z" fill="rgba(255,255,255,0.04)" stroke="#5b6574" stroke-width="2"/>
+</g>
+<g stroke="{a1}" stroke-width="3" fill="none">
+ <path d="M-120 130 q20 -40 34 -16 t32 -14 t30 -24" stroke-dasharray="2 10" opacity="0.8"/>
+ <path d="M-70 150 l-14 -8 M-52 118 l-8 12 M116 60 l-12 6" stroke-opacity="0.7"/>
+</g>
+<g fill="{a2}">
+ <circle cx="-126" cy="132" r="7"/><circle cx="-96" cy="112" r="6"/><circle cx="-70" cy="146" r="5"/>
+ <circle cx="-46" cy="116" r="6"/><circle cx="-16" cy="132" r="5"/>
+ <circle cx="12" cy="104" r="6"/><circle cx="112" cy="60" r="7"/><circle cx="92" cy="76" r="5"/>
+</g>
+<g stroke="#5fd3ff" stroke-width="2.5" fill="none" opacity="0.9">
+ <path d="M140 -40 a52 52 0 0 1 -52 -52" stroke-dasharray="6 8"/>
+ <circle cx="140" cy="-40" r="5" fill="#5fd3ff" stroke="none"/>
+</g>
+{chip(-220, -205, 190, "break the doomscroll")}{chip(180, -205, 160, "tiny · focused")}{chip(0, 215, 170, "Rust · desktop")}"""
+
+
+def m_mlops(a1, a2):
+    return f"""
+<g fill="none" stroke-linecap="round" stroke-linejoin="round">
+ <rect x="-330" y="-120" width="150" height="76" rx="12" fill="rgba(255,255,255,0.04)" stroke="{a1}" stroke-opacity="0.6" stroke-width="2.5"/>
+ <text x="-255" y="-72" font-family="{FONT}" font-size="12" fill="#9aa4b5" text-anchor="middle">data ×4,180</text>
+ <text x="-255" y="-54" font-family="{FONT}" font-size="12" fill="#9aa4b5" text-anchor="middle">transactions</text>
+ <rect x="-90" y="-120" width="150" height="76" rx="12" fill="rgba(255,255,255,0.04)" stroke="{a1}" stroke-opacity="0.6" stroke-width="2.5"/>
+ <text x="-15" y="-72" font-family="{FONT}" font-size="12" fill="#9aa4b5" text-anchor="middle">dvc · clean</text>
+ <text x="-15" y="-54" font-family="{FONT}" font-size="12" fill="#9aa4b5" text-anchor="middle">feature store</text>
+ <rect x="150" y="-120" width="150" height="76" rx="12" fill="rgba(255,255,255,0.04)" stroke="{a1}" stroke-opacity="0.6" stroke-width="2.5"/>
+ <text x="225" y="-72" font-family="{FONT}" font-size="12" fill="#9aa4b5" text-anchor="middle">track · serve</text>
+ <text x="225" y="-54" font-family="{FONT}" font-size="12" fill="#9aa4b5" text-anchor="middle">MLflow</text>
+ <path d="M-180 -82 h90 M60 -82 h90" stroke="{a2}" stroke-width="3" stroke-dasharray="3 10"/>
+</g>
+<g fill="none" stroke-linecap="round">
+ <path d="M-300 90 H300 V-20" stroke="#2a3446" stroke-width="2.5"/>
+ <g stroke="#4a5870" stroke-width="3">
+  <path d="M-260 70 v-30 M-220 80 v-50 M-180 60 v-20 M-140 75 v-60 M-100 55 v20 M-60 70 v-40 M-20 60 v-10 M20 80 v-70 M60 50 v40 M100 70 v-55 M140 55 v25 M180 75 v-60 M220 60 v10 M260 80 v-45"/>
+ </g>
+ <path d="M-260 70 q80 -40 140 -10 t140 -70" stroke="{a1}" stroke-width="4"/>
+ <path d="M-260 70 q80 -40 140 -10 t140 -70" stroke="#ffd9a8" stroke-width="2" opacity="0.6"/>
+</g>
+<g>
+ <rect x="250" y="-150" width="90" height="34" rx="8" fill="{a2}" opacity="0.9"/>
+ <text x="295" y="-128" font-family="{FONT}" font-size="12" fill="#0a0d15" text-anchor="middle" font-weight="bold">PROFIT</text>
+</g>
+{chip(-230, -200, 170, "mlops · end-to-end")}{chip(170, -200, 150, "experiment track")}{chip(0, 190, 170, "model lifecycle")}"""
+
+
+def m_darija(a1, a2):
+    return f"""
+<g fill="none" stroke-linecap="round" stroke-linejoin="round">
+ <path d="M-260 -80 h160 v80 a10 10 0 0 1 -10 10 h-90 l-24 26 v-26 h-36 a10 10 0 0 1 -10 -10 z" fill="rgba(255,255,255,0.05)" stroke="{a1}" stroke-opacity="0.7" stroke-width="3"/>
+ <circle cx="-230" cy="-40" r="7" fill="{a2}"/><path d="M-252 -56 l14 -10 M-208 -56 l-14 -10" stroke="{a2}" stroke-width="2.5"/>
+ <rect x="-250" y="-60" width="140" height="8" rx="4" fill="rgba(255,255,255,0.2)"/>
+ <rect x="-250" y="-38" width="100" height="8" rx="4" fill="rgba(255,255,255,0.14)"/>
+ <path d="M120 -40 h140 v80 a10 10 0 0 1 -10 10 h-90 l-24 26 v-26 h-16 a10 10 0 0 1 -10 -10 z" fill="rgba(255,255,255,0.05)" stroke="{a1}" stroke-opacity="0.7" stroke-width="3"/>
+ <circle cx="150" cy="0" r="7" fill="{a2}"/><path d="M128 -16 l14 -10 M172 -16 l-14 -10" stroke="{a2}" stroke-width="2.5"/>
+ <rect x="138" y="-20" width="110" height="8" rx="4" fill="rgba(255,255,255,0.2)"/>
+ <path d="M70 -95 q0 -80 130 -80" stroke="#2a3446" stroke-width="2.5" stroke-dasharray="6 8"/>
+</g>
+<g font-family="{FONT}" font-size="16">
+ <text x="-150" y="-110" fill="#86efac">+ positif</text>
+ <text x="220" y="-110" fill="#ff8a9b">– negatif</text>
+</g>
+<g fill="none" stroke-linecap="round">
+ <path d="M-260 120 h520" stroke="#2a3446" stroke-width="2.5"/>
+ <g stroke="#4a5870" stroke-width="3">
+  <path d="M-220 120 q30 -34 90 -6 t130 4 t150 -10" stroke="{a1}" stroke-width="4"/>
+ </g>
+ <circle cx="-220" cy="120" r="5" fill="{a2}"/><circle cx="150" cy="118" r="5" fill="{a2}"/><circle cx="300" cy="112" r="5" fill="{a2}"/>
+</g>
+{chip(-250, -205, 170, "500+ tweets")}{chip(180, -205, 190, "darija · dialectal")}{chip(0, 210, 170, "naive bayes")}"""
+
+
+def m_ondevice(a1, a2):
+    return f"""
+<g fill="none" stroke-linecap="round" stroke-linejoin="round">
+ <rect x="-70" y="-170" width="140" height="280" rx="26" fill="rgba(17,23,36,0.92)" stroke="{a1}" stroke-width="3"/>
+ <rect x="-46" y="-142" width="92" height="8" rx="4" fill="#5b6574"/>
+ <rect x="-46" y="-20" width="92" height="70" rx="10" fill="rgba(255,255,255,0.06)" stroke="#5b6574" stroke-width="2"/>
+ <text x="0" y="10" font-family="{FONT}" font-size="12" fill="#9aa4b5" text-anchor="middle">llama.cpp</text>
+ <text x="0" y="28" font-family="{FONT}" font-size="12" fill="#9aa4b5" text-anchor="middle">~1GB on-chip</text>
+ <rect x="-20" y="74" width="40" height="16" rx="6" fill="none" stroke="{a2}" stroke-width="2.5"/>
+</g>
+<g fill="none" stroke-linecap="round">
+ <rect x="110" y="-140" width="190" height="100" rx="14" fill="rgba(255,255,255,0.04)" stroke="{a1}" stroke-opacity="0.6" stroke-width="2.5"/>
+ <rect x="134" y="-114" width="120" height="10" rx="5" fill="rgba(255,255,255,0.2)"/>
+ <rect x="134" y="-90" width="90" height="10" rx="5" fill="rgba(255,255,255,0.14)"/>
+ <path d="M250 -100 q60 0 90 40" stroke="{a2}" stroke-width="2.5" stroke-dasharray="3 8"/>
+ <circle cx="250" cy="-100" r="6" fill="none" stroke="{a2}" stroke-width="2.5"/>
+</g>
+<g>
+ <path d="M-200 -40 l-40 40 m0 -40 l40 40" stroke="{a2}" stroke-width="3"/>
+ <circle cx="-220" cy="-20" r="34" fill="none" stroke="{a2}" stroke-width="3"/>
+ <path d="M-140 -168 h56 l-20 -20 h-36 z" fill="{a2}" opacity="0.9"/>
+</g>
+<path d="M-260 150 h520" stroke="#2a3446" stroke-width="2.5"/>
+{chip(-250, -205, 170, "no cloud · on-device")}{chip(190, -205, 160, "100% offline")}{chip(0, 205, 170, "SLM · llama.cpp")}"""
 
 
 VARIANTS = {
@@ -488,6 +591,10 @@ VARIANTS = {
 BLOG_VARIANTS = {
     "hello-world": ("hello world", m_hello, "orange", "learn in public"),
     "why-i-build-in-public": ("building in public", m_buildpublic, "violet", "commit · ship · repeat"),
+    "ant-doomscrolling-app-in-rust": ("field note · ant", m_ant, "orange", "break the doomscroll"),
+    "mlops-superstore-transaction-profitability": ("field note · mlops", m_mlops, "cyan", "end-to-end mlops"),
+    "darija-sentiment-analysis-500-tweets": ("field note · darija", m_darija, "violet", "500+ tweets"),
+    "running-llms-on-device-without-the-cloud": ("field note · on-device", m_ondevice, "green", "100% offline"),
     "maritime-edge-ai-vessel-detection": ("field note · maritime", m_maritime, "cyan", "detecting ships"),
     "localnotebook-private-rag-with-mlops": ("field note · localnotebook", m_local_rag, "green", "private RAG · MLOps"),
     "ledgerline-ai-investment-agent-safety-by-design": ("field note · ledgerline", m_ledgerline, "rose", "cannot trade · by design"),

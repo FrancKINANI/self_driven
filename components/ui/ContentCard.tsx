@@ -1,8 +1,8 @@
 'use client';
 
 import Link from 'next/link';
-import Image from 'next/image';
 import { BlogPost, Project } from '@/lib/types';
+import { assetSrc } from '@/lib/base-path';
 
 interface ContentCardProps {
   content: BlogPost | Project;
@@ -60,12 +60,14 @@ export default function ContentCard({ content, type, featured = false, className
       {/* Preview pane */}
       {content.image && (
         <Link href={getUrl()} className="relative block h-44 overflow-hidden" aria-label={content.title}>
-          <Image
-            src={content.image}
+          {/* eslint-disable-next-line @next/next/no-img-element -- plain <img> bakes in the GitHub Pages basePath; next/image's unoptimized mode drops it under configure-pages */}
+          <img
+            src={assetSrc(content.image)}
             alt={content.title}
-            fill
-            className="object-cover object-top transition-transform duration-700 group-hover:scale-[1.04]"
-            sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
+            loading="lazy"
+            decoding="async"
+            className="absolute inset-0 h-full w-full object-cover object-top transition-transform duration-700 group-hover:scale-[1.04]"
+            draggable={false}
             onError={(e) => {
               e.currentTarget.style.display = 'none';
             }}

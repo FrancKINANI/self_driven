@@ -8,12 +8,11 @@ const nextConfig = {
   compress: true,
   poweredByHeader: false,
 
-  // Custom loader (lib/image-loader.ts) prepends the GitHub Pages basePath to
-  // every image src. This is required for static export: plain unoptimized
-  // images would keep root-relative /covers/... paths that 404 at /self_driven.
+  // Static export requires unoptimized images. Covers are rendered with plain
+  // <img> tags whose srcs already carry the basePath (lib/base-path.ts), so
+  // no next/image loader/config is needed.
   images: {
-    loader: "custom",
-    loaderFile: "./lib/image-loader.ts",
+    unoptimized: true,
   },
 
   typescript: {

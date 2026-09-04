@@ -1,6 +1,7 @@
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import { getProject } from '@/lib/content-loader';
+import { assetSrc } from '@/lib/base-path';
 import SafeImage from '@/components/ui/SafeImage';
 
 interface ProjectDetailProps {
@@ -156,6 +157,38 @@ export default async function ProjectDetail({ slug }: ProjectDetailProps) {
                 ))}
               </div>
             </div>
+          )}
+
+          {/* Interactive architecture diagram */}
+          {project.diagram && (
+            <section className="mb-10">
+              <div className="mb-4 flex flex-wrap items-center justify-between gap-3">
+                <h2 className="text-2xl font-bold text-orange-400">System Architecture</h2>
+                <a
+                  href={assetSrc(project.diagram)}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-2 font-maple text-xs font-semibold uppercase tracking-widest text-gray-400 transition-colors hover:text-orange-300"
+                >
+                  open full screen
+                  <i className="ri-external-link-line"></i>
+                </a>
+              </div>
+              <div className="panel overflow-hidden rounded-xl">
+                <div className="flex items-center gap-1.5 border-b border-white/5 bg-white/[0.02] px-4 py-2">
+                  <span className="h-2.5 w-2.5 rounded-full bg-white/15" />
+                  <span className="h-2.5 w-2.5 rounded-full bg-white/15" />
+                  <span className="h-2.5 w-2.5 rounded-full bg-white/15" />
+                  <span className="ml-2 font-maple text-[11px] text-gray-500">interactive — try theme, search &amp; focus</span>
+                </div>
+                <iframe
+                  src={`${assetSrc(project.diagram)}?embed=1`}
+                  title={`${project.title} — interactive system architecture`}
+                  className="h-[520px] w-full border-0 bg-[#0a0d15] md:h-[680px]"
+                  loading="lazy"
+                />
+              </div>
+            </section>
           )}
 
           {/* Tags */}

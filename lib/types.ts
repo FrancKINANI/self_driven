@@ -33,6 +33,7 @@ export interface Project extends BaseContent {
   status: 'completed' | 'in-progress' | 'planned';
   category: string;
   screenshots?: string[];
+  diagram?: string; // path to a standalone interactive diagram HTML (public/diagrams/)
   features?: string[];
   challenges?: string[];
   learnings?: string[];

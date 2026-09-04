@@ -30,6 +30,7 @@
   "featured": true,
   "published": true,
   "image": "/covers/maritime-edge-ai-intel-platform.png",
+  "diagram": "/diagrams/maritime-edge-ai-intel-platform.html",
   "features": [
     "Ingests real Sentinel-1 IW GRDH scenes (not simulated)",
     "5 preprocessing pipelines (raw to MVSSD-enhanced full chain)",

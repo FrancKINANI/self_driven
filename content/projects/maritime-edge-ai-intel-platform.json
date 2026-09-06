@@ -26,11 +26,60 @@
   "github": "https://github.com/FrancKINANI/maritime-edge-ai-intel-platform",
   "impact": "Operational vessel detection from real Copernicus Sentinel-1 radar scenes on constrained edge hardware",
   "status": "in-progress",
-  "category": "AI/ML",
+  "category": "Edge AI",
+  "focus": "deployment",
   "featured": true,
+  "signature": true,
   "published": true,
   "image": "/covers/maritime-edge-ai-intel-platform.png",
   "diagram": "/diagrams/maritime-edge-ai-intel-platform.html",
+  "problem": "Dark vessels — ships that turn off their transponders — are invisible to AIS tracking, and monitoring them from shore is impossible. Sentinel-1 radar sees them regardless of weather or light, but radar imagery is huge, noisy, and nobody ships a GPU to a remote ground station. The problem: turn raw Sentinel-1 scenes into geolocated vessel detections on CPU-only edge hardware, end to end.",
+  "system": "Five cooperating microservices around a shared Redis cache: an ingestor pulls Sentinel-1 IW GRDH scenes and tracks the satellite via TLE (SatNOGS with Celestrak fallback); a preprocessor runs five preprocessing pipelines from raw to MVSSD-enhanced; the detector runs an INT8-quantized YOLOv8 ONNX model with NMS post-processing; a georeferencing stage maps pixel detections to (lat, lon); and an aggregator fuses detections with AIS ground truth from the Global Fishing Watch API, classifying vessels by zone (territorial waters, EEZ, high seas) across three operational modes.",
+  "constraints": [
+    "CPU-only edge target — no GPU anywhere in the deployment path",
+    "Real radar data: speckle noise, huge scene sizes, unfriendly geometry",
+    "Ground truth is indirect — AIS tells you where vessels reported themselves, not where they are",
+    "Satellite pass windows: data arrives in bursts, not streams"
+  ],
+  "decisions": [
+    {
+      "decision": "INT8-quantize YOLOv8 and export to ONNX",
+      "why": "The edge target is CPU-only; INT8 cuts compute and memory enough to run detection on-device",
+      "tradeOff": "Some detection accuracy versus fp32 — acceptable because recall matters more than precision for flagging candidates"
+    },
+    {
+      "decision": "Microservices coordinated through a shared Redis cache",
+      "why": "Ingestion, preprocessing, detection, and aggregation have very different resource profiles and fail independently",
+      "tradeOff": "Operational complexity — more moving parts than a monolith, mitigated by keeping contracts small"
+    },
+    {
+      "decision": "AIS from Global Fishing Watch as ground truth, not a label service",
+      "why": "It is real, public, and the mismatch with radar is the actual research signal (dark vessels)",
+      "tradeOff": "Noisy labels: AIS gaps and reporting delays mean ground truth is approximate by construction"
+    },
+    {
+      "decision": "SQLite as the local datastore",
+      "why": "Single-node edge deployment, zero administration",
+      "tradeOff": "No horizontal scale — a deliberate limit, this is an edge system, not a fleet service"
+    }
+  ],
+  "evaluation": [
+    "Georeferencing validated at control points: zero pixel-to-(lat, lon) error measured",
+    "INT8 ONNX detector runs the full inference path end to end on the CPU-only edge target",
+    "All five preprocessing pipelines verified on real Sentinel-1 IW GRDH scenes (not simulated data)"
+  ],
+  "failureModes": [
+    "SAR speckle and preprocessing artifacts → detector sees phantoms; mitigated by the MVSSD-enhanced chain",
+    "AIS gaps → a 'dark vessel' may just be a silent transponder; zone classification keeps confidence contextual",
+    "Model degradation on unseen geographies — training-region bias is the known open risk",
+    "Service timeout or Redis staleness → burst-style satellite passes require idempotent reprocessing"
+  ],
+  "limitations": [
+    "In progress: no systematic mAP benchmark across a labeled test set yet — detections are validated case by case",
+    "Single sensor (Sentinel-1 IW GRDH); optical or other SAR modes are out of scope for now",
+    "No live satellite feed — scenes are ingested from archives, not a real-time ground station",
+    "Dark-vessel confirmation ultimately requires patrol or optical revisit; the system flags, it does not prove"
+  ],
   "features": [
     "Ingests real Sentinel-1 IW GRDH scenes (not simulated)",
     "5 preprocessing pipelines (raw to MVSSD-enhanced full chain)",
@@ -39,15 +88,5 @@
     "AIS ground truth via Global Fishing Watch API v3 for dark vessel detection",
     "TLE-based satellite tracking (SatNOGS + Celestrak fallback)",
     "Territorial waters / EEZ / high seas zone classification and 3 operational modes"
-  ],
-  "challenges": [
-    "Constrained, CPU-only satellite environment — quantization and latency tuning",
-    "Aligning radar geometry with vessel ground truth from AIS",
-    "Coordinating multiple microservices with shared Redis cache"
-  ],
-  "learnings": [
-    "Real SAR data processing and radar geometry",
-    "Model quantization and deployment on edge targets",
-    "Microservice orchestration for a remote-sensing pipeline"
   ]
 }

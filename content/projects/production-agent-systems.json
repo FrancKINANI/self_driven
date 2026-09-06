@@ -1,0 +1,45 @@
+{
+  "id": "production-agent-systems",
+  "slug": "production-agent-systems",
+  "title": "Production Agent Systems",
+  "description": "An agentic system built to be observable, controllable, and resilient to failure — typed tool contracts, retries and fallbacks, budget limits, tracing, and evals designed in from day one.",
+  "date": "2026-09-05",
+  "tags": ["AI Agents", "Orchestration", "Observability", "Evaluation", "Reliability"],
+  "tech": ["Python", "TypeScript", "Tracing", "Evals"],
+  "github": "",
+  "impact": "An agent system you can trust in production because its failures are designed for, traced, and measured",
+  "status": "planned",
+  "category": "AI Systems",
+  "focus": "systems",
+  "featured": false,
+  "published": true,
+  "image": "/covers/production-agent-systems.png",
+  "problem": "Most agent demos work until they don't: a tool returns garbage, a model hallucinates a parameter, a loop burns budget, and nothing tells you why. The interesting engineering problem is not building an agent with tools — it is building one whose failure modes are known, handled, traced, and measured.",
+  "constraints": [
+    "Models are non-deterministic — the deterministic layer must own control flow",
+    "Tool calls fail: timeouts, invalid inputs, changed contracts",
+    "Cost and latency budgets per task, not per demo run",
+    "Behavior must be reproducible enough to evaluate — traces, not vibes"
+  ],
+  "decisions": [],
+  "evaluation": [],
+  "failureModes": [
+    "Tool failure and contract drift — handled with typed contracts, retries, fallbacks",
+    "Hallucinated tool arguments — validated against schemas before execution",
+    "Runaway loops and cost explosion — hard budget limits per run",
+    "Silent quality regression — evals run on every meaningful change"
+  ],
+  "limitations": [
+    "Not started yet — this is the next build, scoped and public",
+    "Scope will grow with evidence: orchestration first, then observability, then evals"
+  ],
+  "features": [
+    "Typed tool contracts validated before execution",
+    "Retries, fallbacks, and budget limits around every non-deterministic call",
+    "Traces for every run: decisions, tool calls, latency, cost",
+    "Eval suite with baseline comparison, run on every change",
+    "Failure injection as a first-class test mode"
+  ],
+  "challenges": [],
+  "learnings": []
+}

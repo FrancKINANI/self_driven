@@ -23,10 +23,53 @@
   "github": "https://github.com/FrancKINANI/ai-investment-agent",
   "impact": "Observability-before-authority design: research agents with a compile-time seal blocking any real-capital action",
   "status": "in-progress",
-  "category": "AI/ML",
+  "category": "AI Systems",
+  "focus": "systems",
   "featured": true,
+  "signature": true,
   "published": true,
   "image": "/covers/ai-investment-agent.png",
+  "problem": "Investment is the worst possible domain for an autonomous agent: wrong outputs cost real money, and a system that 'usually works' is worthless. But the research side — reading markets, forming theses, recording reasoning — is exactly where agents help. The problem: get the research value from multi-agent systems while making it structurally impossible for them to touch real capital.",
+  "system": "A multi-agent workspace with a hard boundary between research and execution. Specialist agents work in an Agent Room with scoped memory; Mission Control surfaces current research, decisions, and policy posture. Every agent output is a research record, never an instruction. A paper portfolio and decision journal capture what would have happened, and an immutable owner activity trail records everything. The execution boundary is enforced at compile time: code paths for real-capital actions do not exist in the build.",
+  "constraints": [
+    "Financial domain: an incorrect, confident agent output has a real cost",
+    "Non-determinism: the same agent conversation can produce different research each run",
+    "Trust must be earned with evidence — the system starts with zero authority",
+    "Privacy: this is a personal financial workspace; everything stays owner-scoped"
+  ],
+  "decisions": [
+    {
+      "decision": "Compile-time execution seal instead of a runtime guard",
+      "why": "A runtime permission check can be bypassed or misconfigured; code paths that cannot trade cannot be talked into trading — including by prompt injection",
+      "tradeOff": "Enabling real execution later is a deliberate engineering act (a code change), not a settings toggle — exactly the point"
+    },
+    {
+      "decision": "Paper portfolio and decision journal before any real capital",
+      "why": "The system must accumulate evidence about its own research quality before it earns any authority",
+      "tradeOff": "No real P&L signal yet — the honest cost of safety-first sequencing"
+    },
+    {
+      "decision": "Shared vs private agent memory with an audited promotion workflow",
+      "why": "Agent outputs can be wrong or poisoned; memory only becomes shared context after explicit review",
+      "tradeOff": "Slower knowledge accumulation — friction is deliberate"
+    },
+    {
+      "decision": "Server-side ownership scoping for everything",
+      "why": "Client-side checks are suggestions; authorization decisions live next to the data",
+      "tradeOff": "More backend structure than a solo-user tool strictly needs"
+    }
+  ],
+  "failureModes": [
+    "Hallucinated market reasoning → outputs are research records with provenance, checked against policy rules and logged to the decision journal",
+    "Prompt injection through market data → agents hold scoped research tools only; no execution surface exists to inject into",
+    "Memory poisoning → shared memory requires audited promotion; agents cannot write each other's context freely",
+    "Silent policy drift → policy posture is explicit in Mission Control, not implied in agent behavior"
+  ],
+  "limitations": [
+    "In progress: research quality is not yet formally evaluated — the decision journal is accumulating evidence, no benchmark exists yet",
+    "No real-capital execution by design; backtests and paper results are the only performance signal",
+    "Single-owner workspace; multi-user is out of scope while the safety architecture is being proven"
+  ],
   "features": [
     "Mission Control: research desk, current work, decisions, policy posture",
     "Agent Room: focused conversations with specialist agents and scoped memory",
@@ -34,15 +77,5 @@
     "Decision journal, policy checks, and paper portfolio",
     "Immutable owner activity trail",
     "Compile-time execution seal — real-capital actions are unavailable by design"
-  ],
-  "challenges": [
-    "Designing memory so observability grows before authority",
-    "Keeping every agent output as research records, never execution",
-    "Enforcing ownership scoping server-side"
-  ],
-  "learnings": [
-    "Multi-agent system design with bounded, safe roles",
-    "Auditable memory architectures",
-    "Safe-by-construction financial tooling"
   ]
 }

@@ -2,7 +2,7 @@
   "id": "notebooklm-local",
   "slug": "notebooklm-local",
   "title": "LocalNotebook — RAG System with MLOps",
-  "description": "A local, privacy-first NotebookLM alternative with multi-source ingestion, semantic retrieval, reranking, and grounded generation — backed by full MLOps experiment tracking.",
+  "description": "A local, privacy-first RAG system with multi-source ingestion, semantic retrieval, reranking, and grounded generation — with the retrieval stack evaluated and versioned like an ML system, not a demo.",
   "date": "2026-05-14",
   "tags": [
     "RAG",
@@ -27,10 +27,59 @@
   "github": "https://github.com/FrancKINANI/notebooklm-local",
   "impact": "Comparative RAG evaluation of a 1.2B hybrid SSM+Attention model against llama3:8b, fully tracked in MLflow",
   "status": "completed",
-  "category": "AI/ML",
+  "category": "AI Systems",
+  "focus": "models",
   "featured": true,
+  "signature": true,
   "published": true,
   "image": "/covers/notebooklm-local.png",
+  "problem": "NotebookLM-style grounded Q&A over your own documents is genuinely useful, but sending private documents to a cloud model defeats the purpose. The real problem is deeper: a RAG system is only as good as its retrieval, and most local RAG projects are demos — they retrieve something and never measure whether it is the right thing. The question worth answering: can a small model that runs fully on-device produce retrieval and generation quality that is defensible against a model 6.5x its size?",
+  "system": "A three-stage pipeline. Ingestion parses PDF, TXT, HTML, and Markdown into structured chunks. Retrieval embeds chunks into ChromaDB and applies semantic search plus cross-encoder reranking. Generation grounds the answer in the retrieved context with a local LLM via Ollama — no cloud dependency anywhere in the path. The whole stack is wrapped in MLOps tooling: MLflow tracks every experiment, DVC versions the data, and RAGAS measures retrieval and generation quality with faithfulness, answer relevancy, and context precision/recall.",
+  "constraints": [
+    "Privacy is the product: documents never leave the machine, so every stage must run on local hardware",
+    "Small-model budget: the flagship comparison model is 1.2B parameters, not a frontier model",
+    "Fair comparison problem: SSM+Attention hybrids and Transformers are architecturally different — apples-to-oranges is the trap",
+    "Reproducibility: pipeline, embeddings, and evaluation must be re-runnable, or the numbers are worthless"
+  ],
+  "decisions": [
+    {
+      "decision": "Evaluate a 1.2B hybrid SSM+Attention model head-to-head against llama3:8b",
+      "why": "The interesting question is not 'does RAG work' but 'how much model do you actually need when retrieval is good' — a 6.5x size gap is a real cost/quality test",
+      "tradeOff": "Smaller model risks lower generation quality; the evaluation makes that risk measurable instead of assumed"
+    },
+    {
+      "decision": "RAGAS metrics over simple similarity scores",
+      "why": "Cosine similarity on embeddings says nothing about whether the answer is faithful or the context was actually relevant",
+      "tradeOff": "RAGAS needs an LLM judge and ground truth, adding evaluation cost and its own biases"
+    },
+    {
+      "decision": "ChromaDB + cross-encoder reranking",
+      "why": "Retrieval must pull more than top-k similarity; reranking with a cross-encoder trades latency for precision at the final cut",
+      "tradeOff": "Reranking adds inference latency per query — acceptable for a local, single-user tool"
+    },
+    {
+      "decision": "MLflow + DVC from day one, even for a solo project",
+      "why": "An unevaluated RAG system is a demo; experiment tracking and data versioning are what make the numbers reproducible evidence",
+      "tradeOff": "MLOps ceremony on a small project — the setup cost buys the ability to trust later results"
+    }
+  ],
+  "evaluation": [
+    "Comparative RAG evaluation: 1.2B hybrid SSM+Attention vs llama3:8b, fully tracked in MLflow",
+    "RAGAS metrics measured: faithfulness, answer relevancy, context precision and recall",
+    "Retrieval quality measured beyond similarity — groundedness and context quality are the reported signals"
+  ],
+  "failureModes": [
+    "Retrieval misses the right chunk → grounded generation has nothing to ground on; context recall metrics are the tripwire",
+    "Chunking artifacts (tables, code, long PDFs) → information split or lost at ingestion; parser coverage is a known weak spot",
+    "Small-model hallucination → faithfulness score degrades even with good context; the evaluation surfaces it instead of hiding it",
+    "Embedding/context drift across document updates → DVC versioning keeps a re-runnable baseline to compare against"
+  ],
+  "limitations": [
+    "Comparative evaluation is tracked and reproducible, but not benchmarked against a public RAG benchmark suite — the evidence is internal to this system",
+    "Single-user local deployment; no multi-user, multi-tenant design",
+    "Retrieval evaluation is stronger than generation evaluation — generation quality ultimately depends on whatever local model is loaded in Ollama",
+    "No long-horizon evaluation of retrieval quality as the corpus grows"
+  ],
   "features": [
     "Multi-source ingestion (PDF, TXT, HTML, MD) with chunking",
     "Semantic retrieval + cross-encoder reranking on ChromaDB",
@@ -38,15 +87,5 @@
     "RAGAS evaluation: faithfulness, answer relevancy, context precision/recall",
     "MLflow experiment tracking and DVC data versioning",
     "FastAPI backend + Streamlit interface, Docker Compose deployment"
-  ],
-  "challenges": [
-    "Fairly comparing architecturally distinct models (SSM+Attn vs Transformer)",
-    "Keeping the whole pipeline local and reproducible",
-    "Measuring retrieval quality beyond simple similarity"
-  ],
-  "learnings": [
-    "Production-grade RAG system architecture",
-    "MLOps discipline: tracking, versioning, and evaluation",
-    "Running small language models efficiently on local hardware"
   ]
 }

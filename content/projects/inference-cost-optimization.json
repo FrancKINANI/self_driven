@@ -1,0 +1,44 @@
+{
+  "id": "inference-cost-optimization",
+  "slug": "inference-cost-optimization",
+  "title": "Inference & Cost Optimization",
+  "description": "Optimizing an AI system for quality, latency, and cost at the same time: model routing, small vs large models, caching, quantization, and cost per task as a first-class metric.",
+  "date": "2026-09-05",
+  "tags": ["Inference", "Optimization", "Quantization", "Caching", "Edge AI"],
+  "tech": ["Python", "ONNX", "llama.cpp", "Redis", "Docker"],
+  "github": "",
+  "impact": "A framework for treating inference like any engineering resource: measured, budgeted, and optimized against real trade-offs",
+  "status": "planned",
+  "category": "AI Systems",
+  "focus": "deployment",
+  "featured": false,
+  "published": true,
+  "image": "/covers/inference-cost-optimization.png",
+  "problem": "AI systems are the first software where the CPU time itself reasons. Every call has a quality/latency/cost triple, and most projects optimize none of them deliberately. The question: how do you route tasks between small and large models, cache and quantize intelligently, and still defend quality where it matters?",
+  "constraints": [
+    "Quality, latency, and cost trade off against each other — pick per task, not per system",
+    "Small models fail differently than large ones — routing needs confidence, not vibes",
+    "Caching must respect semantics: near-duplicate queries, invalidated context",
+    "Quantization budgets: INT8 vs INT4 changes both quality and hardware reach"
+  ],
+  "decisions": [],
+  "evaluation": [],
+  "failureModes": [
+    "Router sends a hard task to a small model — quality collapse on a subset",
+    "Cache poisoning when context changed but the key didn't",
+    "Quantized model degrades on edge cases the eval set missed",
+    "Cost per task drifts as usage patterns change"
+  ],
+  "limitations": [
+    "Not started yet — follows the agent systems build",
+    "Benchmarks will be task-specific, not generic leaderboards"
+  ],
+  "features": [
+    "Task router: small model first, escalate on confidence or complexity signals",
+    "Semantic caching layer with measured hit-rate and invalidation policy",
+    "Quantization ladder: fp16 → INT8 → INT4, quality delta measured per rung",
+    "Cost per task dashboard: tokens, latency, and quality side by side"
+  ],
+  "challenges": [],
+  "learnings": []
+}

@@ -5,7 +5,7 @@ import { getAllProjects } from '@/lib/content-loader';
 
 export const metadata: Metadata = {
   title: "Future Projects",
-  description: "Concepts and ideas on the roadmap: what I am exploring next, honestly labeled as work in progress.",
+  description: "The roadmap ahead: production agent systems, evaluation and post-training, and inference cost optimization — each scoped as an engineering problem.",
 };
 
 export default async function FutureProjectsPage() {
@@ -25,8 +25,8 @@ export default async function FutureProjectsPage() {
             <span className="text-gradient block">shaping into reality.</span>
           </h1>
           <p className="fade-in-up text-xl text-gray-400 max-w-3xl mx-auto" style={{ animationDelay: '160ms' }}>
-            Ambitious concepts that haven't shipped yet — some will, some won't, and the public
-            record will show both.
+            The next chapter of the same trajectory — production agent systems, honest evaluation,
+            and inference cost engineering. Each one states the problem before the hype.
           </p>
         </div>
 

@@ -74,12 +74,19 @@ export default function Hero() {
           </h1>
 
           <p
-            className="fade-in-up mt-7 text-lg md:text-xl leading-relaxed text-gray-300 max-w-2xl"
+            className="fade-in-up mt-5 font-maple text-lg md:text-xl font-semibold text-orange-400/90"
+            style={{ animationDelay: '180ms' }}
+          >
+            Building intelligent systems — from models to production.
+          </p>
+
+          <p
+            className="fade-in-up mt-6 text-lg md:text-xl leading-relaxed text-gray-300 max-w-2xl"
             style={{ animationDelay: '240ms' }}
           >
-            I’m Julius — a self-driven engineer who picks the hardest problems I can reach and
-            ships them for real: local AI, satellite computer vision, agent systems, and robots.
-            No tutorials, no fluff — just code, commits, and curiosity.
+            I’m Julius — an engineering student specializing in Machine Learning and AI systems.
+            I pick the hardest problems I can reach and ship them for real: local AI, satellite computer
+            vision, agent systems, and robots. No tutorials, no fluff — just code, commits, and curiosity.
           </p>
 
           {/* Rotating terminal line */}
@@ -132,7 +139,7 @@ export default function Hero() {
             {[
               { icon: 'ri-brain-line', label: 'Local AI & Machine Learning' },
               { icon: 'ri-satellite-line', label: 'Edge AI & Computer Vision' },
-              { icon: 'ri-robot-line', label: 'Robotics & Simulation' },
+              { icon: 'ri-stack-line', label: 'Agent Systems & Tooling' },
             ].map((item) => (
               <div key={item.label} className="flex items-center text-sm md:text-base">
                 <i className={`${item.icon} mr-2 text-orange-400`}></i>

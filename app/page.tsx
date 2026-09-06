@@ -6,7 +6,7 @@ import BlogPreview from './components/BlogPreview';
 import Contact from './components/Contact';
 
 export const metadata: Metadata = {
-  description: "Self-driven developer building AI, edge, and robotics projects. Explore real projects, open repositories, and the journey of learning complex systems independently.",
+  description: "Building intelligent systems from models to production. Engineering evidence across local AI, edge computer vision, agent systems, and reproducible agent tooling — real projects, real commit history.",
 };
 
 export default function Home() {

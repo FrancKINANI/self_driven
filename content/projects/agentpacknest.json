@@ -1,7 +1,7 @@
 {
   "id": "agentpacknest",
   "slug": "agentpacknest",
-  "title": "agentpacknest",
+  "title": "agentpacknest — Reproducible Agent Environments",
   "description": "Portable, reproducible environments for AI coding agents. Captures an agent's config, skills, memory, and encrypted secrets into a self-contained, versioned bundle that runs anywhere.",
   "date": "2026-09-02",
   "tags": [
@@ -21,10 +21,59 @@
   "github": "https://github.com/FrancKINANI/agentpacknest",
   "impact": "One command reproduces a full coding-agent environment on a new machine, with secure secret handling",
   "status": "in-progress",
-  "category": "Tools",
-  "featured": false,
+  "category": "AI Systems",
+  "focus": "systems",
+  "featured": true,
+  "signature": true,
   "published": true,
   "image": "/covers/agentpacknest.png",
+  "problem": "A coding agent's real power lives in its environment: config, skills, memory, and secrets. That environment is fragile and machine-bound — moving to a new machine means manually recreating something that was never captured. Worse, secrets make the problem hard: a bundle that is portable and a bundle that is safe are usually different bundles. The problem: turn a live agent environment into a self-contained, versioned, encrypted artifact that reproduces on any machine.",
+  "system": "A packaging layer over existing agent harnesses (it is not a new harness). `pn init` captures a harness installation; `pn pack` assembles config, memory, skills, and secrets into a bundle; `pn run` launches the agent defined by the bundle. `pn info` and `pn diff` expose reproducibility metadata and freshness checks, and `pn unlock`/`pn rekey` handle passphrase rotation on encrypted secrets. The trust boundary is the bundle format: it is versioned, signed, and self-contained, so what runs on a new machine is exactly what was packed.",
+  "constraints": [
+    "Secrets and portability are in tension: encrypted secrets must survive copying to a fresh machine",
+    "Multiple agent harnesses exist (Pi, Aider, …) — the abstraction must not become a leaky wrapper",
+    "Reproducibility is the contract: the same bundle must mean the same environment",
+    "Rust CLI ergonomics: a tool nobody remembers the flags for is a tool that never gets used"
+  ],
+  "decisions": [
+    {
+      "decision": "Package over harnesses instead of building a new agent runtime",
+      "why": "The ecosystem already has good harnesses; the missing piece is environment portability, not another agent framework",
+      "tradeOff": "Dependency on harness-specific layouts — the abstraction layer must track upstream changes"
+    },
+    {
+      "decision": "Encrypted secrets inside a versioned, self-contained bundle",
+      "why": "Secrets have to move with the environment or portability fails at the first machine change; encryption keeps the bundle safe to share and store",
+      "tradeOff": "Passphrase management becomes part of the workflow — mitigated with explicit unlock/rekey commands"
+    },
+    {
+      "decision": "Versioned bundles with explicit freshness checks",
+      "why": "'Reproduces anywhere' is only true if you know what the bundle contains and when it went stale",
+      "tradeOff": "Metadata adds surface area; `pn info`/`pn diff` keep it visible instead of implicit"
+    },
+    {
+      "decision": "Rust for the CLI",
+      "why": "Single static binary, no runtime to install on the target machine — the portability story starts with the tool itself",
+      "tradeOff": "Slower iteration than a scripting language; worth it for a distribution-focused tool"
+    }
+  ],
+  "evaluation": [
+    "Reproducibility contract: one command (`pn run`) launches the same agent environment on a new machine",
+    "Encryption round-trips verified: pack → unlock → rekey with passphrase rotation",
+    "`pn diff` reports bundle freshness, making staleness explicit rather than silent"
+  ],
+  "failureModes": [
+    "Secrets leaked in plaintext → encryption is the boundary; unlock/rekey exists precisely so keys and passphrases can be rotated",
+    "Harness layout drift → the abstraction layer breaks when upstream harnesses change; freshness metadata makes the breakage visible",
+    "Partially captured environments → a bundle that silently omits skills or memory is worse than no bundle; `pn info` is the integrity check",
+    "Bundle tampering → versioning and signing make unauthorized changes detectable instead of silent"
+  ],
+  "limitations": [
+    "In progress: harness coverage is limited to the ones the abstraction currently targets",
+    "Encryption protects the bundle at rest, but runtime secret handling depends on the host environment",
+    "No automated end-to-end test matrix across target machines yet — verification is manual today",
+    "Bundle size can grow with large memory/skill stores; no deduplication or compression story yet"
+  ],
   "features": [
     "pn init — capture a harness installation into a bundle",
     "pn pack — copy config, memory, skills, secrets into the bundle",
@@ -32,15 +81,5 @@
     "pn info / pn diff — reproducibility metadata and freshness checks",
     "pn unlock / pn rekey — encrypted secret handling with passphrase rotation",
     "Versioned, signed, self-contained bundles (not a new agent harness)"
-  ],
-  "challenges": [
-    "Abstracting across multiple agent harnesses (Pi, Aider, …)",
-    "Encrypting secrets while keeping bundles portable",
-    "Reproducing environments reliably on a fresh machine"
-  ],
-  "learnings": [
-    "Designing packaging/runtime layers over existing tools",
-    "Rust CLI design and secure secret management",
-    "Environment reproducibility for AI workflows"
   ]
 }

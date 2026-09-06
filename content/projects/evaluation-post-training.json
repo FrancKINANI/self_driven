@@ -1,0 +1,44 @@
+{
+  "id": "evaluation-post-training",
+  "slug": "evaluation-post-training",
+  "title": "Evaluation & Post-Training",
+  "description": "An experimental study of when fine-tuning a model is actually justified — versus changing the prompt, the workflow, or the architecture. Held-out evaluation, honest baselines, cost versus quality.",
+  "date": "2026-09-05",
+  "tags": ["Evaluation", "Fine-tuning", "LoRA", "Datasets", "MLOps"],
+  "tech": ["Python", "PyTorch", "LoRA", "RAGAS", "MLflow"],
+  "github": "",
+  "impact": "A repeatable method for deciding when post-training pays off — measured on held-out data, not benchmark vibes",
+  "status": "planned",
+  "category": "AI Systems",
+  "focus": "models",
+  "featured": false,
+  "published": true,
+  "image": "/covers/evaluation-post-training.png",
+  "problem": "Fine-tuning is the most expensive tool in the box and the most often reached for. The question this project exists to answer: when does changing weights actually beat changing the prompt, the retrieval, or the workflow — and how do you prove it on data the model has never seen?",
+  "constraints": [
+    "Evaluation must be held-out: train/validation/test separation is non-negotiable",
+    "Overfitting to public benchmarks is the failure mode of the field itself",
+    "Compute budget: small models, parameter-efficient methods (LoRA) only",
+    "Every experiment needs a baseline — prompt-only, retrieval-only, architecture-first"
+  ],
+  "decisions": [],
+  "evaluation": [],
+  "failureModes": [
+    "Benchmark overfitting — tuning on the test set by accident",
+    "Catastrophic forgetting of general capability after task fine-tuning",
+    "Eval metric that doesn't track real quality — faithfulness vs fluency",
+    "Cost of experiments exploding without tracking discipline"
+  ],
+  "limitations": [
+    "Experimental — the point is the method, not a production model",
+    "Small models only; conclusions may not transfer to frontier scale"
+  ],
+  "features": [
+    "Prompting → few-shot → RAG → LoRA, compared on identical held-out sets",
+    "Train/validation/test splits with dataset versioning (DVC)",
+    "Quality, latency, and cost tracked per experiment in MLflow",
+    "A written decision rule: when fine-tuning is worth it"
+  ],
+  "challenges": [],
+  "learnings": []
+}

@@ -4,6 +4,7 @@ import { getProject } from '@/lib/content-loader';
 import { assetSrc } from '@/lib/base-path';
 import SafeImage from '@/components/ui/SafeImage';
 
+
 interface ProjectDetailProps {
   slug: string;
 }
@@ -13,6 +14,15 @@ const STATUS_STYLES: Record<string, { dot: string; text: string; label: string }
   'in-progress': { dot: 'bg-amber-400', text: 'text-amber-400', label: 'building' },
   planned: { dot: 'bg-sky-400', text: 'text-sky-400', label: 'planned' },
 };
+
+function SectionHeading({ children }: { children: React.ReactNode }) {
+  return (
+    <h2 className="text-2xl font-bold text-orange-400 mb-4 flex items-center gap-2">
+      <span className="font-maple text-base text-orange-400/50">{'//'}</span>
+      {children}
+    </h2>
+  );
+}
 
 export default async function ProjectDetail({ slug }: ProjectDetailProps) {
   // Load the project from JSON file (server-side at build time)
@@ -76,6 +86,11 @@ export default async function ProjectDetail({ slug }: ProjectDetailProps) {
                 <span className={`flex items-center gap-1.5 rounded-full border border-white/10 bg-white/[0.03] px-3 py-1 font-maple text-[10px] uppercase tracking-widest ${status.text}`}>
                   <span className={`h-1.5 w-1.5 rounded-full ${status.dot}`} />
                   {status.label}
+                </span>
+              )}
+              {project.signature && (
+                <span className="flex items-center gap-1.5 rounded-full border border-orange-400/30 bg-orange-500/10 px-3 py-1 font-maple text-[10px] uppercase tracking-widest text-orange-300">
+                  ★ case study
                 </span>
               )}
             </div>
@@ -142,21 +157,14 @@ export default async function ProjectDetail({ slug }: ProjectDetailProps) {
             )}
           </div>
 
-          {/* Tech Stack */}
-          {project.tech && project.tech.length > 0 && (
-            <div className="mb-8">
-              <h2 className="text-2xl font-bold text-orange-400 mb-4">Technology Stack</h2>
-              <div className="flex flex-wrap gap-3">
-                {project.tech.map((tech, index) => (
-                  <span 
-                    key={index} 
-                    className="px-4 py-2 bg-gray-800 text-gray-300 rounded-lg border border-gray-700"
-                  >
-                    {tech}
-                  </span>
-                ))}
-              </div>
-            </div>
+          {/* Problem — why this system exists */}
+          {project.problem && (
+            <section className="mb-10">
+              <SectionHeading>Problem</SectionHeading>
+              <p className="text-gray-300 leading-relaxed border-l-2 border-orange-500/30 pl-5">
+                {project.problem}
+              </p>
+            </section>
           )}
 
           {/* Interactive architecture diagram — opens full-screen present mode */}
@@ -183,10 +191,170 @@ export default async function ProjectDetail({ slug }: ProjectDetailProps) {
             </section>
           )}
 
+          {/* System — architecture overview in words */}
+          {project.system && (
+            <section className="mb-10">
+              <SectionHeading>System</SectionHeading>
+              <p className="text-gray-300 leading-relaxed">{project.system}</p>
+            </section>
+          )}
+
+          {/* Constraints — what makes the problem interesting */}
+          {project.constraints && project.constraints.length > 0 && (
+            <section className="mb-10">
+              <SectionHeading>Constraints</SectionHeading>
+              <div className="space-y-3">
+                {project.constraints.map((constraint, index) => (
+                  <div key={index} className="flex items-start gap-3">
+                    <span className="mt-0.5 flex-shrink-0 font-maple text-sm text-amber-400">△</span>
+                    <span className="text-gray-300 leading-relaxed">{constraint}</span>
+                  </div>
+                ))}
+              </div>
+            </section>
+          )}
+
+          {/* Tech Stack */}
+          {project.tech && project.tech.length > 0 && (
+            <div className="mb-10">
+              <SectionHeading>Technology Stack</SectionHeading>
+              <div className="flex flex-wrap gap-3">
+                {project.tech.map((tech, index) => (
+                  <span 
+                    key={index} 
+                    className="px-4 py-2 bg-gray-800 text-gray-300 rounded-lg border border-gray-700"
+                  >
+                    {tech}
+                  </span>
+                ))}
+              </div>
+            </div>
+          )}
+
+          {/* Key Decisions & Trade-offs */}
+          {project.decisions && project.decisions.length > 0 && (
+            <section className="mb-10">
+              <SectionHeading>Key Decisions &amp; Trade-offs</SectionHeading>
+              <div className="space-y-4">
+                {project.decisions.map((item, index) => (
+                  <div key={index} className="rounded-lg border border-white/5 bg-white/[0.02] p-5">
+                    <div className="flex items-start gap-3">
+                      <span className="mt-0.5 flex-shrink-0 font-maple text-sm text-orange-400">→</span>
+                      <div>
+                        <p className="font-semibold text-white">{item.decision}</p>
+                        <p className="mt-1.5 text-sm leading-relaxed text-gray-300">
+                          <span className="font-maple text-xs uppercase tracking-wider text-gray-500">why · </span>
+                          {item.why}
+                        </p>
+                        <p className="mt-1 text-sm leading-relaxed text-gray-400">
+                          <span className="font-maple text-xs uppercase tracking-wider text-gray-500">trade-off · </span>
+                          {item.tradeOff}
+                        </p>
+                      </div>
+                    </div>
+                  </div>
+                ))}
+              </div>
+            </section>
+          )}
+
+          {/* Features — what the system does */}
+          {project.features && project.features.length > 0 && (
+            <div className="mb-10">
+              <SectionHeading>What It Does</SectionHeading>
+              <div className="grid md:grid-cols-2 gap-4">
+                {project.features.map((feature, index) => (
+                  <div key={index} className="flex items-start gap-3 p-4 rounded-lg border border-white/5 bg-white/[0.02]">
+                    <span className="mt-0.5 flex-shrink-0 font-maple text-sm text-emerald-400">✓</span>
+                    <span className="text-gray-300">{feature}</span>
+                  </div>
+                ))}
+              </div>
+            </div>
+          )}
+
+          {/* Evaluation / Evidence — measured, verifiable facts only */}
+          {project.evaluation && project.evaluation.length > 0 && (
+            <section className="mb-10">
+              <SectionHeading>Evaluation &amp; Evidence</SectionHeading>
+              <div className="space-y-3">
+                {project.evaluation.map((item, index) => (
+                  <div key={index} className="flex items-start gap-3">
+                    <span className="mt-0.5 flex-shrink-0 font-maple text-sm text-emerald-400">✓</span>
+                    <span className="text-gray-300 leading-relaxed">{item}</span>
+                  </div>
+                ))}
+              </div>
+              <p className="mt-3 font-maple text-[11px] uppercase tracking-widest text-gray-500">
+                measured results only — details in the linked field notes
+              </p>
+            </section>
+          )}
+
+          {/* Failure Modes — documented, not hidden */}
+          {project.failureModes && project.failureModes.length > 0 && (
+            <section className="mb-10">
+              <SectionHeading>Failure Modes</SectionHeading>
+              <div className="space-y-3">
+                {project.failureModes.map((item, index) => (
+                  <div key={index} className="flex items-start gap-3">
+                    <span className="mt-0.5 flex-shrink-0 font-maple text-sm text-rose-400">!</span>
+                    <span className="text-gray-300 leading-relaxed">{item}</span>
+                  </div>
+                ))}
+              </div>
+            </section>
+          )}
+
+          {/* Known Limitations — honesty is a feature */}
+          {project.limitations && project.limitations.length > 0 && (
+            <section className="mb-10">
+              <SectionHeading>Known Limitations</SectionHeading>
+              <div className="rounded-lg border border-white/5 bg-white/[0.02] p-5 space-y-3">
+                {project.limitations.map((item, index) => (
+                  <div key={index} className="flex items-start gap-3">
+                    <span className="mt-0.5 flex-shrink-0 font-maple text-sm text-gray-500">~</span>
+                    <span className="text-gray-400 leading-relaxed">{item}</span>
+                  </div>
+                ))}
+              </div>
+            </section>
+          )}
+
+          {/* Challenges (legacy field, kept for projects not yet upgraded) */}
+          {project.challenges && project.challenges.length > 0 && (
+            <div className="mb-10">
+              <SectionHeading>Challenges Overcome</SectionHeading>
+              <div className="space-y-4">
+                {project.challenges.map((challenge, index) => (
+                  <div key={index} className="flex items-start gap-3 p-4 rounded-lg border border-white/5 bg-white/[0.02]">
+                    <span className="mt-0.5 flex-shrink-0 font-maple text-sm text-rose-400">!</span>
+                    <span className="text-gray-300">{challenge}</span>
+                  </div>
+                ))}
+              </div>
+            </div>
+          )}
+
+          {/* Learnings (legacy field, kept for projects not yet upgraded) */}
+          {project.learnings && project.learnings.length > 0 && (
+            <div className="mb-10">
+              <SectionHeading>Key Learnings</SectionHeading>
+              <div className="space-y-4">
+                {project.learnings.map((learning, index) => (
+                  <div key={index} className="flex items-start gap-3 p-4 rounded-lg border border-white/5 bg-white/[0.02]">
+                    <span className="mt-0.5 flex-shrink-0 font-maple text-sm text-sky-400">~</span>
+                    <span className="text-gray-300">{learning}</span>
+                  </div>
+                ))}
+              </div>
+            </div>
+          )}
+
           {/* Tags */}
           {project.tags && project.tags.length > 0 && (
             <div className="mb-8">
-              <h2 className="text-2xl font-bold text-orange-400 mb-4">Tags</h2>
+              <SectionHeading>Tags</SectionHeading>
               <div className="flex flex-wrap gap-2">
                 {project.tags.map((tag, index) => (
                   <span
@@ -200,27 +368,10 @@ export default async function ProjectDetail({ slug }: ProjectDetailProps) {
             </div>
           )}
 
-          {/* Features */}
-          {project.features && project.features.length > 0 && (
-            <div className="mb-8">
-              <h2 className="text-2xl font-bold text-orange-400 mb-4">Key Features</h2>
-              <div className="grid md:grid-cols-2 gap-4">
-                {project.features.map((feature, index) => (
-                  <div key={index} className="flex items-start gap-3 p-4 bg-gray-800/50 rounded-lg border border-gray-700">
-                    <svg className="w-5 h-5 text-green-400 mt-0.5 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M5 13l4 4L19 7" />
-                    </svg>
-                    <span className="text-gray-300">{feature}</span>
-                  </div>
-                ))}
-              </div>
-            </div>
-          )}
-
           {/* Screenshots */}
           {project.screenshots && project.screenshots.length > 0 && (
             <div className="mb-8">
-              <h2 className="text-2xl font-bold text-orange-400 mb-4">Screenshots</h2>
+              <SectionHeading>Screenshots</SectionHeading>
               <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-4">
                 {project.screenshots.map((screenshot, index) => (
                   <div key={index} className="relative h-48 rounded-lg overflow-hidden bg-gray-800">
@@ -230,40 +381,6 @@ export default async function ProjectDetail({ slug }: ProjectDetailProps) {
                       className="object-cover hover:scale-105 transition-transform duration-300"
                       sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
                     />
-                  </div>
-                ))}
-              </div>
-            </div>
-          )}
-
-          {/* Challenges */}
-          {project.challenges && project.challenges.length > 0 && (
-            <div className="mb-8">
-              <h2 className="text-2xl font-bold text-orange-400 mb-4">Challenges Overcome</h2>
-              <div className="space-y-4">
-                {project.challenges.map((challenge, index) => (
-                  <div key={index} className="flex items-start gap-3 p-4 bg-red-500/10 rounded-lg border border-red-500/20">
-                    <svg className="w-5 h-5 text-red-400 mt-0.5 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-2.5L13.732 4c-.77-.833-1.964-.833-2.732 0L4.082 16.5c-.77.833.192 2.5 1.732 2.5z" />
-                    </svg>
-                    <span className="text-gray-300">{challenge}</span>
-                  </div>
-                ))}
-              </div>
-            </div>
-          )}
-
-          {/* Learnings */}
-          {project.learnings && project.learnings.length > 0 && (
-            <div className="mb-8">
-              <h2 className="text-2xl font-bold text-orange-400 mb-4">Key Learnings</h2>
-              <div className="space-y-4">
-                {project.learnings.map((learning, index) => (
-                  <div key={index} className="flex items-start gap-3 p-4 bg-blue-500/10 rounded-lg border border-blue-500/20">
-                    <svg className="w-5 h-5 text-blue-400 mt-0.5 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 11-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z" />
-                    </svg>
-                    <span className="text-gray-300">{learning}</span>
                   </div>
                 ))}
               </div>

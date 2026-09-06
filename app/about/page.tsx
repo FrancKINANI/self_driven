@@ -2,12 +2,25 @@
 
 import Link from 'next/link';
 
-const skills = [
-  { category: "AI & Machine Learning", items: ["Python", "PyTorch", "LangChain", "RAG", "MLflow", "Local LLMs"] },
-  { category: "Edge & Computer Vision", items: ["YOLOv8", "ONNX", "SAR Processing", "FastAPI", "Docker", "Microservices"] },
-  { category: "Robotics", items: ["ROS1 Noetic", "Gazebo", "RViz", "SLAM", "Navigation Stack"] },
-  { category: "Software Development", items: ["Rust", "TypeScript", "Java", "Next.js", "Node.js", "PostgreSQL"] },
-  { category: "Mobile & More", items: ["Android", "Java", "Firebase", "Dart", "Flutter", "C++"] }
+const pillars = [
+  {
+    name: "Models",
+    icon: "ri-brain-line",
+    description: "Understanding and evaluating the model itself — how it learns, where it fails, and whether it is actually better than the alternative.",
+    items: ["Machine Learning", "Deep Learning", "Local LLMs", "RAG", "Computer Vision", "YOLOv8", "Evaluation", "PyTorch", "MLflow"]
+  },
+  {
+    name: "Systems",
+    icon: "ri-stack-line",
+    description: "The engineering around the model — agents, orchestration, trust boundaries, and the deterministic software that keeps non-deterministic parts safe.",
+    items: ["Agent Systems", "Multi-agent Orchestration", "Rust", "TypeScript", "Linux", "FastAPI", "Docker", "PostgreSQL"]
+  },
+  {
+    name: "Deployment",
+    icon: "ri-rocket-line",
+    description: "Getting models onto real hardware — quantization, edge constraints, latency and cost, and shipping what actually runs.",
+    items: ["Edge AI", "ONNX", "Quantization", "Microservices", "Reproducible Builds", "CI/CD", "GitHub Actions", "Remote Sensing"]
+  }
 ];
 
 const journey = [
@@ -43,10 +56,10 @@ export default function AboutPage() {
           </p>
           <h1 className="fade-in-up text-4xl md:text-6xl font-extrabold tracking-tight mb-6" style={{ animationDelay: '80ms' }}>
             Self-driven,
-            <span className="text-gradient block">curiosity-powered.</span>
+            <span className="text-gradient block">systems-minded.</span>
           </h1>
           <p className="fade-in-up text-xl text-gray-400 max-w-3xl mx-auto" style={{ animationDelay: '160ms' }}>
-            The story behind Julius · SelfDriven and the philosophy of learning through building.
+            Engineering student specializing in Machine Learning and AI systems — building intelligent systems from models to production.
           </p>
         </div>
 
@@ -55,19 +68,20 @@ export default function AboutPage() {
             <h2 className="text-3xl font-bold mb-6 text-orange-400">The Philosophy</h2>
             <div className="space-y-4 text-gray-300 leading-relaxed">
               <p>
-                I chose a different path: learning by building. No formal computer science degree, no tech company
-                background — just curiosity and the willingness to fail fast and iterate. That's the "self-driven"
-                part of everything I do.
+                I'm an engineering student specializing in Machine Learning and Artificial Intelligence,
+                moving toward AI systems engineering. My path is learning by building: curiosity plus the
+                willingness to fail fast and iterate. That's the "self-driven" part of everything I do.
               </p>
               <p>
-                This site represents years of self-directed learning across AI, edge intelligence, and robotics.
-                Every project here started as a question — "What if I could build...?" — followed by months of
-                research, coding, debugging, and refining.
+                I don't just build applications that use AI. I build systems around models: architecture,
+                constraints, orchestration, evaluation, failure modes, and deployment. The question that
+                drives every project is not "what can I build with a model?" but "what does it take to make
+                this system reliable?"
               </p>
               <p>
-                The approach is simple: keep exploring, keep shipping, and let the work speak for itself. 
-                From mobile apps to satellite-vessel detection on edge hardware, I'm driven by hard problems
-                and the autonomy to solve them my own way.
+                The approach is simple: keep exploring, keep shipping, and let the work speak for itself.
+                From satellite-vessel detection on edge hardware to multi-agent systems that can't touch
+                real money, I'm driven by hard problems and the autonomy to solve them my own way.
               </p>
             </div>
           </div>
@@ -75,23 +89,27 @@ export default function AboutPage() {
           <div>
             <h2 className="text-3xl font-bold mb-6 text-orange-400">Current Focus</h2>
             <div className="bg-gray-800/50 rounded-2xl p-6 mb-6">
-              <h3 className="text-xl font-semibold mb-3 text-white">Research Areas</h3>
+              <h3 className="text-xl font-semibold mb-3 text-white">Gravity Areas</h3>
               <ul className="space-y-2 text-gray-300">
-                <li className="flex items-center">
-                  <i className="ri-arrow-right-line w-4 h-4 flex items-center justify-center mr-3 text-orange-400"></i>
-                  Local & privacy-first AI (RAG, small language models)
+                <li className="flex items-start">
+                  <i className="ri-arrow-right-line w-4 h-4 flex items-center justify-center mr-3 text-orange-400 mt-0.5"></i>
+                  Machine Learning & Deep Learning — local LLMs, RAG, computer vision
                 </li>
-                <li className="flex items-center">
-                  <i className="ri-arrow-right-line w-4 h-4 flex items-center justify-center mr-3 text-orange-400"></i>
-                  Edge AI for remote sensing and computer vision
+                <li className="flex items-start">
+                  <i className="ri-arrow-right-line w-4 h-4 flex items-center justify-center mr-3 text-orange-400 mt-0.5"></i>
+                  AI Systems Engineering — agent orchestration, tool contracts, observability
                 </li>
-                <li className="flex items-center">
-                  <i className="ri-arrow-right-line w-4 h-4 flex items-center justify-center mr-3 text-orange-400"></i>
-                  Robotics simulation and autonomous navigation
+                <li className="flex items-start">
+                  <i className="ri-arrow-right-line w-4 h-4 flex items-center justify-center mr-3 text-orange-400 mt-0.5"></i>
+                  Production AI — evaluation, reliability, failure handling
                 </li>
-                <li className="flex items-center">
-                  <i className="ri-arrow-right-line w-4 h-4 flex items-center justify-center mr-3 text-orange-400"></i>
-                  Tooling that makes AI coding agents portable and reproducible
+                <li className="flex items-start">
+                  <i className="ri-arrow-right-line w-4 h-4 flex items-center justify-center mr-3 text-orange-400 mt-0.5"></i>
+                  Inference optimization & cost efficiency — edge AI, quantization
+                </li>
+                <li className="flex items-start">
+                  <i className="ri-arrow-right-line w-4 h-4 flex items-center justify-center mr-3 text-orange-400 mt-0.5"></i>
+                  Systems programming — Rust, Linux, deployment infrastructure
                 </li>
               </ul>
             </div>
@@ -123,13 +141,18 @@ export default function AboutPage() {
         </div>
 
         <div className="mb-20">
-          <h2 className="text-3xl font-bold mb-12 text-center text-orange-400">Technical Arsenal</h2>
-          <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
-            {skills.map((skillGroup, index) => (
-              <div key={index} className="bg-gray-800/50 rounded-2xl p-6">
-                <h3 className="text-xl font-semibold mb-4 text-orange-400">{skillGroup.category}</h3>
-                <div className="flex flex-wrap gap-2">
-                  {skillGroup.items.map((skill, skillIndex) => (
+          <h2 className="text-3xl font-bold mb-4 text-center text-orange-400">How I Work</h2>
+          <p className="text-lg text-gray-400 text-center max-w-2xl mx-auto mb-12">
+            Three layers, one trajectory: understand the model, engineer the system around it, ship it under real constraints.
+          </p>
+          <div className="grid md:grid-cols-3 gap-8">
+            {pillars.map((pillar, index) => (
+              <div key={index} className="bg-gray-800/50 rounded-2xl p-6 flex flex-col">
+                <i className={`${pillar.icon} text-3xl text-orange-400 mb-4`}></i>
+                <h3 className="text-xl font-semibold mb-2 text-orange-400">{pillar.name}</h3>
+                <p className="text-sm text-gray-400 leading-relaxed mb-5">{pillar.description}</p>
+                <div className="flex flex-wrap gap-2 mt-auto">
+                  {pillar.items.map((skill, skillIndex) => (
                     <span 
                       key={skillIndex}
                       className="px-3 py-1 bg-gray-700 text-gray-300 text-sm rounded-full"

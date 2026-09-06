@@ -12,7 +12,7 @@ export const metadata: Metadata = {
     default: "Julius · SelfDriven — AI, Edge & Robotics",
     template: "%s · Julius · SelfDriven",
   },
-  description: "Self-driven developer building AI, edge, and robotics projects. Sharing the journey of learning complex systems independently.",
+  description: "Building intelligent systems from models to production. Julius · SelfDriven is an AI systems engineer shipping local AI, edge computer vision, agent systems, and reproducible agent tooling — with real commit history.",
   // Origin only: Next appends the configured basePath (/self_driven) to
   // file-based metadata URLs (opengraph-image.png etc.), so including the
   // path here would double it.

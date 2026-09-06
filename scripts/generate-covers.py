@@ -578,13 +578,9 @@ VARIANTS = {
     "agentpacknest": ("agentpacknest", m_agentpack, "cyan", "portable agent environments"),
     "Mome": ("mome", m_mome, "orange", "4-wheel robot · ROS1 Gazebo"),
     "Mome_gen": ("mome_gen", m_momegen, "cyan", "URDF · xacro · nav stack"),
-    "neural-trading-bot": ("neural_trading_bot", m_trading, "rose", "roadmap"),
-    "autonomous-drone-swarm": ("drone_swarm", m_drone, "cyan", "roadmap"),
-    "defi-yield-optimizer": ("defi_yield", m_defi, "violet", "roadmap"),
-    "blockchain-voting-system": ("blockchain_voting", m_voting, "green", "roadmap"),
-    "computer-vision-surveillance": ("cv_surveillance", m_vision, "orange", "roadmap"),
-    "ai-content-generator": ("ai_content_gen", m_content, "violet", "roadmap"),
-    "smart-home-automation": ("smart_home", m_home, "green", "roadmap"),
+    "production-agent-systems": ("production_agent_systems", m_ledgerline, "cyan", "observable · resilient"),
+    "evaluation-post-training": ("evaluation_post_training", m_mlops, "violet", "evals · held-out"),
+    "inference-cost-optimization": ("inference_cost_optimization", m_ondevice, "orange", "routing · cost per task"),
 }
 
 

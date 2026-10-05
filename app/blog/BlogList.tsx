@@ -4,6 +4,7 @@ import { useState } from 'react';
 import { BlogPost } from '@/lib/types';
 import ContentCard from '@/components/ui/ContentCard';
 import Reveal from '@/components/ui/Reveal';
+import { assetSrc } from '@/lib/base-path';
 
 interface BlogListProps {
   articles: BlogPost[];
@@ -29,6 +30,15 @@ export default function BlogList({ articles, categories }: BlogListProps) {
             Thoughts on tech,
             <span className="text-gradient block">written from the build.</span>
           </h1>
+          <a
+            href={assetSrc('/rss.xml')}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-flex items-center gap-2 font-maple text-[11px] uppercase tracking-widest text-gray-500 transition-colors hover:text-orange-400"
+          >
+            <i className="ri-rss-line text-orange-400/80"></i>
+            subscribe via rss
+          </a>
         </div>
 
         {/* Category Filter */}

@@ -24,6 +24,7 @@
   "impact": "Full mapping → localization → autonomous navigation pipeline running in simulation on Ubuntu 20.04",
   "status": "completed",
   "category": "Robotics",
+  "focus": "deployment",
   "featured": false,
   "published": true,
   "image": "/covers/Mome.png",

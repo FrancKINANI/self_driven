@@ -6,6 +6,7 @@ import "@fontsource/maple-mono/700.css";
 import "./globals.css";
 import Header from "./components/Header";
 import Footer from "./components/Footer";
+import { SITE_URL } from "@/lib/site";
 
 export const metadata: Metadata = {
   title: {
@@ -17,6 +18,13 @@ export const metadata: Metadata = {
   // file-based metadata URLs (opengraph-image.png etc.), so including the
   // path here would double it.
   metadataBase: new URL("https://franckinani.github.io"),
+  // Absolute URL on purpose: metadataBase is origin-only (basePath is appended
+  // by Next for file-based metadata, but not for a plain path here).
+  alternates: {
+    types: {
+      "application/rss+xml": `${SITE_URL}/rss.xml`,
+    },
+  },
 };
 
 export default function RootLayout({

@@ -23,6 +23,7 @@
   "impact": "Working four-wheel robot simulation package (URDF, launch files, planners) on Ubuntu 20.04",
   "status": "completed",
   "category": "Robotics",
+  "focus": "systems",
   "featured": false,
   "published": true,
   "image": "/covers/Mome_gen.png",

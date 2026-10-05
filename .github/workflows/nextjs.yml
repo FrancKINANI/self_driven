@@ -71,10 +71,12 @@ jobs:
       - name: Install dependencies
         run: ${{ steps.detect-package-manager.outputs.manager }} ${{ steps.detect-package-manager.outputs.command }}
       - name: Build with Next.js
-        # NEXT_PUBLIC_BASE_PATH is read by lib/image-loader.ts (and Next routing)
-        # so <img> srcs get the /self_driven prefix; required for the custom
-        # image loader used by this static export.
-        run: ${{ steps.detect-package-manager.outputs.runner }} next build
+        # `npm run build` (not `next build`) so the npm postbuild hook runs:
+        # scripts/generate-sitemap.ts and scripts/generate-rss.ts write
+        # out/sitemap.xml and out/rss.xml after the export is produced.
+        # NEXT_PUBLIC_BASE_PATH is read by lib/base-path.ts so <img> srcs get
+        # the /self_driven prefix in this static export.
+        run: ${{ steps.detect-package-manager.outputs.manager }} run build
         env:
           NEXT_PUBLIC_BASE_PATH: /${{ github.event.repository.name }}
       - name: Upload artifact

@@ -54,7 +54,10 @@ export default function ProjectsPage() {
   useEffect(() => {
     async function loadProjects() {
       try {
-        const response = await fetch('/projects.json');
+        // Use base path for GitHub Pages deployment
+        const basePath = typeof window !== 'undefined' ? window.location.pathname.split('/')[1] : '';
+        const projectsUrl = basePath ? `/${basePath}/projects.json` : '/projects.json';
+        const response = await fetch(projectsUrl);
         if (!response.ok) {
           throw new Error(`HTTP error! status: ${response.status}`);
         }

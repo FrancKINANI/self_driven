@@ -1,0 +1,82 @@
+{
+  "id": "mini-vault",
+  "slug": "mini-vault",
+  "title": "Mini Vault — Learning Solana Programs in Rust (Anchor)",
+  "description": "A deliberately small Solana program in Rust with Anchor, written to learn on-chain programming by doing it: account ownership, program-derived addresses, instruction validation and the cost of getting the authority model wrong.",
+  "date": "2026-09-15",
+  "tags": [
+    "Solana",
+    "Rust",
+    "On-chain Programs",
+    "Anchor",
+    "Learning"
+  ],
+  "tech": [
+    "Rust",
+    "Solana",
+    "Anchor 1.1.2",
+    "Program-Derived Addresses",
+    "LiteSVM",
+    "Cargo workspace"
+  ],
+  "github": "https://github.com/FrancKINANI/mini-vault",
+  "impact": "A learning project in a new domain: the program library compiles, and the honest state is that its test suite does not — written down here instead of hidden",
+  "status": "in-progress",
+  "category": "Blockchain",
+  "focus": "systems",
+  "featured": false,
+  "signature": false,
+  "published": true,
+  "image": "/covers/mini-vault.png",
+  "problem": "A new runtime is the fastest way to find out how much I actually understand about state ownership. On Solana, an account is not a row in a database: it has an owner, a rent-exempt size fixed at creation, a discriminator, and instructions that fail closed when an account does not match what the program expects. I started this project to learn that model by writing it — accounts structs, program-derived addresses and instruction validation — instead of reading about it.",
+  "system": "An Anchor workspace with one program (`mini_vault`), pinned to the Anchor 1.1.2 / Solana toolchain in the repository. The program declares an `Initialize` instruction that creates a `Vault` account with a zero balance and a `Deposit` instruction that increments it, with account constraints expressed through Anchor's `#[derive(Accounts)]` and a fixed account size set at initialization. `Anchor.toml` points the provider at a localnet cluster and a local wallet, skips the local validator, and routes `anchor test` through `cargo`. The test path uses LiteSVM so program behavior can be exercised in-process, without a running cluster.",
+  "constraints": [
+    "Learning target: understand account ownership, discriminators, PDA derivation and instruction validation rather than ship a product",
+    "On-chain code fails closed — an account that does not satisfy its constraints must abort the instruction, not degrade",
+    "Account space is fixed when the account is created, so the state layout is a design decision, not an implementation detail",
+    "The project is being written in Rust, so the borrow of each mutable account has to be reasoned about explicitly"
+  ],
+  "decisions": [
+    {
+      "decision": "Anchor instead of a raw Solana program",
+      "why": "As a first on-chain project, typed account validation and error handling are worth more than the extra control of hand-rolled deserialization",
+      "tradeOff": "Framework macros hide part of the mechanism I am trying to learn — the trade-off is accepted, and reading the generated constraints is part of the exercise"
+    },
+    {
+      "decision": "LiteSVM for the test path instead of a running validator",
+      "why": "Exercising instructions in-process removes the heaviest part of the feedback loop and keeps the test dependency to dev-dependencies",
+      "tradeOff": "LiteSVM is not a full validator: behavior that depends on cluster conditions is out of scope of what the local test can prove"
+    },
+    {
+      "decision": "Small, single-account state while learning",
+      "why": "One Vault account with a single u64 field makes the account constraints, the size calculation and the failure paths visible",
+      "tradeOff": "No token accounts, no real vault semantics — despite the name, this is not a custody program"
+    }
+  ],
+  "evaluation": [
+    "The program library compiles: `cargo check --lib` succeeds against the Anchor 1.1.2 dependency the repository pins",
+    "No test currently passes — this is the measured state, not an aspiration: `cargo test` fails with 8 compile errors because `tests/test_initialize.rs` still targets the earlier counter API (`constants`, `state::Counter`, `Increment`) and expects a built `mini_vault.so`",
+    "Discovered by running it: the README and the integration test describe the counter iteration, while `src/lib.rs` has moved to `Vault { balance }` with `initialize` and `deposit`"
+  ],
+  "failureModes": [
+    "Out-of-date documentation is a real failure mode: the README describes an API that no longer exists, which is exactly the drift the test suite was supposed to catch",
+    "`deposit` accepts a mutable vault without any signer or authority check, so nothing stops a third party from crediting a vault — the missing authority model is the next lesson, not a hidden bug",
+    "A test that cannot compile is silent evidence: CI would be green only because the suite never runs",
+    "Reasoning about rent-exempt size once, at initialization, means a state layout mistake is discovered on-chain rather than in a type error"
+  ],
+  "limitations": [
+    "Learning project, just started: the code is mid-refactor between two designs and the repository is not in a state I would present as verified",
+    "No passing test suite today (see Evaluation) — I am documenting the gap rather than closing it, because the repository is the learning artifact",
+    "No SOL or token movement despite the name; no vault, custody or withdrawal semantics",
+    "Localnet only — no devnet or mainnet deployment, and no upgrade or migration plan for the account layout",
+    "No security review of any kind: an on-chain program holding value is a different project with different obligations"
+  ],
+  "features": [
+    "Anchor workspace with a single program and the toolchain pinned in the repository",
+    "`initialize` — creates the Vault account with an explicit fixed size and a zero balance",
+    "`deposit` — mutates the vault balance through an Anchor account constraint",
+    "Localnet provider configuration with a local wallet and no local validator",
+    "LiteSVM integration-test path (currently stale, and stated as such)",
+    "Written to learn a new domain: account ownership, PDAs, discriminators, instruction validation"
+  ]
+}

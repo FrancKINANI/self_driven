@@ -22,8 +22,9 @@ export default async function FeaturedProjects() {
               <span className="text-gradient block">real commit history.</span>
             </h2>
             <p className="text-xl text-gray-400 max-w-2xl mx-auto mt-6">
-              Every card links to a public repository — open it, read the code, check the commits.
-              No mockups, no placeholders.
+              Where a repository is public, open it and read the code. Where it stays private, the
+              case study carries the evidence: problem, constraints, decisions, evaluation. No mockups,
+              no placeholders.
             </p>
           </div>
         </Reveal>

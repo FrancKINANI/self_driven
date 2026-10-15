@@ -9,6 +9,8 @@ const exploring = [
   'multi-agent systems engineered so they can’t touch real money',
   'robot navigation in ROS + Gazebo, simulation-first',
   'portable, encrypted environments for AI coding agents',
+  'a sourced market pipeline for my agent — nothing invents a number',
+  'a personal agent governed by a kernel, not by a prompt',
 ];
 
 export default function Hero() {

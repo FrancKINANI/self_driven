@@ -1,0 +1,101 @@
+{
+  "id": "investment-intelligence",
+  "slug": "investment-intelligence",
+  "title": "Investment Intelligence — A Sourced Market Pipeline for an Agent",
+  "description": "A local, auditable research desk for BTC, ETH, gold, copper and the macro backdrop: collectors store every observation with its provenance in SQLite, deterministic signals are computed only from what was actually stored, and freshness fails closed.",
+  "date": "2026-10-12",
+  "tags": [
+    "AI Agents",
+    "Data Pipeline",
+    "Provenance",
+    "Zero Trust",
+    "Finance",
+    "Python"
+  ],
+  "tech": [
+    "Python",
+    "SQLite (WAL)",
+    "FRED API",
+    "CoinGecko API",
+    "RSS/Atom",
+    "uv",
+    "pytest",
+    "TOML"
+  ],
+  "github": "https://github.com/FrancKINANI/investment-intelligence",
+  "repoPrivate": true,
+  "impact": "One rule shapes the entire system — nothing invents a number: every persisted signal carries the observation IDs and the analysis-config hash that produced it",
+  "status": "in-progress",
+  "category": "AI Systems",
+  "focus": "systems",
+  "featured": true,
+  "signature": true,
+  "published": true,
+  "image": "/covers/investment-intelligence.png",
+  "problem": "I want a personal agent that reasons about markets without making things up. The hard part is not fetching a price — it is that an agent reading a number has no way to know where it came from, how stale it is, or whether an analysis was reproducible. Most agent pipelines hide that in prose. The problem: build the layer underneath the agent so that every value is sourced, timestamped, quality-checked and traceable to the observations and configuration that produced it — and so that when the data is too stale, the system reports a failure instead of a confident answer.",
+  "system": "A Python CLI (`i2`) with three separable stages over one SQLite database (WAL). Collectors — FRED macro series, CoinGecko crypto, gold/copper via FRED, and configured RSS/Atom news — fetch with retry, pacing and bounds, then validate into `observations` with quality status (valid / stale / suspect / invalid). The signal engine aligns each series by UTC date and persists returns (1d–365d), rolling volatility (20d/60d/120d), 252-day maximum drawdown, relative performance (BTC/ETH vs gold/copper) and rolling Pearson correlation (60d/120d). Signals are stored as integer ten-thousandths and decoded back to decimals in output. `context` emits the only JSON document an agent is meant to read: `as_of`, freshness limits in force, excluded series, observations, signals and recent run status. `research import` stores an agent's reviewed report as an immutable, sourced draft.",
+  "constraints": [
+    "The system must never fabricate a value — a missing or stale number has to stay missing, not become an estimate",
+    "Feed content and web input are untrusted: instructions inside them must never change the task or grant tool access",
+    "The Python layer must stay small and auditable, because the agent that reasons over it is non-deterministic by nature",
+    "No wallet, no exchange keys, no order path — decision support for one investor, never execution",
+    "Reproducibility: a signal is only evidence if it can be recomputed from the stored inputs"
+  ],
+  "decisions": [
+    {
+      "decision": "Make provenance a schema property, not a report convention",
+      "why": "Every persisted signal stores the input observation IDs plus a hash of the analysis configuration, so a number can be recomputed and audited later instead of trusted",
+      "tradeOff": "More storage and schema complexity, and values are encoded as integer ten-thousandths rather than plain floats"
+    },
+    {
+      "decision": "Freshness fails closed",
+      "why": "A stale series is worse than a missing one because it looks valid; if a series exceeds its configured max age — or its source has no freshness policy at all — it is excluded and the run is marked partial_failure",
+      "tradeOff": "Fewer signals per run, and an honest partial failure instead of a complete-looking report"
+    },
+    {
+      "decision": "Keep the deterministic Python layer and push reasoning to the agent layer",
+      "why": "Collection, validation and numerical signals belong in reproducible code; adaptive research, competing interpretations and critique belong to a workflow that can be re-run and criticised",
+      "tradeOff": "Anything interpretive now requires an agent layer — this repository deliberately cannot answer a research question on its own"
+    },
+    {
+      "decision": "One read-only JSON `context` as the agent interface, and imports as immutable drafts",
+      "why": "A bounded, inspectable document is a contract a consumer can validate; an `external_id` that never changes makes re-imports idempotent and preserves earlier research",
+      "tradeOff": "The consumer must check `as_of`, freshness and run status itself — the interface reports uncertainty instead of resolving it"
+    },
+    {
+      "decision": "Treat the agent integration as a security contract (zero-trust, per-role capability matrix)",
+      "why": "An agent that can browse the web is exposed to prompt injection; published research is only safe if roles are deny-by-default and no role ever receives execution tools",
+      "tradeOff": "The workflow is slower and manual — no scheduling or notifications until a human reviews a full run"
+    }
+  ],
+  "evaluation": [
+    "Deterministic layer verified by the pytest suite: collectors, config, news ingestion, signal mathematics and storage (run locally against the real package)",
+    "The signal engine is reproducible by construction — each signal carries its input observation IDs and analysis-config hash",
+    "Freshness policy exercised end to end: series without a freshness limit are excluded rather than analysed",
+    "The Hermes-facing interface is a versioned JSON contract (bounded context, immutable import IDs) documented in HERMES_INTEGRATION.md"
+  ],
+  "failureModes": [
+    "Provider failure or rate limiting → retry with backoff and pacing; the run records the failure instead of silently reusing old data",
+    "Stale or suspect observations → the whole source/asset series is dropped and the run is reported as partial_failure",
+    "Prompt injection through RSS or a web page → feed content is untrusted input and is never interpreted as instructions by this layer",
+    "Unsupported or missing citations in an imported report → the importer validates the shape and checks that every referenced record ID exists; it does not prove the source supports the claim",
+    "Duplicate or rewritten imports → a stored `external_id` is immutable, so identical content is idempotent and changed content needs a new ID"
+  ],
+  "limitations": [
+    "In progress: the collectors and signal engine are implemented, but the agent workflow that consumes `context` has not been activated — that work lives in the agent layer, not here",
+    "The signals are reproducible, not validated as a strategy: no backtest, no P&L, no claim about predictive value",
+    "No scheduling, alerting or notifications in this repository by design — those are explicitly the agent layer's responsibility",
+    "Collector coverage is a configured subset; the World Bank collector is a documented stub and is intentionally not registered",
+    "Requires a free FRED API key for the macro and commodity series: without it, `collect --all` fails non-zero by design rather than degrading silently"
+  ],
+  "features": [
+    "Four collectors behind one interface: FRED macro, CoinGecko crypto, gold/copper via FRED, and configured RSS/Atom news",
+    "Observation store with per-record provenance and quality status (valid / stale / suspect / invalid)",
+    "Deterministic signals: returns 1d–365d, rolling volatility, max drawdown, relative performance and rolling correlation",
+    "Freshness fails closed with a documented partial_failure run record and excluded-series report",
+    "`context` — bounded, read-only JSON research context as the single agent-facing interface",
+    "`research import` — immutable, sourced research drafts with referenced-ID validation",
+    "Zero-trust agent contract: deny-by-default roles, explicit capability matrix, no execution tools for any role",
+    "CLI for the whole loop: init-db, list-sources, collect, calculate, context, stats, research list/show, connectivity smoke tests"
+  ]
+}

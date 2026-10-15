@@ -1,0 +1,35 @@
+{
+  "id": "aegis-runtime",
+  "slug": "aegis-runtime",
+  "title": "aegis-runtime — Runtime Guardrails (Scoped)",
+  "description": "A reserved repository for a runtime guardrail layer around agent actions. The scope is not fixed yet: the repository currently holds its name and nothing else, and this entry exists so the intent is public instead of invisible.",
+  "date": "2026-09-05",
+  "tags": ["AI Agents", "Guardrails", "Runtime Safety", "Planned"],
+  "tech": ["Rust", "Agent runtimes"],
+  "github": "https://github.com/FrancKINANI/aegis-runtime",
+  "impact": "Nothing to show yet — this entry states the intent before the build, not after it",
+  "status": "planned",
+  "category": "AI Systems",
+  "focus": "systems",
+  "featured": false,
+  "published": true,
+  "image": "/covers/aegis-runtime.png",
+  "problem": "A guardrail belongs outside the thing it guards: a layer that decides what an agent action is allowed to do before the action happens. That is the shape the name implies, and it sits next to the trust-boundary work already in progress in my kernel project. I am deliberately not claiming a design here — writing a specification before the need is concrete would be guesswork dressed as engineering.",
+  "system": "",
+  "constraints": [],
+  "decisions": [],
+  "evaluation": [],
+  "failureModes": [
+    "Becoming a second policy engine that disagrees with the kernel — the fastest way to make a trust boundary meaningless",
+    "Sitting empty long enough to become noise instead of a signal about where I am heading"
+  ],
+  "limitations": [
+    "Empty repository: a name and a README, nothing else",
+    "No design, no interfaces, no tests — this is a placeholder for intent, not a project",
+    "Will only be scoped once it is clear what the kernel does not already own"
+  ],
+  "features": [
+    "Reserved repository name and public intent",
+    "To be scoped against the kernel's existing policy, approval and audit responsibilities before any code exists"
+  ]
+}

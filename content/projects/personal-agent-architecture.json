@@ -1,0 +1,101 @@
+{
+  "id": "personal-agent-architecture",
+  "slug": "personal-agent-architecture",
+  "title": "Personal Agent Architecture — A Governed Kernel for One Owner",
+  "description": "A durable personal agent built around a central trust kernel in Rust: capabilities, agents and model providers plug in behind versioned contracts, the kernel owns policy, approvals and audit, and nothing acts without an explicit grant.",
+  "date": "2026-10-14",
+  "tags": [
+    "AI Agents",
+    "Rust",
+    "Systems Design",
+    "Zero Trust",
+    "Governance",
+    "Architecture"
+  ],
+  "tech": [
+    "Rust (2024 edition)",
+    "SQLite",
+    "PostgreSQL",
+    "JSON Schema 2020-12",
+    "mise",
+    "Cargo workspace",
+    "GitHub Actions"
+  ],
+  "github": "https://github.com/FrancKINANI/personal-agent-architecture",
+  "repoPrivate": true,
+  "impact": "Documentation-first governance plus a deterministic kernel: the executable part covers only what the specification fixes, and everything else is refused",
+  "status": "in-progress",
+  "category": "AI Systems",
+  "focus": "systems",
+  "featured": true,
+  "signature": true,
+  "published": true,
+  "image": "/covers/personal-agent-architecture.png",
+  "problem": "Every personal agent I have seen degrades in the same way: the model accumulates authority by accident. A tool the agent can call becomes a tool it is trusted with, history is wherever the last framework put it, and there is no answer to \"who approved this, and can I audit it?\". The problem I am solving: a personal system that lasts years, where capabilities and agents are replaceable, every action is authorized by a kernel rather than a prompt, and the durable part — state, history, approvals — survives every provider and interface change.",
+  "system": "A Rust workspace of four crates — `domain` (pure model, no I/O), `kernel` (command validation, service and persistence contract), `store` (persistence adapters behind the kernel-owned `Store` contract, SQLite first, PostgreSQL as an alternative) and `app` (the CLI). Requests flow as untrusted proposals: a channel normalizes the request, the kernel loads authoritative state, establishes the principal, scope and data class, applies policy, then grants the harness a minimal context, a model route and a bounded budget. Model output — including any tool request — is validated by the kernel; only then does an isolated worker receive a limited grant and the data it needs, and its result returns with provenance before anything is persisted. Capabilities and agents are identified in a registry but gain no rights by being present. Contracts are machine-readable JSON Schema (Draft 2020-12) with transitions, guards, examples and expected rejection reasons; a contract checker plus the workspace tests are the CI gate.",
+  "constraints": [
+    "Systems thinking over the frontier model: the model is an untrusted component, not the architecture",
+    "Non-determinism has to be contained — the deterministic kernel owns control flow, validation and persistence",
+    "Durability over speed: versioned contracts, portable data, migrations and verified recovery, so the choice of provider or database can change",
+    "Every externally acting operation needs a human approval bound to that exact action",
+    "The first deployment is a laptop with SQLite — deliberately not confused with the 5–10 year target"
+  ],
+  "decisions": [
+    {
+      "decision": "A central kernel owns the trust boundaries; agents and capabilities plug in",
+      "why": "Policy, identity, approvals and audit belong to one component that does not also absorb specialized knowledge — Linux-kernel thinking applied to a personal system",
+      "tradeOff": "More indirection than a single agent framework: an agent cannot simply be handed a tool, it must be granted a bounded invocation"
+    },
+    {
+      "decision": "Documentation-first governance: decisions, contracts and specifications define the code",
+      "why": "For a system meant to last a decade, the invariants have to be stated and versioned; the repository's own tree is checked in CI so docs do not drift from reality",
+      "tradeOff": "Deliberately slow: most of the vision is still specification, and the executable code is limited to what the current spec fixes"
+    },
+    {
+      "decision": "Refuse anything the schema does not explicitly implement",
+      "why": "An operation that is not implemented should fail loudly rather than fall back to an implicit default; refusal is the safe failure mode",
+      "tradeOff": "The tool is not usable for real project data yet — it is an authenticated-poor CLI by design at this stage"
+    },
+    {
+      "decision": "Storage adapters are trusted infrastructure, not capability plugins",
+      "why": "Plugins and agents must never reach the database directly; the kernel owns the `Store` contract and the application statically composes the adapter",
+      "tradeOff": "No dynamic plugin loading or plugin-visible database access yet — pragmatism traded for a boundary that is provable"
+    },
+    {
+      "decision": "Learning means prepare, evaluate, approve, activate, roll back — never autonomous self-modification",
+      "why": "A system that can rewrite its own permissions cannot be audited; evolution is a reviewed engineering act with a rollback path",
+      "tradeOff": "No unsupervised capability growth, and prompt/permission changes stay manual"
+    }
+  ],
+  "evaluation": [
+    "`cargo test --workspace`: 29 tests passing across 12 binaries — unit tests in domain/kernel/store plus execution tests for create, update, list, tasks, transitions, conflicts, idempotency and schema conformance",
+    "Schema conformance is a test, not an intention: a dedicated suite ties the machine-readable contract to the implementation",
+    "Mutations are covered by idempotency and revision-conflict tests, so replays and stale writers are proven to behave instead of assumed to",
+    "CI runs the contract checker together with the workspace build and tests (`mise run ci` reproduces it locally), so documentation and code are gated together"
+  ],
+  "failureModes": [
+    "A model requests an unauthorized operation → every model output is an untrusted proposal; the kernel validates independently and grants at most a bounded, scoped invocation",
+    "Prompt injection through tool results or documents → a worker returns an untrusted result with provenance, which the kernel re-validates before any transition",
+    "Concurrent writers and retries → idempotency keys and revision checks are implemented and tested (conflict suites exist precisely for this)",
+    "Capability drift between documents and code → a contract checker and schema-conformance tests run in CI with the build",
+    "Crash, migration or recovery before identity and recovery gates are closed → explicitly marked open-before-pilot: real project data is not allowed yet"
+  ],
+  "limitations": [
+    "In progress and pre-pilot: the CLI is not authenticated and is not ready for real project data",
+    "The executable surface is a deterministic kernel walking skeleton — project tracking is the first vertical slice, not the product",
+    "No deployment or long-running service exists yet; the repository is documentation-first by design",
+    "No dynamic plugin loading or plugin execution; the module protocol is specified but not implemented",
+    "Crash recovery, export, deletion, migration and restoration remain open, as do synchronization and multi-device coherence",
+    "Model use today is limited to a hosted API as an evaluation candidate on synthetic data — no paid spend and no real data in the loop"
+  ],
+  "features": [
+    "Central kernel: identity, policy, data classification, approvals, persistence and audit in one boundary",
+    "Kernel walking skeleton: create, read, owner-scoped list, field update, proposed task creation, and supported project/task lifecycle transitions",
+    "Versioned JSON Schema contracts with transitions, guards, examples and expected rejection reasons",
+    "Two trusted persistence adapters (SQLite and PostgreSQL) behind one kernel-owned `Store` contract",
+    "Idempotency and revision checks on every mutation, with conflict handling covered by tests",
+    "Replaceable communication and model adapters: interfaces and providers are not the architecture",
+    "Decision register, ADRs and a limitations ledger that distinguish settled decisions from genuine gaps",
+    "Capability lifecycle for controlled learning: prepare → evaluate → owner approval → activation → rollback"
+  ]
+}

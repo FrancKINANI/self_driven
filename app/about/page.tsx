@@ -43,6 +43,11 @@ const journey = [
     year: "2026",
     title: "AI, Edge & Local",
     description: "Deep focus on AI: a local RAG system (LocalNotebook), vessel detection from Sentinel-1 SAR imagery on constrained edge hardware, and agent tooling like agentpacknest and Ledgerline."
+  },
+  {
+    year: "now",
+    title: "Owning the Stack",
+    description: "Building the layer underneath the agents instead of around them: a governed Rust kernel for a personal agent (personal-agent-architecture) and a sourced, auditable market pipeline that feeds it (investment-intelligence). Plus learning a new runtime on the side — Solana programs in Rust — and taking the self-hosted, local-first philosophy from open source like Odysseus into my own design."
   }
 ];
 
@@ -79,6 +84,13 @@ export default function AboutPage() {
                 this system reliable?"
               </p>
               <p>
+                Ownership is the thread I keep pulling. Most of my recent work asks the same question in
+                different forms: who owns the data, who owns the runtime, and who is allowed to act. A
+                self-hosted, local-first system is a philosophy I did not invent — I study open source
+                projects that already live it, like Odysseus, and credit what I take from them. The goal
+                is a personal system that lasts years, not one that lasts until the next provider change.
+              </p>
+              <p>
                 The approach is simple: keep exploring, keep shipping, and let the work speak for itself.
                 From satellite-vessel detection on edge hardware to multi-agent systems that can't touch
                 real money, I'm driven by hard problems and the autonomy to solve them my own way.
@@ -98,6 +110,10 @@ export default function AboutPage() {
                 <li className="flex items-start">
                   <i className="ri-arrow-right-line w-4 h-4 flex items-center justify-center mr-3 text-orange-400 mt-0.5"></i>
                   AI Systems Engineering — agent orchestration, tool contracts, observability
+                </li>
+                <li className="flex items-start">
+                  <i className="ri-arrow-right-line w-4 h-4 flex items-center justify-center mr-3 text-orange-400 mt-0.5"></i>
+                  Zero-trust personal agents — provenance, permissions, audit, self-hosted data ownership
                 </li>
                 <li className="flex items-start">
                   <i className="ri-arrow-right-line w-4 h-4 flex items-center justify-center mr-3 text-orange-400 mt-0.5"></i>

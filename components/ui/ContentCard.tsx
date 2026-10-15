@@ -144,15 +144,25 @@ export default function ContentCard({ content, type, featured = false, className
           </Link>
 
           {project?.github ? (
-            <a
-              href={project.github}
-              target="_blank"
-              rel="noopener noreferrer"
-              aria-label="GitHub repository"
-              className="flex h-8 w-8 items-center justify-center rounded-md border border-white/10 bg-white/[0.03] text-gray-400 transition-all duration-300 hover:-translate-y-0.5 hover:border-orange-400/60 hover:text-orange-400"
-            >
-              <i className="ri-github-line text-sm"></i>
-            </a>
+            <span className="flex items-center gap-2">
+              {project.repoPrivate && (
+                <span
+                  className="font-maple text-[10px] uppercase tracking-widest text-gray-500"
+                  title="Repository is private — access required"
+                >
+                  private
+                </span>
+              )}
+              <a
+                href={project.github}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label={project.repoPrivate ? 'Private GitHub repository (access required)' : 'GitHub repository'}
+                className="flex h-8 w-8 items-center justify-center rounded-md border border-white/10 bg-white/[0.03] text-gray-400 transition-all duration-300 hover:-translate-y-0.5 hover:border-orange-400/60 hover:text-orange-400"
+              >
+                <i className={`${project.repoPrivate ? 'ri-lock-line' : 'ri-github-line'} text-sm`}></i>
+              </a>
+            </span>
           ) : (
             <span className="font-maple text-[10px] uppercase tracking-widest text-gray-600">
               {isProject ? 'roadmap' : 'public'}

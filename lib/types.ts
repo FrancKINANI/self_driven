@@ -34,6 +34,7 @@ export interface ProjectDecision {
 export interface Project extends BaseContent {
   tech: string[];
   github?: string;
+  repoPrivate?: boolean; // repository exists but is not publicly readable
   live?: string;
   demo?: string;
   impact: string;

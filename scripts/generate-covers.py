@@ -571,7 +571,180 @@ def m_ondevice(a1, a2):
 {chip(-250, -205, 170, "no cloud · on-device")}{chip(190, -205, 160, "100% offline")}{chip(0, 205, 170, "SLM · llama.cpp")}"""
 
 
+def m_investment(a1, a2):
+    return f"""
+<g fill="none" stroke-linecap="round" stroke-linejoin="round">
+ <g stroke="#2a3446" stroke-width="2.5" stroke-dasharray="3 10">
+  <path d="M-142 -104 h52"/><path d="M-142 0 h52"/><path d="M-142 104 h52"/>
+ </g>
+ <path d="M-90 0 h44" stroke="{a2}" stroke-width="3"/>
+ <path d="M-46 -6 l-10 6 10 6" fill="none" stroke="{a2}" stroke-width="3"/>
+ <path d="M36 0 h44" stroke="{a2}" stroke-width="3" stroke-dasharray="5 7"/>
+ <path d="M80 -6 l-10 6 10 6" fill="none" stroke="{a2}" stroke-width="3"/>
+</g>
+<g fill="rgba(255,255,255,0.05)" stroke="{a1}" stroke-opacity="0.55" stroke-width="2.5">
+ <rect x="-330" y="-136" width="188" height="62" rx="11"/>
+ <rect x="-330" y="-31" width="188" height="62" rx="11"/>
+ <rect x="-330" y="74" width="188" height="62" rx="11"/>
+</g>
+<g font-family="{FONT}" font-size="13" fill="#9aa4b5">
+ <text x="-236" y="-100" text-anchor="middle">FRED · macro series</text>
+ <text x="-236" y="5" text-anchor="middle">coingecko · btc / eth</text>
+ <text x="-236" y="110" text-anchor="middle">rss · news + commodities</text>
+</g>
+<g stroke="{a2}" stroke-width="2.5" fill="none" opacity="0.85">
+ <ellipse cx="-14" cy="-84" rx="62" ry="18"/>
+ <path d="M-76 -84 v168"/><path d="M48 -84 v168"/>
+ <path d="M-76 84 a62 18 0 0 0 124 0"/>
+ <path d="M-76 0 a62 18 0 0 0 124 0" stroke-opacity="0.5"/>
+</g>
+<text x="-14" y="6" font-family="{FONT}" font-size="13" fill="#d7dee8" text-anchor="middle">sqlite</text>
+<text x="-14" y="24" font-family="{FONT}" font-size="12" fill="#7d8798" text-anchor="middle">wal · provenance</text>
+<g fill="none" stroke-linecap="round">
+ <path d="M124 96 h206 v-206 h-206 z" fill="rgba(255,255,255,0.04)" stroke="{a1}" stroke-opacity="0.6" stroke-width="2.5"/>
+ <path d="M124 66 h206" stroke="{a1}" stroke-opacity="0.5" stroke-width="2.5"/>
+ <path d="M146 82 h44" stroke="{a2}" stroke-width="3"/>
+ <path d="M146 30 v30 M182 12 v48 M218 26 v34 M254 4 v56 M290 22 v38" stroke="{a1}" stroke-width="5" opacity="0.85"/>
+ <path d="M146 30 l36 -8 l36 4 l36 -16 l36 14" stroke="{a2}" stroke-width="3.5"/>
+</g>
+<g font-family="{FONT}" font-size="12" fill="#7d8798">
+ <text x="227" y="-56" text-anchor="middle">signals · returns · vol · drawdown</text>
+ <text x="227" y="-38" text-anchor="middle">obs ids + config hash</text>
+</g>
+{chip(-250, -196, 210, "nothing invents a number")}{chip(210, 152, 200, "freshness fails closed")}"""
+
+
+def m_kernel(a1, a2):
+    return f"""
+<g fill="none" stroke-linecap="round" stroke-linejoin="round">
+ <polygon points="0,-108 94,-54 94,54 0,108 -94,54 -94,-54" fill="rgba(255,255,255,0.04)" stroke="{a1}" stroke-width="3"/>
+ <polygon points="0,-70 60,-35 60,35 0,70 -60,35 -60,-35" fill="none" stroke="{a2}" stroke-width="2" stroke-dasharray="3 7"/>
+ <path d="M0 -70 v-46 M94 -54 h66 M94 54 h66 M0 70 v46 M-94 54 h-66 M-94 -54 h-66" stroke="#4a5870" stroke-width="2.5" stroke-dasharray="4 8"/>
+ <path d="M-94 -54 l-30 -6 M0 -116 l0 -30 M94 -54 l14 -12" stroke="{a2}" stroke-width="2" stroke-opacity="0.5"/>
+</g>
+<text x="0" y="-6" font-family="{FONT}" font-size="15" fill="#d7dee8" text-anchor="middle">kernel</text>
+<text x="0" y="16" font-family="{FONT}" font-size="11" fill="#7d8798" text-anchor="middle">policy · approvals</text>
+<g fill="rgba(255,255,255,0.05)" stroke="#4a5870" stroke-width="2">
+ <rect x="-330" y="-84" width="150" height="60" rx="10"/>
+ <rect x="-330" y="24" width="150" height="60" rx="10"/>
+ <rect x="180" y="-84" width="150" height="60" rx="10"/>
+ <rect x="180" y="24" width="150" height="60" rx="10"/>
+ <rect x="-80" y="154" width="160" height="58" rx="10"/>
+</g>
+<g font-family="{FONT}" font-size="12" fill="#9aa4b5" text-anchor="middle">
+ <text x="-255" y="-52">capability</text><text x="-255" y="-36">registry</text>
+ <text x="-255" y="56">isolated worker</text><text x="-255" y="72">bounded grant</text>
+ <text x="255" y="-52">versioned</text><text x="255" y="-36">contracts</text>
+ <text x="255" y="56">approvals ·</text><text x="255" y="72">audit trail</text>
+ <text x="0" y="180">store adapter</text><text x="0" y="196">sqlite · postgres</text>
+</g>
+<g fill="none" stroke="#5fd3ff" stroke-width="2.5" opacity="0.9">
+ <path d="M0 -140 a44 44 0 0 1 44 44" stroke-dasharray="6 8"/>
+ <circle cx="0" cy="-140" r="5" fill="#5fd3ff" stroke="none"/>
+ <path d="M104 148 v-22 a16 16 0 0 1 32 0 v22 z"/>
+ <path d="M112 148 h16" stroke-width="3"/>
+</g>
+{chip(-250, -196, 200, "untrusted → validated")}{chip(160, -196, 170, "rust · docs first")}{chip(60, 240, 200, "no implicit authority")}"""
+
+
+def m_solana(a1, a2):
+    return f"""
+<g fill="none" stroke-linecap="round" stroke-linejoin="round">
+ <rect x="-330" y="-120" width="250" height="170" rx="14" fill="rgba(10,13,21,0.7)" stroke="#2a3446" stroke-width="2"/>
+ <path d="M-330 -120 h250 l0 28 h-250 z" fill="{a2}" fill-opacity="0.85"/>
+ <circle cx="-306" cy="-106" r="5" fill="#0a0d15"/><circle cx="-286" cy="-106" r="5" fill="#0a0d15"/>
+ <text x="-150" y="-100" font-family="{FONT}" font-size="13" fill="#0a0d15" text-anchor="middle">mini_vault · lib.rs</text>
+ <path d="M-300 -60 h74 M-300 -34 h134 M-300 -8 h96" stroke="#9aa4b5" stroke-width="6"/>
+ <path d="M-250 22 h170" stroke="{a1}" stroke-width="3" stroke-dasharray="2 12"/>
+</g>
+<g fill="none" stroke-linecap="round">
+ <path d="M-76 0 h150" stroke="{a2}" stroke-width="3.5"/>
+ <path d="M64 -8 l12 8 -12 8" stroke="{a2}" stroke-width="3.5"/>
+ <text x="-2" y="-16" font-family="{FONT}" font-size="12" fill="#9aa4b5" text-anchor="middle">instruction</text>
+</g>
+<g fill="none" stroke-linecap="round" stroke-linejoin="round">
+ <rect x="80" y="-96" width="250" height="192" rx="14" fill="rgba(255,255,255,0.04)" stroke="{a1}" stroke-opacity="0.7" stroke-width="2.5"/>
+ <ellipse cx="98" cy="-70" rx="12" ry="11" fill="none" stroke="{a2}" stroke-width="2.5"/>
+ <circle cx="98" cy="-70" r="4" fill="{a2}"/>
+ <path d="M86 -70 v-14 a12 12 0 0 1 24 0 v6" fill="none" stroke="{a2}" stroke-width="2.5"/>
+ <text x="130" y="-64" font-family="{FONT}" font-size="13" fill="#d7dee8">Vault</text>
+ <path d="M108 -30 h194" stroke="#2a3446" stroke-width="2"/>
+ <text x="110" y="0" font-family="{FONT}" font-size="12" fill="#9aa4b5">balance: u64</text>
+ <text x="110" y="34" font-family="{FONT}" font-size="12" fill="#9aa4b5">owner: program</text>
+ <text x="110" y="68" font-family="{FONT}" font-size="12" fill="#7d8798">size fixed at init</text>
+</g>
+<g stroke="#5fd3ff" stroke-width="2.5" fill="none" opacity="0.85">
+ <path d="M-300 96 a58 58 0 0 1 58 58" stroke-dasharray="6 8"/>
+ <circle cx="-300" cy="96" r="5" fill="#5fd3ff" stroke="none"/>
+</g>
+<g font-family="{FONT}" font-size="12" fill="#7d8798">
+ <text x="-242" y="150">pda · seeds</text>
+</g>
+{chip(-250, -196, 240, "learning on-chain · localnet")}{chip(210, 152, 200, "anchor 1.1.2 · litesvm")}"""
+
+
+def m_odysseus(a1, a2):
+    return f"""
+<g fill="none" stroke-linecap="round" stroke-linejoin="round">
+ <rect x="-140" y="-170" width="280" height="330" rx="26" fill="rgba(17,23,36,0.92)" stroke="{a1}" stroke-width="3"/>
+ <path d="M-140 -118 h280" stroke="#2a3446" stroke-width="2"/>
+ <circle cx="-112" cy="-144" r="7" fill="{a2}"/><circle cx="-88" cy="-144" r="7" fill="#ffd166"/><circle cx="-64" cy="-144" r="7" fill="#86efac"/>
+ <text x="0" y="-138" font-family="{FONT}" font-size="13" fill="#5b6574" text-anchor="middle">self-hosted workspace</text>
+</g>
+<g fill="rgba(255,255,255,0.05)" stroke="#4a5870" stroke-width="2">
+ <rect x="-112" y="-94" width="224" height="46" rx="9"/>
+ <rect x="-112" y="-38" width="224" height="46" rx="9"/>
+ <rect x="-112" y="18" width="224" height="46" rx="9"/>
+ <rect x="-112" y="74" width="224" height="46" rx="9"/>
+</g>
+<g font-family="{FONT}" font-size="12" fill="#9aa4b5">
+ <text x="-96" y="-66">chat · agents · tools · mcp</text>
+ <text x="-96" y="-10">documents · notes · tasks</text>
+ <text x="-96" y="46">email (imap/smtp) · calendar</text>
+ <text x="-96" y="102">local models · cookbook · research</text>
+</g>
+<g fill="none" stroke="{a2}" stroke-width="2.5" opacity="0.95">
+ <path d="M-300 -120 v-40 a26 26 0 0 1 52 0 v10"/>
+ <path d="M-318 -110 h116 v70 a10 10 0 0 1 -10 10 h-96 a10 10 0 0 1 -10 -10 z" fill="rgba(255,255,255,0.05)"/>
+ <circle cx="-260" cy="-76" r="7" fill="{a2}" stroke="none"/>
+ <path d="M-260 -69 v22" stroke-width="4"/>
+</g>
+<g fill="none" stroke="#5fd3ff" stroke-width="2.5" opacity="0.9">
+ <circle cx="214" cy="-120" r="26"/>
+ <path d="M214 -134 v28 M200 -120 h28" stroke-width="2.5"/>
+ <path d="M182 -40 h64 M188 30 h96 M164 96 h56" stroke="#2a3446" stroke-width="3"/>
+</g>
+{chip(-250, -196, 200, "credit · odysseus-dev")}{chip(200, 168, 210, "open source · agpl-3.0")}"""
+
+
+def m_aegis(a1, a2):
+    return f"""
+<g fill="none" stroke-linecap="round" stroke-linejoin="round" opacity="0.95">
+ <path d="M0 -170 l140 34 v96 q0 96 -140 150 q-140 -54 -140 -150 v-96 z" fill="rgba(255,255,255,0.03)" stroke="{a1}" stroke-width="3" stroke-dasharray="10 9"/>
+ <path d="M0 -128 l98 24 v78 q0 68 -98 108 q-98 -40 -98 -108 v-78 z" fill="none" stroke="{a2}" stroke-width="2" stroke-dasharray="4 10" opacity="0.8"/>
+ <circle cx="0" cy="-24" r="26" fill="none" stroke="{a2}" stroke-width="3" opacity="0.7"/>
+ <path d="M-14 -24 l10 10 l20 -22" stroke="{a2}" stroke-width="3.5" opacity="0.9"/>
+</g>
+<g font-family="{FONT}" font-size="12" fill="#5b6574" text-anchor="middle">
+ <text x="0" y="34">scope not fixed</text>
+</g>
+<g fill="none" stroke="#3a4557" stroke-width="2" stroke-dasharray="5 8">
+ <rect x="-330" y="-46" width="120" height="92" rx="12"/>
+ <rect x="210" y="-46" width="120" height="92" rx="12"/>
+</g>
+<g font-family="{FONT}" font-size="11" fill="#3f4a5c" text-anchor="middle">
+ <text x="-270" y="4">?</text><text x="270" y="4">?</text>
+</g>
+<text x="0" y="182" font-family="{FONT}" font-size="13" fill="#5b6574" text-anchor="middle">intent published before the build</text>
+{chip(-250, -196, 240, "planned · nothing built yet")}{chip(200, -196, 220, "reserved repository name")}"""
+
+
 VARIANTS = {
+    "investment-intelligence": ("investment_intelligence", m_investment, "orange", "sourced · auditable"),
+    "personal-agent-architecture": ("personal_agent_architecture", m_kernel, "cyan", "kernel · trust boundary"),
+    "mini-vault": ("mini_vault", m_solana, "violet", "solana · anchor · learning"),
+    "odysseus-reference": ("odysseus_reference", m_odysseus, "green", "self-hosted · open source", "credit · odysseus-dev · agpl"),
+    "aegis-runtime": ("aegis_runtime", m_aegis, "rose", "intent · not built yet"),
     "maritime-edge-ai-intel-platform": ("maritime_edge_ai", m_maritime, "orange", "Sentinel-1 · SAR"),
     "notebooklm-local": ("local_notebooklm", m_local_rag, "violet", "private RAG workbench"),
     "ai-investment-agent": ("ledgerline", m_ledgerline, "orange", "research only · never trades"),
@@ -601,8 +774,10 @@ BLOG_VARIANTS = {
 
 def main():
     os.makedirs(OUT, exist_ok=True)
-    for slug, (title, fn, accent, tag) in VARIANTS.items():
-        svg = build(slug, title, fn, accent, chip1=tag, chip2="julius · selfdriven")
+    for slug, spec in VARIANTS.items():
+        title, fn, accent, tag = spec[0], spec[1], spec[2], spec[3]
+        chip2 = spec[4] if len(spec) > 4 else "julius · selfdriven"
+        svg = build(slug, title, fn, accent, chip1=tag, chip2=chip2)
         path = os.path.join(OUT, f"{slug}.svg")
         with open(path, "w") as f:
             f.write(svg)

@@ -1,0 +1,89 @@
+{
+  "id": "odysseus-reference",
+  "slug": "odysseus-reference",
+  "title": "Odysseus — Studying a Self-Hosted AI Workspace",
+  "description": "Not my code: odysseus-dev/odysseus is an AGPL self-hosted AI workspace and the open-source reference I study for local-first agent architecture — chat, agents, documents, email, notes and calendar running on your own hardware, behind auth you own.",
+  "date": "2026-10-08",
+  "tags": [
+    "Open Source",
+    "Self-Hosted",
+    "AI Agents",
+    "Local AI",
+    "Data Ownership",
+    "Reference Study"
+  ],
+  "tech": [
+    "Python",
+    "Docker Compose",
+    "MCP",
+    "Local & API model providers",
+    "IMAP/SMTP",
+    "CalDAV",
+    "AGPL-3.0-or-later"
+  ],
+  "github": "https://github.com/odysseus-dev/odysseus",
+  "impact": "Credit to odysseus-dev — the philosophy I am adapting into my own work: own the runtime, the data and the auth, and treat model providers as replaceable adapters",
+  "status": "in-progress",
+  "category": "Open Source Study",
+  "focus": "systems",
+  "featured": false,
+  "signature": false,
+  "published": true,
+  "image": "/covers/odysseus-reference.png",
+  "problem": "I kept arriving at the same conclusion from different directions: in a personal AI system, the model is the least permanent part of the stack. Chat, agents, research, documents, email, notes, calendar — what actually matters is the workspace around the model: where it runs, who owns the data, where the trust boundary sits, and whether you can replace a provider without losing your history. Odysseus is the open-source project that made that philosophy concrete for me, and this entry exists to be explicit about the influence rather than silent about it.",
+  "system": "A self-hosted workspace (AGPL-3.0-or-later) distributed as a multi-arch container image with Docker Compose, so it starts with one command and only builds locally if the image cannot be pulled. It covers chat and agents with tools, MCP, files, shell, skills and memory; a hardware-aware model cookbook for downloads and serving; multi-step deep research; blind side-by-side model comparison; a writing-first documents editor; an IMAP/SMTP email inbox with triage and reply drafts; notes, tasks and a CalDAV-synced calendar; plus gallery, themes, presets, sessions and 2FA. Auth is enforced in the application itself, GPU-specific compose files cover NVIDIA and AMD hosts, and CI publishes images on every push with immutable `:X.Y.Z-<sha>` tags so a production deployment can pin one exact build instead of tracking `:latest`.",
+  "constraints": [
+    "Self-hosting moves the consequences to the operator: auth must stay enabled and raw model or service ports must not be exposed publicly",
+    "Personal data (documents, email, notes, calendar) means the security boundary is a product feature, not a deployment detail",
+    "Model providers churn fast, so the workspace has to survive swapping them without losing state",
+    "One instance, many surfaces — every capability shares a single trust boundary and a single history"
+  ],
+  "decisions": [
+    {
+      "decision": "What I am taking from it: the workspace owns auth and durable state; providers and model routes are replaceable adapters",
+      "why": "It keeps the part that must last — your data and history — independent of whichever provider is best this quarter",
+      "tradeOff": "An abstraction layer over providers always lags their newest provider-specific features"
+    },
+    {
+      "decision": "What I am taking from it: self-hosting has to be one command on hardware people actually have",
+      "why": "Multi-arch images with compose files and separate NVIDIA/AMD GPU profiles are what make a local-first promise real instead of aspirational",
+      "tradeOff": "Container images, drivers and host variance become part of the project's maintenance surface"
+    },
+    {
+      "decision": "What I am taking from it: pin immutable image tags for anything you depend on",
+      "why": "A workspace you rely on must not change silently underneath you; `:latest` is for trying things, `:X.Y.Z-<sha>` is for running them",
+      "tradeOff": "Upgrades become an explicit, manual decision — the correct cost for a workspace that holds your data"
+    },
+    {
+      "decision": "What I am taking from it: state the security posture as an operator-facing checklist",
+      "why": "For a self-hosted tool the honest place for security is the operator's hands, documented where they install it — not implied by defaults",
+      "tradeOff": "Documentation cannot enforce a deployment; the operator still owns the outcome"
+    }
+  ],
+  "evaluation": [
+    "Read the primary artifacts rather than the pitch: README, the setup guide, the security notes, the roadmap, the contributing guide and the AGPL license",
+    "Separated the architecture decisions I can reuse from the framework and hosting choices that are specific to that project",
+    "Used it to pressure-test my own requirements: local-first data, replaceable providers, an explicit security posture, provider-agnostic model routing",
+    "No local deployment claims here — this is a study, and the honest evidence is which decisions it changed in my own design"
+  ],
+  "failureModes": [
+    "It is a third-party project: direction, license and pace are not mine to control, so my own system cannot depend on its roadmap",
+    "Self-hosting without operator discipline is a liability — auth disabled or model ports exposed leaks both personal data and compute",
+    "Studying a system is not the same as having built one: the influence has to turn into my own specification and my own kernel, or this entry is just reading",
+    "Attribution can get lost when a philosophy spreads — this entry credits odysseus-dev explicitly for that reason"
+  ],
+  "limitations": [
+    "Not my project: I have not contributed code upstream, and this page describes study, not authorship",
+    "AGPL-3.0-or-later: the ideas are reusable, the code carries copyleft obligations I have to respect",
+    "No local deployment in my setup yet — the parts I adopt land in my own kernel project, which is still specification plus a deterministic skeleton",
+    "Its feature surface is far larger than what I need today; adopting all of it would be a distraction from the trust boundaries I actually care about"
+  ],
+  "features": [
+    "Self-hosted AI workspace: chat, agents, tools, MCP, files, shell, skills and memory",
+    "Local-first ownership of personal data: documents, email, notes, tasks and calendar in your own instance",
+    "Provider-agnostic model layer with hardware-aware model recommendations and serving",
+    "Reproducible deployment: multi-arch image, compose files, GPU profiles, immutable pinned tags",
+    "Explicit operator-facing security posture (auth on, no raw ports, secrets out of Git)",
+    "Reference: odysseus-dev/odysseus, AGPL-3.0-or-later"
+  ]
+}

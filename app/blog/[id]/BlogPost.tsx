@@ -184,7 +184,7 @@ export default async function BlogPost({ postId }: BlogPostProps) {
                           {items.map((item, itemIndex) => (
                             <li key={itemIndex} className="flex items-start">
                               <svg
-                                className="mr-3 mt-1 h-4 w-4 flex-shrink-0 text-orange-400"
+                                className="mr-3 mt-1 h-4 w-4 shrink-0 text-orange-400"
                                 fill="none"
                                 stroke="currentColor"
                                 viewBox="0 0 24 24"

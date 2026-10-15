@@ -23,8 +23,14 @@ concurrency:
 
 jobs:
   # Build job
+  #
+  # NOTE ON RUNNERS: this job previously used `namespace-profile-julius`
+  # (Namespace.so). Every run after that switch waited 24h for a runner and was
+  # then cancelled, so nothing deployed. GitHub-hosted runners are used until the
+  # Namespace profile is confirmed to pick up jobs for this repository — once it
+  # is, set both `runs-on` values below back to `namespace-profile-julius`.
   build:
-    runs-on: namespace-profile-julius
+    runs-on: ubuntu-latest
     steps:
       - name: Checkout
         uses: actions/checkout@v7
@@ -89,7 +95,7 @@ jobs:
     environment:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
-    runs-on: namespace-profile-julius
+    runs-on: ubuntu-latest
     needs: build
     steps:
       - name: Deploy to GitHub Pages

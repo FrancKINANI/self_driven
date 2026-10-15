@@ -1,8 +1,17 @@
 @import url('https://cdnjs.cloudflare.com/ajax/libs/remixicon/4.5.0/remixicon.min.css');
 
-@tailwind base;
-@tailwind components;
-@tailwind utilities;
+/* Tailwind CSS v4: single import replaces the @tailwind directives.
+   @config keeps the existing tailwind.config.js (custom font families) as the
+   source of truth so the theme is unchanged by the major upgrade. */
+@import "tailwindcss" source(none);
+@config "../tailwind.config.js";
+
+/* Explicit sources: v4's automatic detection walks the whole repository (it was
+   picking utility-shaped tokens out of scripts/ and public/), so the candidate
+   set is pinned to the directories the app actually renders — same set v3 used. */
+@source "../app";
+@source "../components";
+@source "../lib";
 
 :root {
   --font-sans: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto,

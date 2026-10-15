@@ -281,7 +281,7 @@ export default async function ProjectDetail({ slug }: ProjectDetailProps) {
                 <div className="space-y-3">
                   {project.constraints.map((constraint, index) => (
                     <div key={index} className="flex items-start gap-3">
-                      <span className="mt-0.5 flex-shrink-0 font-maple text-sm text-amber-400">△</span>
+                      <span className="mt-0.5 shrink-0 font-maple text-sm text-amber-400">△</span>
                       <span className="text-gray-300 leading-relaxed">{constraint}</span>
                     </div>
                   ))}
@@ -314,7 +314,7 @@ export default async function ProjectDetail({ slug }: ProjectDetailProps) {
                   {project.decisions.map((item, index) => (
                     <div key={index} className="rounded-lg border border-white/5 bg-white/[0.02] p-5">
                       <div className="flex items-start gap-3">
-                        <span className="mt-0.5 flex-shrink-0 font-maple text-sm text-orange-400">→</span>
+                        <span className="mt-0.5 shrink-0 font-maple text-sm text-orange-400">→</span>
                         <div>
                           <p className="font-semibold text-white">{item.decision}</p>
                           <p className="mt-1.5 text-sm leading-relaxed text-gray-300">
@@ -340,7 +340,7 @@ export default async function ProjectDetail({ slug }: ProjectDetailProps) {
                 <div className="grid md:grid-cols-2 gap-4">
                   {project.features.map((feature, index) => (
                     <div key={index} className="flex items-start gap-3 p-4 rounded-lg border border-white/5 bg-white/[0.02]">
-                      <span className="mt-0.5 flex-shrink-0 font-maple text-sm text-emerald-400">✓</span>
+                      <span className="mt-0.5 shrink-0 font-maple text-sm text-emerald-400">✓</span>
                       <span className="text-gray-300">{feature}</span>
                     </div>
                   ))}
@@ -355,7 +355,7 @@ export default async function ProjectDetail({ slug }: ProjectDetailProps) {
                 <div className="space-y-3">
                   {project.evaluation.map((item, index) => (
                     <div key={index} className="flex items-start gap-3">
-                      <span className="mt-0.5 flex-shrink-0 font-maple text-sm text-emerald-400">✓</span>
+                      <span className="mt-0.5 shrink-0 font-maple text-sm text-emerald-400">✓</span>
                       <span className="text-gray-300 leading-relaxed">{item}</span>
                     </div>
                   ))}
@@ -373,7 +373,7 @@ export default async function ProjectDetail({ slug }: ProjectDetailProps) {
                 <div className="space-y-3">
                   {project.failureModes.map((item, index) => (
                     <div key={index} className="flex items-start gap-3">
-                      <span className="mt-0.5 flex-shrink-0 font-maple text-sm text-rose-400">!</span>
+                      <span className="mt-0.5 shrink-0 font-maple text-sm text-rose-400">!</span>
                       <span className="text-gray-300 leading-relaxed">{item}</span>
                     </div>
                   ))}
@@ -388,7 +388,7 @@ export default async function ProjectDetail({ slug }: ProjectDetailProps) {
                 <div className="rounded-lg border border-white/5 bg-white/[0.02] p-5 space-y-3">
                   {project.limitations.map((item, index) => (
                     <div key={index} className="flex items-start gap-3">
-                      <span className="mt-0.5 flex-shrink-0 font-maple text-sm text-gray-500">~</span>
+                      <span className="mt-0.5 shrink-0 font-maple text-sm text-gray-500">~</span>
                       <span className="text-gray-400 leading-relaxed">{item}</span>
                     </div>
                   ))}
@@ -403,7 +403,7 @@ export default async function ProjectDetail({ slug }: ProjectDetailProps) {
                 <div className="space-y-4">
                   {project.challenges.map((challenge, index) => (
                     <div key={index} className="flex items-start gap-3 p-4 rounded-lg border border-white/5 bg-white/[0.02]">
-                      <span className="mt-0.5 flex-shrink-0 font-maple text-sm text-rose-400">!</span>
+                      <span className="mt-0.5 shrink-0 font-maple text-sm text-rose-400">!</span>
                       <span className="text-gray-300">{challenge}</span>
                     </div>
                   ))}
@@ -418,7 +418,7 @@ export default async function ProjectDetail({ slug }: ProjectDetailProps) {
                 <div className="space-y-4">
                   {project.learnings.map((learning, index) => (
                     <div key={index} className="flex items-start gap-3 p-4 rounded-lg border border-white/5 bg-white/[0.02]">
-                      <span className="mt-0.5 flex-shrink-0 font-maple text-sm text-sky-400">~</span>
+                      <span className="mt-0.5 shrink-0 font-maple text-sm text-sky-400">~</span>
                       <span className="text-gray-300">{learning}</span>
                     </div>
                   ))}

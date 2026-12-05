@@ -68,7 +68,7 @@
     }
   ],
   "evaluation": [
-    "`cargo test --workspace`: 29 tests passing across 12 binaries — unit tests in domain/kernel/store plus execution tests for create, update, list, tasks, transitions, conflicts, idempotency and schema conformance",
+    "`cargo test --workspace`: 141 tests passing across 25 suites, 0 failures and 0 ignored — measured on 2026-12-05; unit tests in domain, kernel, store and app plus execution tests for create, update, list, tasks, transitions, conflicts, idempotency, identity, approvals, archive, backup, export, deletion and schema conformance",
     "Schema conformance is a test, not an intention: a dedicated suite ties the machine-readable contract to the implementation",
     "Mutations are covered by idempotency and revision-conflict tests, so replays and stale writers are proven to behave instead of assumed to",
     "CI runs the contract checker together with the workspace build and tests (`mise run ci` reproduces it locally), so documentation and code are gated together"

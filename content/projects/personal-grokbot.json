@@ -1,0 +1,97 @@
+{
+  "id": "personal-grokbot",
+  "slug": "personal-grokbot",
+  "title": "Personal Grokbot — Persistent Bots on a Local Kernel",
+  "description": "A local-first specification for persistent named agents that keep their own memory, their own container and standing routines — reusing the personal-agent Rust kernel for authority, approvals and audit instead of building another chat wrapper.",
+  "date": "2026-10-20",
+  "tags": [
+    "AI Agents",
+    "Local-first",
+    "Rust",
+    "Docker",
+    "Model Routing",
+    "Specification",
+    "Approvals"
+  ],
+  "tech": [
+    "Rust kernel (domain / kernel / store / app)",
+    "SQLite",
+    "PostgreSQL",
+    "Docker",
+    "Ollama",
+    "llama.cpp",
+    "vLLM",
+    "LM Studio",
+    "OpenAI / Anthropic / Google APIs"
+  ],
+  "repoPrivate": true,
+  "impact": "A design that starts from the roster of Bots rather than the chat history, and gives every Bot a computer with no network of its own — all egress leaves through the kernel, per call, under the approval policy",
+  "status": "planned",
+  "category": "AI Systems",
+  "focus": "systems",
+  "featured": false,
+  "signature": false,
+  "published": true,
+  "image": "/covers/personal-grokbot.png",
+  "problem": "Hosted agent products make the chat the primary object and the agent the disposable part. A personal system should invert that: the roster of persistent agents is the thing that survives, each with its own identity, memory, tools, workspace and standing responsibilities. But persistence plus autonomy is exactly where an agent stops being a toy — it needs authority, approvals and an audit trail, not another prompt loop around a database.",
+  "system": "A specification for a local-first runtime with five primitives: Bots (persistent agents with identity, memory, runtime, tools and workspace), Chats (the conversational surface and deliberately disposable), Prompts (context used once, saved as a Skill, or scheduled as a Routine), Tools (files, shell, web/API, connectors) and Artifacts (documents, code, data, reports). Each Bot gets one unprivileged Docker container and one persistent volume, with no network access of its own; every outbound call goes through the kernel, one call at a time, under the approval policy. Models sit behind a single ModelProvider contract — hosted OpenAI/Anthropic/Google and local Ollama/llama.cpp/vLLM/LM Studio — so a Bot's route is configuration, not code. Authority, typed commands, owner scoping, idempotency, revision checks and audit events come from the existing `personal-agent-architecture` kernel, reused as a path dependency; no Bot talks to storage directly.",
+  "constraints": [
+    "Persistence without governance is unsafe: a Bot that remembers and runs on a schedule needs approvals and an audit trail before it needs more tools",
+    "One container per Bot with no network of its own means every egress decision is centralised in the kernel",
+    "Provider churn is the norm, so the model layer must be a contract with configuration routing, not code paths per vendor",
+    "The kernel already exists and works; forking or rewriting it would duplicate the only part that is tested",
+    "The product surface must stay small: five primitives, and everything else below the interface until the owner has a reason to care"
+  ],
+  "decisions": [
+    {
+      "decision": "Reuse the personal-agent kernel rather than build a new runtime authority",
+      "why": "Typed commands, owner scoping, idempotency, revision checks, audit events and SQLite/PostgreSQL adapters are working code with tests; the missing parts are bots, memory, routines, workspaces and artifacts",
+      "tradeOff": "The project inherits the kernel's contracts and vocabulary, and must map them explicitly instead of inventing a parallel model"
+    },
+    {
+      "decision": "Per-Bot local container instead of a hosted cloud computer",
+      "why": "A local container with no network of its own is a stricter boundary than the hosted model, and it is the only reason a local clone is worth having",
+      "tradeOff": "The user operates the containers, volumes and their lifecycle"
+    },
+    {
+      "decision": "All egress through the kernel, per call, under approval",
+      "why": "It keeps the decision to leave the machine in one auditable place, even when the agent has many tools",
+      "tradeOff": "More friction than giving the container a network route, by design"
+    },
+    {
+      "decision": "Specification before implementation",
+      "why": "The repository states the component boundaries, provider contract and first vertical slice with acceptance criteria before any runtime code exists",
+      "tradeOff": "There is no runnable product in this repository yet — the working half lives in the sibling kernel project"
+    }
+  ],
+  "evaluation": [
+    "The authority half is not hypothetical: the sibling `personal-agent-architecture` kernel exists and its workspace tests pass, measured on 2026-10-20",
+    "This repository itself is specification-only: architecture, provider abstraction, first-slice scope and a getting-started document that is explicitly marked as not implemented",
+    "The first vertical slice is scoped with testable acceptance criteria rather than a demo script",
+    "No runtime, scheduler, container workspace or UI exists yet — the status table says so instead of implying a working system"
+  ],
+  "failureModes": [
+    "A Bot that persists is a Bot that accumulates context: without memory pruning and explicit Skills, its context becomes noise",
+    "A routine that runs unattended can act on stale intent; approvals and the kernel audit trail are the control, not the prompt",
+    "A container escape or a misconfigured volume would expose the host — the no-network default reduces reach but does not make the container a security boundary by itself",
+    "Provider drift breaks routing; the single ModelProvider contract is where that failure must be handled",
+    "Scope creep toward mission planning, agent teams or a marketplace would bury the five primitives that make the product understandable"
+  ],
+  "limitations": [
+    "Specification only — no agent runtime, provider gateway, router, scheduler, workspace container or UI is implemented here",
+    "The repository is private and no open-source release is planned",
+    "The kernel dependency is working, but the combination of kernel + bots + containers has not been run end to end",
+    "The non-goals are explicit: no mission planner, no agent teams with assignment boards, no marketplace, no multi-device sync, no remote hosting and no autonomous creation of new capabilities",
+    "Verification of the status table was a point-in-time check on 2026-10-20, not a continuous claim"
+  ],
+  "features": [
+    "Bots — persistent agents with identity, memory, runtime, tools and workspace",
+    "Chats — disposable conversational surfaces over persistent Bots",
+    "Prompts used once, saved as Skills, or scheduled as Routines",
+    "Tools for files, shell, web/API calls and connectors",
+    "Artifacts as durable documents, code, data and reports",
+    "One unprivileged container and one persistent volume per Bot, with no network of its own",
+    "A single ModelProvider contract across hosted and local models",
+    "Kernel-owned approvals, idempotency, revisions and audit events"
+  ]
+}

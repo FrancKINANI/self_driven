@@ -1,0 +1,97 @@
+{
+  "id": "securite-systemes-ia",
+  "slug": "securite-systemes-ia",
+  "title": "Securing AI Systems — A Course From First Principles",
+  "description": "A 15-module French course that starts at the machine, climbs through the network and the threat model, and ends at attacking and defending an AI system in production — with one running example, DocAssistant, instead of disconnected tutorials.",
+  "date": "2026-10-22",
+  "tags": [
+    "Security",
+    "AI Security",
+    "Systems",
+    "Network",
+    "Threat Modeling",
+    "Production",
+    "Education"
+  ],
+  "tech": [
+    "Markdown",
+    "Mermaid",
+    "BlackArch",
+    "NVIDIA OpenShell",
+    "Docker",
+    "Virtual machines",
+    "OPA policy"
+  ],
+  "github": "https://github.com/FrancKINANI/securite-systemes-ia",
+  "impact": "A coherent curriculum in which every module attacks or defends the same document assistant, so the layers connect instead of becoming a catalogue of tools",
+  "status": "completed",
+  "category": "Security",
+  "focus": "systems",
+  "featured": false,
+  "signature": false,
+  "published": true,
+  "image": "/covers/securite-systemes-ia.png",
+  "problem": "It is easy to install BlackArch, chain `nmap`, `gobuster`, `sqlmap` and `hashcat`, and feel competent without understanding why any command produced a result. That collapses the moment the target stops resembling the tutorial. The same gap shows up in AI systems: teams can build a RAG pipeline or an agent loop without being able to say what the trust boundary is, who the adversary is, or which failure would turn a model mistake into a real-world action. This course exists to close that gap from first principles, in the order the machine actually works.",
+  "system": "The course is organised around one principle: security is not a property of a component, it is the control of information transitions between trust zones, evaluated against a named adversary. Every module follows the same five-part method — the question, the first principle, how it works, where it breaks, and what changes in practice — and ends with self-verification questions. A single fictional system, DocAssistant (an internal document assistant for a 400-person logistics company, with uploads, a RAG pipeline, an LLM provider and mail/ticket/SQL tools), is attacked and defended at a deeper layer in each module. The 15 modules cover method, trust boundaries, network, naming/TLS/encryption, threat modelling, reconnaissance, exploitation, post-exploitation and detection, AI-system security, sandboxing agents with NVIDIA OpenShell policy, productionisation, BlackArch practice, labs, a glossary, a twelve-week work plan and active-recall revision. Checklists and lab templates live beside the course and are meant to be filled in, not read.",
+  "constraints": [
+    "Legal scope is non-negotiable: only your own machines, isolated VMs, or a target covered by written authorisation naming hosts, dates and permitted techniques",
+    "The lab must be isolated with snapshots and a separate network; a badly scoped scan can leave the home network",
+    "Principles come before tools — a module must be readable without BlackArch installed, with the tool appearing only at the end as an implementation",
+    "A system is only as honest as its weakest claim: every assertion about security needs a named adversary and an observable transition",
+    "The material is dated by design; fast-moving facts are marked as perishable rather than presented as eternal"
+  ],
+  "decisions": [
+    {
+      "decision": "One running system instead of one isolated example per topic",
+      "why": "DocAssistant makes the layers cumulative: the same upload path is a network question, a storage question, an ingestion question and an AI injection question",
+      "tradeOff": "The fictional system has to stay realistic enough to be attacked, which constrains how simple each lesson can be"
+    },
+    {
+      "decision": "Write the course in French",
+      "why": "The material is for my own study and for French-speaking developers who want the same path without translating the vocabulary on the fly",
+      "tradeOff": "The reach is smaller, and some English-language security terms have to be kept alongside their French equivalents"
+    },
+    {
+      "decision": "Principle first, tool second",
+      "why": "A tool that answers a question you understand is a skill; a recipe that works without understanding is a future incident",
+      "tradeOff": "The course is slower than a walkthrough, and some readers will want the commands earlier"
+    },
+    {
+      "decision": "Treat the model as an interpreter whose source code arrives as data",
+      "why": "That single framing explains indirect prompt injection, why a filter cannot fully separate instructions from retrieved content, and why agent tool permissions belong outside the model",
+      "tradeOff": "It implies the strongest controls are architectural — closed tool sets, sandbox policy, default deny — which cannot be fixed with a better prompt"
+    }
+  ],
+  "evaluation": [
+    "The repository contains 15 modules plus source and glossary annexes, a 12-week work plan, active-recall cards, lab templates, incident and architecture-review checklists",
+    "Each module ends with self-verification questions, so progress is measured by what can be explained without notes rather than by modules read",
+    "The exit criteria are behavioural: explain the trust zones, map an unknown target, obtain an unintended access in a lab, chain access to impact, or design DocAssistant and defend each control against an objection",
+    "The AI-security module is grounded in a concrete failure chain: an attacker writes instructions into a document, the retrieval step feeds it to the model, and a tool call turns the model's mistake into a real action",
+    "The agent-sandbox module specifies enforcement outside the agent's process — filesystem, network and process policy with default deny — rather than relying on the prompt",
+    "No CTF score or exam result is claimed: this is a written curriculum, and its learning outcomes are not measured yet"
+  ],
+  "failureModes": [
+    "A course can create false confidence — the self-check questions exist to expose exactly that, and the lab notebook is the only durable evidence",
+    "Tools, versions and APIs change; the dated facts will rot while the principles age more slowly, so the text marks which is which",
+    "A threat model with empty boxes is an accepted risk nobody wrote down — the checklists are designed to be filled, not admired",
+    "Agent security can be mistaken for prompt engineering; the module is explicit that the environment enforces, the model advises",
+    "Reading without a lab produces vocabulary without skill, which is the failure mode the twelve-week plan is built to prevent"
+  ],
+  "limitations": [
+    "Written, not evaluated: there is no cohort, no assessment and no measured improvement",
+    "French only, and the examples are anchored to 2026 tooling",
+    "The offensive modules are educational and constrained to isolated, authorised targets; they are not a penetration-testing certification",
+    "The course does not replace a CTF, an internship or professional experience — it provides the reading grid that makes those useful",
+    "DocAssistant is fictional; building it (module 11) is left to the reader, and that is where most of the real learning would happen"
+  ],
+  "features": [
+    "15 modules from the machine to production AI security",
+    "One running system, DocAssistant, across every layer",
+    "Five-part method per lesson: question, first principle, mechanism, where it breaks, what changes",
+    "Three study paths: understand the machine, offensive security, AI in production",
+    "Dedicated modules on AI-system security and policy-sandboxed agents",
+    "Threat-model, architecture-review, incident-response and pre-production checklists",
+    "Lab templates, a twelve-week plan and active-recall revision cards",
+    "Annotated sources with dates and biases"
+  ]
+}

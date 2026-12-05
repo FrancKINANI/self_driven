@@ -1,0 +1,97 @@
+{
+  "id": "oxo",
+  "slug": "oxo",
+  "title": "OXO — Prices, Inflation and the Economy in Morocco",
+  "description": "A French-language web pilot that teaches how inflation works by letting people move a personal basket of goods and watch the reasoned consequences, with official HCP numbers, visible assumptions and a local, rule-based tutor.",
+  "date": "2026-11-24",
+  "tags": [
+    "React",
+    "TypeScript",
+    "Education",
+    "Inflation",
+    "Morocco",
+    "Static Web",
+    "Accessibility"
+  ],
+  "tech": [
+    "React 19",
+    "TypeScript",
+    "Vite",
+    "Vitest",
+    "Oxlint",
+    "Markdown content pipeline",
+    "GitHub Actions",
+    "Vercel"
+  ],
+  "github": "https://github.com/FrancKINANI/oxo",
+  "impact": "A working pilot of the full learning loop — observe, manipulate, interpret, synthesise — where every number is tied to a dated official source and every simulation assumption stays on screen",
+  "status": "in-progress",
+  "category": "Education",
+  "focus": "systems",
+  "featured": false,
+  "signature": false,
+  "published": true,
+  "image": "/covers/oxo.png",
+  "problem": "Inflation is usually taught as a definition and a graph, which leaves people able to repeat the words without being able to reason with them. The interesting question is personal: what does a price index mean for the basket I actually buy, and what happens when one component of that basket moves? OXO exists to let someone answer that with their own numbers instead of someone else's example — in French, for Morocco, from official sources rather than invented figures.",
+  "system": "A fully static React 19 + TypeScript application built by Vite: no application server, no database, and no network call at load time. The lesson has four steps — observer, manipulate, interpret, synthesise — and the current step lives in the URL (`?etape=`), so a link opens the exact step without a router or a reload. Official HCP snapshots are frozen into the bundle with period, unit, geography and provenance, and a weighted basket model recalculates the personal basket as assumptions change. Editorial content stays as readable Markdown in the repository: a validation script runs before the bundle is built and fails the build when a glossary card, manifest block, quiz or snapshot is incomplete. The tutor is local and deterministic — a set of versioned rules with explicit refusals — so no external model is called and nothing typed into the tutor is stored.",
+  "constraints": [
+    "The subject is politically and personally sensitive: the app explains a mechanism, it does not tell people what to think about their own cost of living",
+    "Every figure must carry its source, reference period, comparison period, unit and geography — a number without provenance is not publishable",
+    "Simulation assumptions must stay visible, because a moving basket can create the impression that the model is the truth",
+    "The learner may be on a phone with a poor connection, so the app is a small static bundle with local-only progress",
+    "Content is reviewed by a human: new editorial blocks stay `to_review` until validated"
+  ],
+  "decisions": [
+    {
+      "decision": "A static bundle instead of an application server",
+      "why": "The learning content and the official snapshots change on a publishing cadence, not per request; freezing them into the bundle removes a backend, a database and an availability risk",
+      "tradeOff": "A new HCP release requires a rebuild and a deploy, and there is no server-side personalisation"
+    },
+    {
+      "decision": "A local, rule-based tutor instead of a generative model",
+      "why": "The answers must be predictable, auditable and free of invented figures, and the app must work without an API key or a network call",
+      "tradeOff": "The tutor cannot handle open-ended questions; it refuses what it cannot answer, which is honest but less impressive"
+    },
+    {
+      "decision": "URL as the source of truth for the current step",
+      "why": "Four steps and one query parameter do not justify a router, and a shareable link to a step is a real teaching tool",
+      "tradeOff": "Deep links depend on the parameter staying stable as the lesson evolves"
+    },
+    {
+      "decision": "Validate content before the build instead of at runtime",
+      "why": "A missing source or an incomplete glossary card is an editorial bug; failing the build names the problem before it can reach a reader",
+      "tradeOff": "The Markdown cards must satisfy a schema, which adds friction to writing"
+    }
+  ],
+  "evaluation": [
+    "The repository ships a `verify` command that runs types, lint and tests — the same gate the CI enforces on pull requests and on `main`",
+    "The content validation step fails the build when a glossary card is missing a required field (`Définition simple`, `Source`, `Concepts liés`, `Date de revue`) or when a manifest block, quiz or snapshot is incomplete",
+    "The first frozen snapshot covers the HCP consumer price index for October 2026, published 20 November 2026: national CPI +1.9% year on year, food +0.3%, transport +11.6%, vegetables +6.8% month on month, with the 37.28% food weight documented separately as the base-2017 basket",
+    "Progress is versioned in `localStorage` and records completed steps, chosen answers, changed assumptions and tutor abstentions — never free-text answers or tutor questions",
+    "The deployed bundle makes no runtime request for figures: the numbers are embedded at build time"
+  ],
+  "failureModes": [
+    "A number presented without its period or source would read as universal truth — the snapshot schema makes that a build failure",
+    "A tutor that improvises would contradict the lesson — rule-based refusals keep the failure mode visible instead of plausible",
+    "Stale data after an HCP release is a content problem, not a runtime one; the review date and the frozen snapshot make the age of the numbers inspectable",
+    "Malformed local progress is discarded rather than allowed to break the lesson",
+    "CI and Vercel deploy independently: without branch protection, a red build can still be published — an open production decision, documented rather than hidden"
+  ],
+  "limitations": [
+    "An advanced pilot, not a finished product: French only, one country, one lesson, and progress that lives only in the browser",
+    "The tutor answers from local rules; there is no generative conversation, by choice and not as a temporary shortcut",
+    "No analytics and no error collection — there is no evidence yet about how real learners use it",
+    "The educational impact has not been measured; there is no study, no cohort and no pre/post assessment",
+    "The content is anchored to October 2026 HCP data and will need editorial review as new releases land"
+  ],
+  "features": [
+    "Four-step learning path: observer → manipuler → interpréter → synthèse",
+    "A personal weighted basket that reacts to changed assumptions, with the calculation visible",
+    "Official HCP snapshots frozen at build time, each with period, comparison, unit, geography and source",
+    "Quiz with targeted feedback, free restitution, self-assessment and versioned local progress",
+    "Local rule-based tutor with explicit abstentions",
+    "Glossary compiled and validated from Markdown cards",
+    "Light/dark theme applied before first paint, focus trap, keyboard shortcuts and reduced-motion support",
+    "CI gates on types, lint, tests and build, with the static bundle published through Vercel"
+  ]
+}

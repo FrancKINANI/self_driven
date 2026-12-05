@@ -1,0 +1,93 @@
+{
+  "id": "jarvis-reference",
+  "slug": "jarvis-reference",
+  "title": "Jarvis — Studying a Voice-First Desktop Agent",
+  "description": "Not my code: Jarvis, built by Eric Tech on Ken Kai's Roamies and gg-framework, is the desktop agent I study as a reference for voice control, screen context and a notes folder used as long-term memory — all behind explicit safety defaults.",
+  "date": "2026-11-22",
+  "tags": [
+    "Open Source",
+    "Desktop",
+    "Voice",
+    "AI Agents",
+    "Screen Context",
+    "Local AI",
+    "Reference Study"
+  ],
+  "tech": [
+    "Tauri",
+    "Rust",
+    "Node.js 22",
+    "Gemini Live",
+    "Claude",
+    "ChatGPT",
+    "Ollama",
+    "LM Studio",
+    "AGPL-3.0"
+  ],
+  "github": "https://github.com/EricTechPro/jarvis",
+  "impact": "A concrete reference for what a voice-first agent looks like when it is allowed to see and act on a desktop — and how much safety scaffolding that actually requires",
+  "status": "in-progress",
+  "category": "Open Source Study",
+  "focus": "systems",
+  "featured": false,
+  "signature": false,
+  "published": true,
+  "image": "/covers/jarvis-reference.png",
+  "problem": "Most agent interfaces still assume a chat window. A desktop assistant has a different, harder shape: the user speaks, the agent needs to know what is on screen, answer out loud, and then point at, draw on or click the UI. That is a systems problem before it is a model problem — screen capture, coordinate mapping, tool calls, permissions and a memory that lives in ordinary files. Jarvis is the open-source project that makes that shape concrete for me, and this entry exists to credit it rather than quietly absorb its ideas.",
+  "system": "A Tauri desktop application with a Rust shell and a Node 22 sidecar, driven by a hold-to-talk shortcut (Ctrl+Alt on Windows/Linux, Control+Option on macOS). When spoken to, it reads a notes folder used as a second brain: every conversation starts with the user's `AGENTS.md`, cites `_raw/` material read-only, writes research into `_research/`, and keeps a typed context index alongside project notes. The model layer is pluggable — Gemini, Claude, ChatGPT subscriptions or local models served by Ollama/LM Studio — and the same conversation can point, draw or click through the desktop. Settings and keys are separated: keys live in the OS keychain, and the recommended settings files are copied into the app's data directory. Risky actions start disabled, risky steps ask first, `_raw` is fixed read-only, and telemetry is fixed off.",
+  "constraints": [
+    "A voice-first agent needs vision, tool calls and at least 32k tokens of context — smaller local models are not usable for this shape",
+    "The agent can act on the real desktop, so permission prompts and an explicit action budget are part of the product, not configuration",
+    "Memory must remain a folder a person can read, diff and back up — not an opaque store owned by the app",
+    "The project is AGPL-3.0: studying and shipping modified versions carries obligations that a private tool does not",
+    "Screen coordinates and window focus differ across platforms, so the same action is a different implementation on each OS"
+  ],
+  "decisions": [
+    {
+      "decision": "Study and adapt the reference instead of writing a desktop shell from scratch",
+      "why": "The hard part is the interaction model — voice, screen context, pointing and memory — not the window chrome; starting from a working reference keeps the learning on the part that matters",
+      "tradeOff": "The work stays derivative: the credit belongs to Eric Tech, Ken Kai and the upstream projects, and any modification is bounded by the AGPL"
+    },
+    {
+      "decision": "A notes folder as the memory layer",
+      "why": "Markdown, `AGENTS.md` and a context index are inspectable, portable and versionable; the agent's memory survives the app",
+      "tradeOff": "Retrieval quality depends on how well the notes are curated, and there is no automatic long-term consolidation"
+    },
+    {
+      "decision": "Safe defaults over capable defaults",
+      "why": "An agent that can click anything should not start with file edits, commands and app control enabled",
+      "tradeOff": "The first run is more restrictive than a demo, which is the correct trade for software with real desktop authority"
+    }
+  ],
+  "evaluation": [
+    "The reference documents a complete interaction loop: hold a shortcut, speak, read the notes, answer aloud, then point, draw or click",
+    "Model portability is demonstrated by design: the same assistant runs on hosted Gemini/Claude/ChatGPT keys or on local Ollama/LM Studio models",
+    "The notes layout is explicit and testable by inspection: `AGENTS.md`, `_context/index.md`, `_raw/`, `_research/`, `projects/index.md` and `.agents/`",
+    "The safety posture is stated as defaults rather than promises: `allowActions: false`, `skipAllow: false`, `rawReadOnly: true`, `telemetry: false`",
+    "No performance measurements are claimed here — this is a reading of the upstream project, not a benchmark of my own"
+  ],
+  "failureModes": [
+    "A local model below the vision/tool/context bar produces a plausible but unusable assistant — the documented model requirements exist for this reason",
+    "A mis-mapped screen coordinate can click the wrong control; the interactive affordances are the risk surface, not the conversation",
+    "`_raw` being writable would corrupt the citation base — the reference fixes it read-only",
+    "A notes folder with poor structure degrades every answer, because the memory is the context",
+    "AGPL obligations are easy to ignore until distribution; the licence is a constraint on reuse, not a detail"
+  ],
+  "limitations": [
+    "Not my code and not my project: Jarvis is built by Eric Tech, based on Roamies by Ken Kai and Ken Kai's gg-framework; this entry is a reference study with credit",
+    "The lab copy is a clone used for reading and experimentation; no upstream contribution is claimed",
+    "Desktop only — macOS, Windows and Linux; there is no mobile or web client",
+    "Safety is enforced by application defaults, not by a kernel boundary: a compromised desktop session is outside what these controls protect",
+    "AGPL-3.0 means any distributed modification must share its source; private use and study are the scope I am comfortable with"
+  ],
+  "features": [
+    "Hold-to-talk voice control from any application",
+    "Screen-aware answers with pointing, drawing and clicking",
+    "A notes folder as long-term memory, starting from `AGENTS.md`",
+    "Provider choice across Gemini, Claude, ChatGPT and local models",
+    "Per-action permission model with risky actions disabled by default",
+    "Keys stored in the OS keychain; settings kept separate from secrets",
+    "Fixed privacy rules: `_raw` read-only, no telemetry",
+    "Cross-platform desktop builds for macOS, Windows and Linux"
+  ]
+}

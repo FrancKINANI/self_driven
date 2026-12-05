@@ -1,0 +1,97 @@
+{
+  "id": "paranoid-agent",
+  "slug": "paranoid-agent",
+  "title": "paranoid-agent — Raising the Cost of Linking a Request to a Person",
+  "description": "A planned drop-in gateway between an agent and a remote model provider: a separate Tor circuit per conversation, prompts rewritten by a local model before they leave the machine, cover traffic, and payment unlinked from identity. Documentation-first — the threat model is the product right now.",
+  "date": "2026-10-17",
+  "tags": [
+    "Privacy",
+    "Tor",
+    "AI Agents",
+    "Threat Modeling",
+    "zkAPI",
+    "Payments",
+    "Local AI"
+  ],
+  "tech": [
+    "Tor",
+    "Arti / oniux network namespaces",
+    "Ollama",
+    "zkAPI",
+    "OpenAI-compatible API",
+    "Linux namespaces",
+    "Python (planned)"
+  ],
+  "github": "https://github.com/FrancKINANI/paranoid-agent",
+  "impact": "An honest map of what privacy a local gateway can and cannot buy for an AI conversation — written before any code, so the claims cannot outrun the implementation",
+  "status": "planned",
+  "category": "Security",
+  "focus": "systems",
+  "featured": false,
+  "signature": false,
+  "published": true,
+  "image": "/covers/paranoid-agent.png",
+  "problem": "An AI request leaks in more than one direction. The network sees when you talk, the provider sees what you say, a stable API key links today's conversation to last month's, and payment links the account to a person. Improving one layer while leaving another intact produces a comforting demo rather than a privacy guarantee. This project takes Vitalik Buterin's 'paranoid mode' as a starting point and asks the harder question: if the agent keeps speaking the OpenAI API, what would it actually take to stop being a profile?",
+  "system": "A local, drop-in gateway that keeps the OpenAI-compatible wire format and adds four independent layers. Network: Tor with a separate circuit per conversation, so the network cannot trivially join two sessions. Content: a local model rewrites each prompt to drop details the remote model does not need. Payment: zkAPI proves the ability to pay without revealing which deposit is yours. Environment: the whole gateway runs inside a kernel-enforced network namespace, so one misconfigured request cannot leak directly. Strength is a tier, not a marketing word: T0 is Tor with your own key, T1 adds per-conversation circuits and local rewriting, T2 requires a kernel namespace, fail-closed rewriting and zkAPI, and T3 is an experimental mixnet path with constant-rate cover traffic. The gateway is designed to refuse to start when the environment cannot deliver the selected tier.",
+  "constraints": [
+    "The provider must read the prompt in order to answer — content privacy is bounded by the task, not by cryptography",
+    "An OpenAI-compatible wire format is not OpenAI the provider: zkAPI mints short-lived OpenRouter keys, and there is no evidence OpenAI or Anthropic accept them",
+    "Tor circuit isolation does not unlink conversations by itself while the same API key travels on every request",
+    "Kernel-enforced isolation is a Linux capability; macOS and Windows cannot offer parity, so the tier model must say so",
+    "Payment unlinkability is qualified: the zkAPI operator sees timing and budget tier, the client discloses the note id to the indexer, and the anonymity set is small",
+    "Attachments, images and all non-`user` content are not rewritten, and tool results are re-sent every turn"
+  ],
+  "decisions": [
+    {
+      "decision": "Write the threat model, evaluation and implementation plan before writing the gateway",
+      "why": "The easy failure in privacy engineering is shipping something that sounds anonymous; a named-adversary document makes every later claim falsifiable",
+      "tradeOff": "There is no runnable product yet, which is a real cost — the repository is honest about being documentation-first"
+    },
+    {
+      "decision": "Reuse zkAPI for payment instead of implementing the cryptography",
+      "why": "Note-bound Groth16 proofs are not something to hand-roll; the existing implementation already carries a single-party trusted setup",
+      "tradeOff": "The project inherits zkAPI's trust assumptions and small anonymity set instead of controlling them"
+    },
+    {
+      "decision": "Separate circuits per conversation plus kernel namespaces, not a proxy setting",
+      "why": "A proxy setting is configuration the application can bypass; a network namespace is a boundary the application cannot prompt its way out of",
+      "tradeOff": "The setup is Linux-heavy and harder to install than a browser extension"
+    },
+    {
+      "decision": "Refuse to start when the selected tier cannot be enforced",
+      "why": "A 'paranoid' mode silently running without payment unlinkability is worse than no paranoid mode: it transfers false confidence to the user",
+      "tradeOff": "More start-up failures and a less friendly first run"
+    }
+  ],
+  "evaluation": [
+    "The repository is documentation-first by design: problem, plan, architecture, implementation milestones, evaluation, threat model, per-layer option analysis, decision log and sources",
+    "The threat model is normative — if the README claims more than the guarantee matrix allows, that is treated as a bug",
+    "Acceptance is defined per tier rather than globally, including the negative cases (T2 on macOS/Windows is explicitly weaker, and a `mock` payment adapter is reported as having no payment unlinkability)",
+    "The first implementation milestone (M0) is deliberately small: prove that egress is Tor-only and that conversations land on separate circuits — a rewriter behind a leaking transport would be theatre",
+    "No measurement is claimed yet: there is no implementation to benchmark, and the documentation says so"
+  ],
+  "failureModes": [
+    "A provider colluding with the Tor guard relay can correlate timing — named as a residual risk, not solved",
+    "Writing style and reused documents can re-link sessions; rewriting reduces this without proving it away",
+    "A compromised local machine defeats every layer, because the plaintext and the keys are on that machine",
+    "Tool results, retrieved documents and replayed assistant history are not rewritten, so the protected fraction shrinks as an agent does more tool work",
+    "A wrong tier label becomes a false guarantee; the design reports degraded tiers instead of presenting them as achieved"
+  ],
+  "limitations": [
+    "Status: planned and documentation-first — there is no gateway code yet",
+    "The project addresses linkage, not anonymity in the strong sense; the provider still reads every prompt it answers",
+    "Payment privacy depends on an external protocol with a small anonymity set and its own operator trust assumptions",
+    "Per-conversation circuits hide a user from the network more than from the provider, while the provider holds the credential",
+    "Some guarantees are experimental (mixnet, constant-rate cover) and are labelled as such rather than promised"
+  ],
+  "features": [
+    "OpenAI-compatible gateway contract for existing agents",
+    "Per-conversation Tor circuits with isolation",
+    "Local prompt rewriting before egress",
+    "Kernel-enforced network namespace for the whole gateway",
+    "zkAPI payment proofs with explicit trust assumptions",
+    "Privacy tiers T0–T3 that the gateway refuses to under-deliver",
+    "Adversary-by-adversary threat model and a per-layer option analysis",
+    "A ten-lesson primer that starts from what privacy means and ends at a decision worksheet"
+  ]
+}

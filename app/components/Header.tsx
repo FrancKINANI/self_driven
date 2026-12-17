@@ -4,6 +4,7 @@ import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { useState } from 'react';
 import Icon from '@/components/ui/Icon';
+import ThemeToggle from '@/components/ui/ThemeToggle';
 
 const links = [
   { href: '/projects', label: 'Projects' },
@@ -44,6 +45,7 @@ export default function Header() {
           </div>
 
           <div className="header-actions">
+            <ThemeToggle />
             <a
               href="https://github.com/FrancKINANI"
               target="_blank"

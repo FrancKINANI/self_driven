@@ -1,6 +1,6 @@
 # Julius · SelfDriven — Portfolio
 
-<img src="public/covers/maritime-edge-ai-intel-platform.png" alt="Julius SelfDriven — project cover banner" width="1200">
+<img src="public/brand/julius-logo.png" alt="Julius · SelfDriven" width="360">
 
 A portfolio for **Julius** ([GitHub: FrancKINANI](https://github.com/FrancKINANI)) — a self-driven developer focused on AI, edge intelligence, and robotics. Built with **Next.js 16 (App Router) + React 19**, TypeScript, and Tailwind CSS. Content is file-based: blog posts live as Markdown in `content/blog/`, projects as JSON in `content/projects/`. Push to `main` → GitHub Actions rebuilds and deploys the static export to GitHub Pages.
 
@@ -52,7 +52,8 @@ python3 -m http.server -d out 8899
 Key ideas
 - **File-based CMS**: posts in `content/blog/*.md`, projects in `content/projects/*.json`. Filename (minus extension) becomes the slug.
 - **Static export**: everything is read at build time by `lib/content-loader.ts`. No server, middleware, or API layer.
-- **Design**: light editorial identity — warm paper, graphite copy, a restrained terracotta accent. Sans-serif for titles and body; Maple Mono (self-hosted via `@fontsource/maple-mono`) only for metadata, dates and technical labels.
+- **Design**: light editorial identity — warm paper, graphite copy, a restrained terracotta accent. Sans-serif for titles and body; Maple Mono (self-hosted via `@fontsource/maple-mono`) only for metadata, dates and technical labels. Includes a light/dark theme toggle with a persisted preference and a follow-system mode (`prefers-color-scheme`).
+- **Brand assets**: `app/icon.png` + `app/apple-icon.png` (terracotta monogram), `public/brand/julius-logo.png` (README lockup) and `app/opengraph-image.png` (1200×630 social card) match the editorial theme.
 - **Cover art**: every project and blog post uses a generated cover in `public/covers/` (1200×800 PNG), labelled as concept art on detail pages. Regenerate with `scripts/generate-covers.py`.
 - **Content validation**: published projects and notes are validated at build time in `lib/content-loader.ts`; a malformed entry fails the build with the file and field to fix.
 
@@ -86,7 +87,7 @@ Full details (front matter, JSON schema, best practices) in **CONTENT_GUIDE.md**
 - `published: false` hides any item.
 - Templates: `content/blog/_template-blog-post.md`, `content/projects/_template-project.json`.
 
-Cover images: put PNGs in `public/covers/` and reference as `/covers/<slug>.png`. The generator (`scripts/generate-covers.py`) produces the branded blueprint art — add a `VARIANTS`/`BLOG_VARIANTS` entry per new slug, then rasterize with `rsvg-convert`.
+Cover images: put PNGs in `public/covers/` and reference as `/covers/<slug>.png`. The generator (`scripts/generate-covers.py`) produces branded concept-art covers — add a `VARIANTS`/`BLOG_VARIANTS` entry per new slug, then rasterize with `rsvg-convert`.
 
 ---
 
@@ -95,7 +96,7 @@ Cover images: put PNGs in `public/covers/` and reference as `/covers/<slug>.png`
 - Filesystem reads (`fs`) must stay in **server components** — don't import `lib/content-loader.ts` into client components.
 - New content requires a fresh build (content is read at build time). Restart `npm run dev` or rebuild.
 - Ensure `published: true` (or omit — default is true) and valid JSON / front matter.
-- Images route through `next/image` with `unoptimized: true` (required for static export); the CI deploy injects the `/self_driven` basePath automatically, so always use root-relative paths like `/covers/...`.
+- Images use plain `<img>` tags via `components/ui/SafeImage.tsx`, with `lib/base-path.ts` baking in `NEXT_PUBLIC_BASE_PATH` (CI sets it to `/self_driven`); always use root-relative paths like `/covers/...`.
 
 ---
 
@@ -103,21 +104,21 @@ Cover images: put PNGs in `public/covers/` and reference as `/covers/<slug>.png`
 
 GitHub Pages via GitHub Actions — see `.github/workflows/nextjs.yml`:
 
-1. On push to `main`, the workflow installs deps and runs `next build`.
-2. `actions/configure-pages@v5` injects the `basePath` (`/self_driven`) and disables image optimization for the static export.
+1. On push to `main`, the workflow installs deps with `npm ci` and runs `npm run build` on Node 24 (which also triggers the `postbuild` sitemap and RSS scripts).
+2. `actions/configure-pages@v6` injects the `basePath` (`/self_driven`) and sets `NEXT_PUBLIC_BASE_PATH` for asset paths; the workflow also disables image optimization for the static export.
 3. `out/` is uploaded with `upload-pages-artifact` and published by `deploy-pages`.
 
 Live site: https://franckinani.github.io/self_driven/
 
-Environment variables (optional, local only): `SITE_NAME`, `SITE_URL` — defaults live in `app/layout.tsx` metadata.
+The canonical origin and base path are defined in `lib/site.ts`; there are no required runtime environment variables. `NEXT_PUBLIC_BASE_PATH` is optional locally and set by CI during deployment.
 
 ---
 
 ## Troubleshooting
 
 - **Build fails on server-only imports**: keep `fs`/`path` usage in server components/pages only.
-- **Content not visible**: check `published`, filename slug, JSON syntax, and that the cover exists in `public/covers/`.
-- **Fonts render inconsistently**: Maple Mono is self-hosted (`@fontsource/maple-mono`) — no external font CDN dependency; headings fall back to monospace / body to sans.
+- **Content not visible**: check `published`, filename slug, valid JSON/front matter, and that the cover exists in `public/covers/`; invalid published content fails the build with the exact file and field.
+- **Fonts render inconsistently**: Maple Mono is self-hosted (`@fontsource/maple-mono`) — no external font CDN dependency; titles and body fall back to sans, metadata to monospace.
 
 ---
 

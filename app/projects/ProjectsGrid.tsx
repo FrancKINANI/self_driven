@@ -5,6 +5,7 @@ import Link from 'next/link';
 import type { Project, ProjectStatus } from '@/lib/types';
 import { STATUS_META, shortenText } from '@/lib/projects';
 import StatusBadge from '@/components/ui/StatusBadge';
+import SafeImage from '@/components/ui/SafeImage';
 import Icon from '@/components/ui/Icon';
 
 const STATUS_ORDER: ProjectStatus[] = ['building', 'prototype', 'completed'];
@@ -23,6 +24,7 @@ export default function ProjectsGrid({ projects }: { projects: Project[] }) {
   const [query, setQuery] = useState('');
   const [category, setCategory] = useState('');
   const [status, setStatus] = useState('');
+  const [view, setView] = useState<'cards' | 'list'>('list');
 
   const categories = useMemo(
     () => [...new Set(projects.map((p) => p.category).filter(Boolean))].sort(),
@@ -126,6 +128,28 @@ export default function ProjectsGrid({ projects }: { projects: Project[] }) {
             </button>
           ))}
         </div>
+
+        <div className="filter-row" role="group" aria-label="Display mode">
+          <span className="filter-label">View</span>
+          <button
+            type="button"
+            className="filter-pill"
+            aria-pressed={view === 'cards'}
+            onClick={() => setView('cards')}
+          >
+            <Icon name="grid" size={13} />
+            Cards
+          </button>
+          <button
+            type="button"
+            className="filter-pill"
+            aria-pressed={view === 'list'}
+            onClick={() => setView('list')}
+          >
+            <Icon name="list" size={13} />
+            List
+          </button>
+        </div>
       </div>
 
       <div className="explorer-count">
@@ -139,7 +163,67 @@ export default function ProjectsGrid({ projects }: { projects: Project[] }) {
         )}
       </div>
 
-      {filtered.length > 0 ? (
+      {filtered.length === 0 ? (
+        <p className="empty-state">No projects match the current filters.</p>
+      ) : view === 'cards' ? (
+        <ul className="project-card-grid">
+          {filtered.map((project) => {
+            const slug = project.slug || project.id;
+            return (
+              <li key={project.id} className="project-card">
+                {project.image && (
+                  <Link
+                    href={`/projects/${slug}`}
+                    className="project-card-media"
+                    tabIndex={-1}
+                    aria-hidden="true"
+                  >
+                    <SafeImage
+                      src={project.image}
+                      alt={`Conceptual cover illustration for ${project.title}`}
+                    />
+                  </Link>
+                )}
+                <div className="project-card-body">
+                  <div className="row-meta" style={{ marginTop: 0 }}>
+                    <StatusBadge project={project} />
+                    <span className="meta">{project.category}</span>
+                    <span className="meta">
+                      <span className="meta-sep">·</span>
+                      {formatDate(project.date)}
+                    </span>
+                  </div>
+                  <h3 className="project-card-title">
+                    <Link href={`/projects/${slug}`}>{project.title}</Link>
+                  </h3>
+                  <p className="project-card-summary">
+                    {shortenText(project.problem || project.description, 140)}
+                  </p>
+                  <div className="project-card-links">
+                    <Link href={`/projects/${slug}`} className="text-link">
+                      Case study
+                      <Icon name="arrow-right" size={14} />
+                    </Link>
+                    {project.github && !project.repoPrivate && (
+                      <a
+                        href={project.github}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="text-link"
+                        style={{ fontWeight: 500 }}
+                        aria-label={`${project.title} source code on GitHub`}
+                      >
+                        Code
+                        <Icon name="arrow-up-right" size={13} />
+                      </a>
+                    )}
+                  </div>
+                </div>
+              </li>
+            );
+          })}
+        </ul>
+      ) : (
         <ul className="row-list">
           {filtered.map((project) => {
             const slug = project.slug || project.id;
@@ -184,8 +268,6 @@ export default function ProjectsGrid({ projects }: { projects: Project[] }) {
             );
           })}
         </ul>
-      ) : (
-        <p className="empty-state">No projects match the current filters.</p>
       )}
     </>
   );

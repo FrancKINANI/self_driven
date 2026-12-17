@@ -1,6 +1,9 @@
 # Julius · SelfDriven — Portfolio
 
-<img src="public/brand/julius-logo.png" alt="Julius · SelfDriven" width="360">
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="public/brand/julius-logo-dark.png">
+  <img src="public/brand/julius-logo-light.png" alt="Julius · SelfDriven" width="360">
+</picture>
 
 A portfolio for **Julius** ([GitHub: FrancKINANI](https://github.com/FrancKINANI)) — a self-driven developer focused on AI, edge intelligence, and robotics. Built with **Next.js 16 (App Router) + React 19**, TypeScript, and Tailwind CSS. Content is file-based: blog posts live as Markdown in `content/blog/`, projects as JSON in `content/projects/`. Push to `main` → GitHub Actions rebuilds and deploys the static export to GitHub Pages.
 
@@ -53,7 +56,7 @@ Key ideas
 - **File-based CMS**: posts in `content/blog/*.md`, projects in `content/projects/*.json`. Filename (minus extension) becomes the slug.
 - **Static export**: everything is read at build time by `lib/content-loader.ts`. No server, middleware, or API layer.
 - **Design**: light editorial identity — warm paper, graphite copy, a restrained terracotta accent. Sans-serif for titles and body; Maple Mono (self-hosted via `@fontsource/maple-mono`) only for metadata, dates and technical labels. Includes a light/dark theme toggle with a persisted preference and a follow-system mode (`prefers-color-scheme`).
-- **Brand assets**: `app/icon.png` + `app/apple-icon.png` (terracotta monogram), `public/brand/julius-logo.png` (README lockup) and `app/opengraph-image.png` (1200×630 social card) match the editorial theme.
+- **Brand assets**: `app/icon.png` + `app/apple-icon.png` (terracotta monogram), `public/brand/julius-logo-light.png` / `-dark.png` (README lockup) and `app/opengraph-image.png` (1200×630 social card) match the editorial theme.
 - **Cover art**: every project and blog post uses a generated cover in `public/covers/` (1200×800 PNG), labelled as concept art on detail pages. Regenerate with `scripts/generate-covers.py`.
 - **Content validation**: published projects and notes are validated at build time in `lib/content-loader.ts`; a malformed entry fails the build with the file and field to fix.
 
@@ -70,7 +73,7 @@ Core stack
 | Route | Content |
 |---|---|
 | `/` | Home: introduction, three selected projects, recent notes, short about + contact |
-| `/projects` | Selected work, searchable archive (`building`/`prototype`/`completed`), roadmap (`planned`) and reference studies (`study`) |
+| `/projects` | Selected work, searchable archive with cards/list toggle (`building`/`prototype`/`completed`), roadmap (`planned`) and reference studies (`study`) |
 | `/future-projects` | Legacy redirect to `/projects/#roadmap` |
 | `/blog` | Notes (from `content/blog/`) with category filter |
 | `/research` | Lab notes and sources behind the projects and notes |

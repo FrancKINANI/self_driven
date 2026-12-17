@@ -10,7 +10,9 @@ export type IconName =
   | 'lock'
   | 'sun'
   | 'moon'
-  | 'system';
+  | 'system'
+  | 'grid'
+  | 'list';
 
 interface IconProps {
   name: IconName;
@@ -110,6 +112,21 @@ export default function Icon({ name, size = 16, className }: IconProps) {
         <svg {...common}>
           <rect x="3" y="4" width="18" height="12" rx="2" />
           <path d="M8 20h8M12 16v4" />
+        </svg>
+      );
+    case 'grid':
+      return (
+        <svg {...common}>
+          <rect x="3" y="3" width="7" height="7" rx="1" />
+          <rect x="14" y="3" width="7" height="7" rx="1" />
+          <rect x="3" y="14" width="7" height="7" rx="1" />
+          <rect x="14" y="14" width="7" height="7" rx="1" />
+        </svg>
+      );
+    case 'list':
+      return (
+        <svg {...common}>
+          <path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01" />
         </svg>
       );
     default:

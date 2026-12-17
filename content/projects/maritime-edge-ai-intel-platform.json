@@ -23,7 +23,7 @@
     "SQLite",
     "GCP"
   ],
-  "github": "https://github.com/FrancKINANI/maritime-edge-ai-intel-platform",
+  "github": "https://github.com/FrancKINANI/ksf-space-foundation-maritime-edge-ai-intel-platform",
   "impact": "Operational vessel detection from real Copernicus Sentinel-1 radar scenes on constrained edge hardware",
   "status": "in-progress",
   "category": "Edge AI",

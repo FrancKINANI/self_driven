@@ -23,6 +23,7 @@
     "OPA policy"
   ],
   "github": "https://github.com/FrancKINANI/securite-systemes-ia",
+  "repoPrivate": true,
   "impact": "A coherent curriculum in which every module attacks or defends the same document assistant, so the layers connect instead of becoming a catalogue of tools",
   "status": "completed",
   "category": "Security",

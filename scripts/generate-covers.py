@@ -978,6 +978,97 @@ def m_oauth(a1, a2):
 </g>
 {chip(-250, -196, 230, "the oauth wall")}{chip(196, 160, 220, "negative result · documented")}"""
 
+def m_anomaly(a1, a2):
+    return f"""
+<g fill="none" stroke-linecap="round" stroke-linejoin="round">
+ <path d="M-40 -170 h80 v50 q0 22 30 38 v212 q0 30 -30 30 h-80 q-30 0 -30 -30 v-212 q0 -16 30 -38 z" fill="rgba(255,255,255,0.04)" stroke="{a1}" stroke-width="3"/>
+ <path d="M-40 -170 h80 M-40 -150 h80" stroke="{a2}" stroke-width="2.5"/>
+ <path d="M-86 -60 q30 16 60 0 t60 0" stroke="#2a3446" stroke-width="2"/>
+</g>
+<g fill="none" stroke="#3a4557" stroke-width="1.5" opacity="0.85">
+ <rect x="176" y="-130" width="156" height="240" rx="8" fill="rgba(255,255,255,0.03)"/>
+ <path d="M215 -130 v240 M254 -130 v240 M293 -130 v240 M176 -82 h156 M176 -34 h156 M176 14 h156 M176 62 h156"/>
+</g>
+<rect x="226" y="-78" width="44" height="44" rx="6" fill="{a2}" fill-opacity="0.26" stroke="{a2}" stroke-width="2"/>
+<circle cx="248" cy="-56" r="8" fill="{a2}"/>
+<circle cx="-14" cy="40" r="10" fill="{a2}" opacity="0.7"/>
+<circle cx="10" cy="90" r="7" fill="{a2}" opacity="0.5"/>
+<path d="M-60 -20 l14 -10 l-8 18 l16 -4" stroke="{a2}" stroke-width="2.5"/>
+<g font-family="{FONT}" font-size="12" fill="#7d8798" text-anchor="middle">
+ <text x="254" y="138">anomaly map · 32x32</text>
+</g>
+{chip(-230, -196, 220, "normal-only fit · 209 good")}{chip(190, 178, 230, "sealed test · 83 images")}"""
+
+
+def m_data_agent(a1, a2):
+    return f"""
+<g fill="none" stroke-linecap="round" stroke-linejoin="round">
+ <rect x="-330" y="-120" width="230" height="150" rx="22" fill="rgba(255,255,255,0.04)" stroke="{a1}" stroke-width="2.5"/>
+ <path d="M-270 30 l-16 42 l52 -34" stroke="{a1}" stroke-width="2.5"/>
+ <path d="M-292 -60 h150 M-292 -30 h110 M-292 0 h128" stroke="#9aa4b5" stroke-width="6" opacity="0.6"/>
+</g>
+<g fill="none" stroke="{a2}" stroke-width="2.5">
+ <ellipse cx="180" cy="-90" rx="80" ry="28" fill="rgba(255,255,255,0.03)"/>
+ <path d="M100 -90 v110 q0 28 80 28 t80 -28 v-110"/>
+ <path d="M100 -50 q0 28 80 28 t80 -28 M100 -8 q0 28 80 28 t80 -28" stroke="#5b6574" stroke-width="1.5"/>
+</g>
+<g fill="none" stroke="#5fd3ff" stroke-width="2.5">
+ <path d="M-50 40 h120" stroke-dasharray="5 8"/>
+ <path d="M64 30 l12 10 l-12 10"/>
+ <rect x="-70" y="-146" width="160" height="46" rx="8" fill="rgba(255,255,255,0.04)" stroke="{a2}"/>
+ <path d="M-50 -123 l10 10 l20 -24" stroke-width="3"/>
+</g>
+<g font-family="{FONT}" font-size="11" fill="#9aa4b5" text-anchor="middle">
+ <text x="-215" y="-84">sabi</text>
+ <text x="20" y="-118" fill="#d7dee8">evidence</text>
+ <text x="180" y="82">olist · semantic registry</text>
+</g>
+{chip(-230, -196, 230, "closed capabilities")}{chip(190, 160, 250, "definition · filters · SQL")}"""
+
+
+def m_nyc(a1, a2):
+    return f"""
+<g fill="none" stroke-linecap="round" stroke-linejoin="round">
+ <rect x="-300" y="-150" width="380" height="260" rx="14" fill="rgba(255,255,255,0.03)" stroke="#3a4557" stroke-width="2"/>
+ <path d="M-260 -150 v260 M-210 -150 v260 M-160 -150 v260 M-110 -150 v260 M-60 -150 v260 M-10 -150 v260 M40 -150 v260" stroke="#222b3b" stroke-width="2"/>
+ <path d="M-300 -110 h380 M-300 -60 h380 M-300 -10 h380 M-300 40 h380" stroke="#222b3b" stroke-width="2"/>
+ <path d="M-250 20 l80 -50 l70 20 l80 -70" stroke="{a2}" stroke-width="4"/>
+ <g fill="{a2}" stroke="none">
+  <circle cx="-250" cy="20" r="7"/><circle cx="-170" cy="-30" r="7"/><circle cx="-100" cy="-10" r="7"/><circle cx="-20" cy="-80" r="7"/>
+ </g>
+ <rect x="110" y="-130" width="190" height="60" rx="10" fill="rgba(255,255,255,0.05)" stroke="{a1}" stroke-width="2"/>
+ <rect x="110" y="-55" width="190" height="60" rx="10" fill="rgba(255,255,255,0.05)" stroke="{a1}" stroke-width="2"/>
+ <rect x="110" y="20" width="190" height="60" rx="10" fill="rgba(255,255,255,0.05)" stroke="{a2}" stroke-width="2"/>
+</g>
+<g font-family="{FONT}" font-size="12" fill="#9aa4b5" text-anchor="middle">
+ <text x="205" y="-94">HDFS · raw/clean/agg</text>
+ <text x="205" y="-19">MapReduce · aggregates</text>
+ <text x="205" y="56">MongoDB · Redis cache</text>
+</g>
+{chip(-230, -196, 220, "TLC · 167.9M rows")}{chip(190, 160, 260, "48 files · 3 schema variants")}"""
+
+
+def m_meteo(a1, a2):
+    return f"""
+<g fill="none" stroke-linecap="round" stroke-linejoin="round">
+ <path d="M-230 60 q-60 0 -60 -50 q0 -46 50 -50 q12 -54 70 -54 q58 0 72 48 q54 -6 62 42 q6 44 -40 50 q-30 8 -74 8" stroke="{a1}" stroke-width="3" fill="rgba(255,255,255,0.03)"/>
+ <g stroke="{a2}" stroke-width="3">
+  <path d="M-170 84 l-14 28 M-116 84 l-14 28 M-62 84 l-14 28"/>
+ </g>
+ <rect x="120" y="-110" width="130" height="130" rx="14" fill="rgba(255,255,255,0.04)" stroke="{a1}" stroke-width="2.5"/>
+ <g stroke="{a2}" stroke-width="2.5">
+  <path d="M120 -90 h-24 M120 -50 h-24 M120 -10 h-24 M250 -90 h24 M250 -50 h24 M250 -10 h24"/>
+  <path d="M150 -110 v-22 M190 -110 v-22 M230 -110 v-22 M150 20 v22 M190 20 v22 M230 20 v22"/>
+ </g>
+ <g font-family="{FONT}" font-size="12" fill="#d7dee8" text-anchor="middle">
+  <text x="185" y="-36">ESP32</text>
+ </g>
+ <g stroke="#5fd3ff" stroke-width="2.5" fill="none" opacity="0.9">
+  <path d="M-230 -120 q60 -30 120 0 M-250 -156 q80 -40 160 0"/>
+ </g>
+</g>
+{chip(-230, -196, 210, "ESP32 · MQTT · QoS 1")}{chip(190, 160, 250, "1–3 h forecast · rain alert")}"""
+
 
 VARIANTS = {
     "investment-intelligence": ("investment_intelligence", m_investment, "orange", "sourced · auditable"),
@@ -999,6 +1090,10 @@ VARIANTS = {
     "securite-systemes-ia": ("securite_systemes_ia", m_security, "rose", "trust zones · ai security"),
     "paranoid-agent": ("paranoid_agent", m_paranoid, "cyan", "privacy tiers · threat model"),
     "personal-grokbot": ("personal_grokbot", m_bots, "orange", "persistent bots · local kernel"),
+    "industrial-anomaly-detection": ("industrial_anomaly_detection", m_anomaly, "rose", "normal-only · MVTec bottle"),
+    "enterprise-data-agent": ("enterprise_data_agent", m_data_agent, "cyan", "evidence-first · closed capabilities"),
+    "nyc-urban-mobility-intelligence": ("nyc_urban_mobility", m_nyc, "orange", "TLC · Hadoop · MongoDB · Redis"),
+    "station-meteo-locale": ("station_meteo_locale", m_meteo, "green", "ESP32 · MQTT · forecast"),
 }
 
 

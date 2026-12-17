@@ -1,0 +1,105 @@
+{
+  "id": "industrial-anomaly-detection",
+  "slug": "industrial-anomaly-detection",
+  "title": "Industrial Anomaly Detection — Learning Normal on MVTec AD Bottle",
+  "description": "A Computer Vision course project that learns only from 209 healthy bottles and compares three normal-only detectors — HOG/LBP + One-Class SVM, frozen ResNet18 1-NN and PatchCore-lite — on a sealed 83-image test set, with frozen thresholds, measured image and pixel metrics, cost, and an explicit protocol reserve.",
+  "date": "2026-12-15",
+  "tags": [
+    "Computer Vision",
+    "Anomaly Detection",
+    "MVTec AD",
+    "Normal-only",
+    "Evaluation",
+    "Python",
+    "PyTorch"
+  ],
+  "tech": [
+    "Python 3.12",
+    "uv",
+    "PyTorch (CPU)",
+    "torchvision ResNet18",
+    "scikit-learn",
+    "scikit-image",
+    "OpenCV headless",
+    "pytest"
+  ],
+  "github": "https://github.com/FrancKINANI/industrial-anomaly-detection",
+  "impact": "Measured on the sealed test set: ResNet18 1-NN and PatchCore-lite reach image-level AUROC 1.000 (63/63 defects found, 1–2 false alerts on 20 normal images), while HOG/LBP reaches AUROC 0.940 but misses 14 defects at its frozen threshold; pixel Dice stays at 0.38–0.40, which is the measured reason to build the segmentation module next.",
+  "status": "in-progress",
+  "category": "Computer Vision",
+  "focus": "models",
+  "featured": false,
+  "signature": false,
+  "published": true,
+  "image": "/covers/industrial-anomaly-detection.png",
+  "problem": "An inspection line has to reject defective products, but defects are rare, varied and impossible to enumerate in advance. A supervised classifier would need examples of every failure mode — exactly what a factory cannot supply. The project therefore learns the appearance of normal from 209 healthy bottles (MVTec AD, category bottle) and flags what deviates on 83 test images: 20 normal and 63 defective (broken_large, broken_small, contamination). No image, label or defect mask enters fitting, threshold selection or hyperparameter choice; the official test stays sealed until configurations are frozen.",
+  "system": "A Python package split into a data layer, a detection layer, an evaluation layer and an offline demo. The data layer builds a SHA-256 manifest and a frozen split (167 fit images, 42 normal-validation images, seed 20260110). Three M1 detectors share one interface: local HOG/LBP features with a One-Class SVM, frozen ImageNet ResNet18 embeddings with a 1-NN memory bank, and PatchCore-lite (ResNet18 patch bank reduced by a greedy k-center coreset). Thresholds are derived only from the 42 normal validation images (tau_img at Q0.95, tau_pix from the median of per-image Q0.995), frozen in a hashed configuration file, and then applied once to the sealed test. Evaluation reports image and pixel AUROC, AP, precision/recall/F1 with bootstrap and Wilson intervals, per-defect-type breakdowns, latency and RSS; a shared RunRecord records every run. The repository also specifies four course modules — segmentation (M2), OCR (M3), video-motion (M4) and 3D vision (M5) — with an isolation rule so protocols, thresholds and results never cross between modules; M2–M5 are not started yet.",
+  "constraints": [
+    "Normal-only learning: no defect image, mask, label or threshold tuning may touch the fit; the test set is opened only after configuration freeze",
+    "CPU-first budget: all runs happen on a 4 vCPU machine with no GPU, so fit cost, latency and memory are part of the result",
+    "Only 63 defect images: confidence intervals are wide and no generalisation beyond the bottle category is claimed",
+    "Every reported number must be produced by code and a recorded run, never typed by hand",
+    "The course modules share generic utilities but never leak protocols, annotations or results into each other (ADR-0017)"
+  ],
+  "decisions": [
+    {
+      "decision": "Fit on normal images only and keep the test sealed until thresholds are frozen",
+      "why": "Real inspection lines cannot provide examples of every defect; holding out the test is what makes the measured false-alert and recall numbers honest",
+      "tradeOff": "The test set is small (83 images) and was read by two processes after a crash — a protocol deviation disclosed in the results instead of hidden"
+    },
+    {
+      "decision": "Compare a classical descriptor, frozen deep features and a memory-bank method",
+      "why": "The question is not only whether deep features work, but how much the simplest representation costs in missed subtle defects",
+      "tradeOff": "HOG/LBP is cheap and interpretable but misses 14 defects (much of broken_small and contamination) at its absolute threshold"
+    },
+    {
+      "decision": "Implement PatchCore-lite with ResNet18 instead of reproducing full PatchCore",
+      "why": "The CPU-only budget and course time frame do not allow a WideResNet50 memory bank and the full coreset; a lite version still tests the patch-memory idea",
+      "tradeOff": "The method is explicitly not a faithful PatchCore reproduction and cannot be compared as one"
+    },
+    {
+      "decision": "Freeze thresholds from the normal-validation quartiles instead of tuning on test",
+      "why": "A threshold chosen on test would silently certify a detector that was never validated; the validation-only threshold is conservative and reproducible",
+      "tradeOff": "HOG/LBP's ranking is good (AUROC 0.940) yet its threshold misses 14 defects — the cost of a fixed false-alert budget"
+    },
+    {
+      "decision": "Treat evaluation metrics and run records as code, not a spreadsheet",
+      "why": "The metrics.json, hashes and run IDs make each number reproducible and the error analysis traceable to the exact image",
+      "tradeOff": "More infrastructure than a notebook, and the final runs still lack the RSS field recorded by exploratory runs"
+    }
+  ],
+  "evaluation": [
+    "`pytest`: 60 tests passing on 2026-12-17, covering data integrity, no-leakage guards, detector contracts, metrics, run records and the offline demo",
+    "Image level, frozen thresholds: HOG/LBP AUROC 0.940, AP 0.980, recall 49/63 (0.778), precision 0.961, F1 0.860, 2/20 false alerts; ResNet18 1-NN AUROC 1.000, recall 63/63, precision 0.984, F1 0.992, 1/20 false alerts; PatchCore-lite AUROC 1.000, recall 63/63, precision 0.969, F1 0.984, 2/20 false alerts",
+    "Pixel level: AUROC 0.753 / 0.980 / 0.979, AP 0.153 / 0.674 / 0.658 and mean Dice 0.184 / 0.399 / 0.379 for HOG/LBP, ResNet18 1-NN and PatchCore-lite — the map locates a zone, not a contour",
+    "Cost on 4 vCPU, CPU only: fit 106.2 s / 21.4 s / 220.7 s and median latency 608 ms / 572 ms / 231 ms with p95 643 ms / 1004 ms / 388 ms; peak RSS 591 MiB / 1.23 GiB / 1.46 GiB",
+    "Error analysis is tied to concrete files: the same test normal (test/good/006.png) triggers the strongest false alert across all three methods, pointing to a data ambiguity at the lower edge of the image rather than a single bad model",
+    "Sealed-evaluation protocol reserve is declared: a configuration bug stopped the first evaluation process after HOG/LBP; the second process evaluated the two deep methods with the same frozen hash and unchanged thresholds, but the guarantee that the test was opened once is stated as failed in M1_RESULTS.md §7",
+    "An offline demo returns a score, a verdict and a region map for one image without a notebook or training run"
+  ],
+  "failureModes": [
+    "A normal image with an unusual background/reflection shadow (test/good/006.png) triggers a false alert in every method — a data-coverage gap, not a threshold to tune on test",
+    "Fine, low-contrast contamination shifts HOG/LBP histograms very little, so the classical detector misses it structurally; that is the method's limit, not a tuning miss",
+    "Pixel maps are interpolated from a coarse 32x32 / 7x7 grid, so Dice stays around 0.40 even when the image-level detection is right",
+    "Bootstrap AUROC intervals degenerate to [1.000–1.000] under perfect separation; the intervals say nothing about real variability and must be read with the error counts",
+    "A stale or incorrect freeze hash would make thresholds untrustworthy — the code verifies the hash at each evaluation, and the protocol deviation above is recorded rather than rewritten away"
+  ],
+  "limitations": [
+    "Only the M1 detection module is complete; segmentation (M2), OCR (M3), video (M4) and 3D (M5) are not started",
+    "One category (bottle), 83 test images and 63 defects: the results do not predict performance on other categories or lighting",
+    "PatchCore-lite is a ResNet18 approximation, not a faithful reproduction of PatchCore",
+    "No real-time claim: the best median latency is 231 ms per image on a desktop CPU with no parallelisation or quantisation",
+    "No industrial validation, certification or deployment; this is an educational prototype and the final report/soutenance is still to be written",
+    "The final runs do not record peak RSS, and the M1 test-set read happened in two processes after a configuration crash (declared in M1_RESULTS.md §7)"
+  ],
+  "features": [
+    "Frozen SHA-256 manifest and 167/42/83 split of MVTec AD bottle with normal-only access guard",
+    "Three comparable detector families: HOG/LBP + One-Class SVM, frozen ResNet18 1-NN, PatchCore-lite",
+    "Validation-only threshold freezing with hash verification before sealed evaluation",
+    "Image and pixel metrics (AUROC, AP, precision, recall, F1, Dice, IoU) with confidence intervals and per-defect-type breakdowns",
+    "Pinned two-level protocol (L0 audit / L1 validation / L2 sealed test) and error analysis on named images",
+    "Immutable RunRecord for every exploratory and final run, with config hash and metadata",
+    "Offline demo that scores one bottle and returns a verdict plus a region map",
+    "Architecture, ADRs, reproducibility, evaluation and report-outline documentation with status kept in docs/STATUS.md"
+  ]
+}

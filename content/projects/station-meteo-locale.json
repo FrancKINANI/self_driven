@@ -1,0 +1,118 @@
+{
+  "id": "station-meteo-locale",
+  "slug": "station-meteo-locale",
+  "title": "Station Météo Locale — An ESP32 Weather Station and Short-Horizon Forecasting",
+  "description": "An architecture-first IoT prototype: ESP32 sensors publish over authenticated MQTT to an ingestion worker and SQLite, a FastAPI service serves a native web interface alongside Open-Meteo forecasts, and a local model will predict 1–3 h conditions with rain alerts — fully specified through 7 deliverables, 14 ADRs, 9 module specs and 34 tasks, with implementation not yet started.",
+  "date": "2026-12-12",
+  "tags": [
+    "IoT",
+    "MQTT",
+    "ESP32",
+    "Edge",
+    "Forecasting",
+    "FastAPI",
+    "SQLite",
+    "Python"
+  ],
+  "tech": [
+    "ESP32",
+    "Arduino / PlatformIO",
+    "Wokwi",
+    "MQTT (Mosquitto) QoS 1",
+    "Python 3.12",
+    "FastAPI",
+    "SQLite WAL",
+    "SQLAlchemy",
+    "pytest",
+    "HTML / CSS / JavaScript",
+    "Open-Meteo",
+    "scikit-learn (Ridge, HistGradientBoosting)",
+    "Telegram",
+    "Docker"
+  ],
+  "github": "https://github.com/FrancKINANI/station-meteo-locale",
+  "impact": "A complete architecture package built before the first line of code — vision, scope, architecture, roadmap, 14 ADRs, 9 module specs, 34 ordered tasks and a JSON telemetry contract — with a non-negotiable provenance rule (real vs simulated) and an explicitly stated empty implementation state instead of a premature demo.",
+  "status": "in-progress",
+  "category": "IoT",
+  "focus": "deployment",
+  "featured": false,
+  "signature": false,
+  "published": true,
+  "image": "/covers/station-meteo-locale.png",
+  "problem": "Public weather forecasts are regional, while the microclimate of a specific site — exposure, buildings, vegetation, altitude — differs from the grid cell. A low-cost local station can observe continuously and let the project test whether simple models trained on its own data add useful information at a 1–3 hour horizon, while measuring the gap against the official forecast and raising a rain alert. The course module also has to be deliverable in three weeks, so the architecture has to separate what is real from what is simulated before any ML result is shown.",
+  "system": "The target chain is ESP32 (real hardware or Wokwi) -> MQTT QoS 1 through a Mosquitto broker with authentication and ACLs -> a Python ingestion worker -> SQLite in WAL mode behind a Postgres-portable schema -> a FastAPI service that also serves the native HTML/CSS/JS frontend at `/` on the same origin, keeping SQLite and MQTT credentials out of the browser. Open-Meteo is polled over HTTP for external forecasts. Local ML progresses from persistence to Ridge and then HistGradientBoosting only if justified, with features, training and versioned artifacts; metrics are reported per provenance (`real` or `sim`), and a model trained on simulated data is never served for real measurements. Rain alerts use a state machine with hysteresis and a Telegram notification. Message identity is `(station_id, boot_id, seq)`, provided by the telemetry JSON Schema contract. The repository holds the seven architecture deliverables and skeleton directories for contracts, firmware, services, ml, sim, tests, frontend, deploy; those implementation directories contain placeholders only.",
+  "constraints": [
+    "Provenance is non-negotiable: every measurement carries `src = real | sim`; Wokwi or generated data is always `sim`, is shown as such in the UI, and ML metrics are separated by provenance",
+    "No secrets in Git: `.env` and `firmware/include/secrets.h` are ignored; the broker uses authentication and ACLs and is not exposed to the Internet",
+    "CORS is an allowlist that is empty by default; the frontend normally talks to the same-origin API and never reads SQLite or MQTT directly",
+    "SQLite WAL is the local v1 store with a logical schema portable to Postgres/Timescale; the design is a single-site prototype, not a fleet",
+    "The project is a 3-week course module: scope is time-boxed and unfinished features must be declared as not implemented instead of hidden",
+    "A missing altitude or calibration assumption can corrupt the signal — absolute pressure is converted to mean sea level explicitly and time is handled through ADR-0011 / ADR-0012"
+  ],
+  "decisions": [
+    {
+      "decision": "MQTT QoS 1 through Mosquitto with an authenticated broker and a local HTTP fallback",
+      "why": "The sensor-to-platform boundary is decoupled and resilient to an API restart, while QoS 1 plus message identity handles duplicates",
+      "tradeOff": "A broker has to be deployed, configured and secured; the local HTTP endpoint is a second ingestion path to test"
+    },
+    {
+      "decision": "SQLite in WAL mode behind a Postgres-portable logical schema",
+      "why": "One site, one laptop, zero administration; WAL allows the ingest worker and API to run side by side",
+      "tradeOff": "Single-node only; migrating to Postgres/Timescale later requires discipline but no schema redesign"
+    },
+    {
+      "decision": "A two-process Python monorepo (ingest worker + FastAPI) rather than microservices",
+      "why": "The two roles have different failure and resource profiles, but a monorepo keeps shared config, DB and units consistent for a 3-week scope",
+      "tradeOff": "One shared codebase and one deployment unit; scaling or independent versioning is out of scope"
+    },
+    {
+      "decision": "Native HTML/CSS/JS frontend served by FastAPI, with no framework or build step",
+      "why": "Same-origin avoids CORS in normal mode and keeps the frontend as a thin API client; the course objective does not require a SPA toolchain",
+      "tradeOff": "A separate dev server needs explicit CORS allowlisting, and richer interactivity would be manual"
+    },
+    {
+      "decision": "Use Open-Meteo as the external forecast reference, with no API key",
+      "why": "A free, keyless forecast makes the comparison between local observations and the official regional forecast reproducible",
+      "tradeOff": "The external service is a runtime dependency for forecast refresh and can rate-limit or change its response"
+    },
+    {
+      "decision": "Make provenance (`real` vs `sim`) a schema and UI rule, not a note in the README",
+      "why": "A model trained on synthetic weather must not silently become a real-measurement product; separating metrics by provenance keeps claims honest",
+      "tradeOff": "Every ingestion path, table, metric and UI component has to carry the provenance dimension"
+    }
+  ],
+  "evaluation": [
+    "Seven architecture deliverables completed as of 2026-12-12: system vision, scope and capabilities, system architecture, architecture roadmap, 14 system ADRs, 9 module specifications and 34 implementation tasks",
+    "A versioned JSON Schema contract for telemetry (`contracts/telemetry-v1.schema.json`) defines the message identity `(station_id, boot_id, seq)`",
+    "`.env.example`, `docker-compose.yml` (Mosquitto broker), `Makefile` (setup, broker, DB, ingest, API, sim, backup, test, lint) and `pyproject.toml` skeleton are in place",
+    "No implementation exists yet: `firmware/`, `frontend/src`, `services/ingest`, `services/api`, `ml/`, `sim/` and `tests/` contain placeholders; no test count, model metric, latency or forecast accuracy is claimed as of 2026-12-12",
+    "The architecture roadmap §4.6 provides the end-of-time status table (designed / specified / implemented / tested / validated per capability) to be filled as work proceeds"
+  ],
+  "failureModes": [
+    "Simulated Wokwi or synthetic data being mistaken for real observations -> `src` is part of the telemetry contract, UI and metrics separation",
+    "Duplicate or out-of-order MQTT messages after reconnect -> identity `(station_id, boot_id, seq)` is specified to make idempotent ingestion possible",
+    "Alert flapping at the rain threshold -> a state machine with hysteresis and a cooldown (ADR-0010)",
+    "Absolute pressure vs altitude confusion -> explicit site altitude and mean-sea-level conversion (ADR-0012)",
+    "Secrets or broker exposure -> `.env` and `secrets.h` ignored, broker authenticated with ACLs and not exposed, CORS empty by default",
+    "A model overfitted to 21 days of simulated data presented as forecast skill -> metrics are reported per provenance and no model is served for real measurements if trained on `sim`"
+  ],
+  "limitations": [
+    "Nothing is implemented yet: the repository is architecture, specifications and contracts only (status at 2026-12-12)",
+    "No tests, no model metrics, no forecast benchmark against Open-Meteo and no hardware measurement exist yet",
+    "The local ML path (persistence -> Ridge -> HistGradientBoosting) is specified, not trained or evaluated",
+    "Telegram alerts and broker credentials are not configured; the broker is a Docker compose definition",
+    "Single site, 3-week school scope: no fleet, no long-term deployment or maintenance plan yet",
+    "Wokwi firmware and generated scenarios are `sim` by construction, so the link to a real installation remains a use case until real hardware is attached"
+  ],
+  "features": [
+    "ESP32 firmware specification (real or Wokwi) for sensor acquisition and MQTT publishing",
+    "MQTT QoS 1 telemetry with authenticated Mosquitto broker and ACLs",
+    "Python ingestion worker, SQLite WAL storage and Postgres-portable schema",
+    "FastAPI REST service plus same-origin native web interface (HTML/CSS/JS)",
+    "Open-Meteo forecast polling for comparison with local observations",
+    "Short-horizon local forecasting (1–3 h) with versioned artifacts and provenance-separated metrics",
+    "Rain alert state machine with hysteresis and Telegram notification",
+    "JSON telemetry schema contract, simulation harness and reusable Makefile commands",
+    "Seven architecture deliverables: vision, scope, architecture, roadmap, 14 ADRs, 9 module specs, 34 tasks"
+  ]
+}

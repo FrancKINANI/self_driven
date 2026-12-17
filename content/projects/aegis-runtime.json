@@ -2,7 +2,7 @@
   "id": "aegis-runtime",
   "slug": "aegis-runtime",
   "title": "aegis-runtime — Runtime Guardrails (Scoped)",
-  "description": "A reserved repository for a runtime guardrail layer around agent actions. The scope is not fixed yet: the repository currently holds its name and nothing else, and this entry exists so the intent is public instead of invisible.",
+  "description": "A reserved repository for a runtime guardrail layer around agent actions. GitHub describes it as a reliability-first runtime for tool-using AI agents, and its one-line README calls it an OpenShell exploration project; the scope is not fixed and there is still no code, design, interface or test. This entry exists so the intent is public instead of invisible.",
   "date": "2026-09-05",
   "tags": ["AI Agents", "Guardrails", "Runtime Safety", "Planned"],
   "tech": ["Rust", "Agent runtimes"],

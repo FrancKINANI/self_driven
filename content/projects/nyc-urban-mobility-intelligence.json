@@ -1,0 +1,111 @@
+{
+  "id": "nyc-urban-mobility-intelligence",
+  "slug": "nyc-urban-mobility-intelligence",
+  "title": "NYC Urban Mobility — Specifying a Batch Analytics Platform for TLC Yellow Taxi Demand",
+  "description": "A Big Data & NoSQL course project that designs a batch analytics platform over the 2022–2025 NYC TLC Yellow Taxi corpus: Dockerised Hadoop 3.5, HDFS and MapReduce, MongoDB analytical aggregates and a mandatory Redis cache-aside layer behind a dashboard — with real feasibility measurements on 48 monthly Parquet files, 167.9 million rows and 9 ADRs, before any pipeline code is written.",
+  "date": "2026-12-15",
+  "tags": [
+    "Big Data",
+    "Hadoop",
+    "MapReduce",
+    "HDFS",
+    "MongoDB",
+    "Redis",
+    "Data Engineering",
+    "NYC TLC"
+  ],
+  "tech": [
+    "Hadoop 3.5.0",
+    "HDFS",
+    "YARN",
+    "Hadoop Streaming",
+    "MongoDB 8.0",
+    "Redis",
+    "Docker",
+    "Python 3.12",
+    "pyarrow",
+    "Parquet",
+    "Spec Kit 1.1.0",
+    "Archify 3.3.5"
+  ],
+  "github": "https://github.com/FrancKINANI/NYC-Urban-Mobility-Demand-Operational-Intelligence-Platform",
+  "impact": "A design contract grounded in measured data rather than assumptions: all 48 monthly files (167 858 646 rows, 2.77 GB compressed) were verified, 3 schema variants and real quality anomalies were found, and the architecture, ADRs, Spec Kit specification, open-decision register and Docker plan are frozen before implementation begins.",
+  "status": "in-progress",
+  "category": "Data Engineering",
+  "focus": "systems",
+  "featured": false,
+  "signature": false,
+  "published": true,
+  "image": "/covers/nyc-urban-mobility-intelligence.png",
+  "problem": "The NYC TLC publishes years of monthly Yellow Taxi trips, and the raw corpus is large enough to defeat a naive single-machine script: 48 Parquet files, three schema variants and hundreds of millions of rows. The platform to design must characterise observed demand by zone and period, measure trip characteristics, forecast hourly departures per zone, and expose aggregates through MongoDB with a Redis cache-aside layer in a dashboard. A structural limit comes first: the data records completed trips, not unmet demand and not the position of idle taxis — the platform is decision support, not automatic fleet optimisation.",
+  "system": "The target architecture is a Dockerised pseudo-distributed cluster (Hadoop 3.5.0 with JDK 17, hdfs://localhost:9000, replication factor 1, 128 MiB blocks, local YARN) rather than a production cluster. Python handles ingestion, profiling, quality checks, Parquet-to-text conversion, feature preparation and forecasting; HDFS stores raw, clean, feature and aggregate layers; Hadoop Streaming MapReduce computes the demand, performance and OD aggregates (job shape and mapper/reducer counts deliberately left open in D-03); MongoDB holds the analytical aggregates; Redis sits in front as a read cache-aside store, mandatory for the demonstration by the professor's requirement but never a source of truth. A dashboard consumes the API over MongoDB/Redis. The repository currently contains the project charter, problem and KPI catalogue, data feasibility report, data plan and contracts, architecture, API/schema design, implementation plan, testing criteria, roadmap, open-decision register, 9 ADRs, Spec Kit feature 001 specification/plan/tasks/analysis, six SVG diagrams and a consolidated cahier des charges. The pipeline, tests and dashboard are placeholders not yet implemented.",
+  "constraints": [
+    "The data measures observed trips only: it cannot observe unmet demand or available taxi positions and must not be presented as fleet optimisation",
+    "3 Parquet schema variants across 2022–2025 (VendorID and ID integer widths, Airplane/Airport_fee capitalisation, and the 2025 cbd_congestion_fee column) force a canonical schema and harmonisation step",
+    "Environment: Docker is accepted (ADR-009), the Hadoop/MongoDB images were inspected, but no project container has been started and the Redis image still has to be pulled",
+    "Redis is mandatory in the demonstration for the course but is deliberately not a data-availability dependency",
+    "The execution environment must obey a provenance rule: do not claim a tool ran if it has not really run — the README states the environment is documented, not operationally verified",
+    "The student dashboard framework is still to be chosen (TBD), because learning frontend is part of the objective"
+  ],
+  "decisions": [
+    {
+      "decision": "Adopt Docker as the execution environment (ADR-009 accepted)",
+      "why": "A reproducible local cluster with pinned Hadoop, MongoDB and Redis images is achievable on one laptop and makes the course demo restartable",
+      "tradeOff": "Pseudo-distributed, single-node, RF=1: it demonstrates the mechanics but is not a production cluster"
+    },
+    {
+      "decision": "Store spreadsheets as Parquet on the TLC CDN side and convert explicitly to a text exchange format for Hadoop Streaming",
+      "why": "Hadoop Streaming consumes key/value text lines while TLC data is Parquet; an explicit conversion job makes boundaries and quality checks visible",
+      "tradeOff": "Extra storage and a conversion step, and the exchange format itself is still an open decision (D-13)"
+    },
+    {
+      "decision": "Use MongoDB for analytical aggregates and Redis as a mandatory cache-aside layer in the demo",
+      "why": "The course requires NoSQL persistence and a cache demonstration; reads of precomputed aggregates fit document storage and a read cache",
+      "tradeOff": "Two more services to operate, and Redis must never become invisible source of truth or availability dependency"
+    },
+    {
+      "decision": "Leave MapReduce job shape and resource counts open until the data contract is fixed (D-03)",
+      "why": "A fixed number of mappers/reducers would be arbitrary before the aggregate definitions and Parquet behaviour are measured",
+      "tradeOff": "The design phase is longer and implementation starts with some decisions still marked Proposed"
+    },
+    {
+      "decision": "Documentation-first with Spec Kit and Archify diagrams before code",
+      "why": "The course deliverable is a coherent design; ADRs, specifications, consistency analysis and diagrams make trade-offs reviewable before implementation",
+      "tradeOff": "No executable pipeline yet, so no runtime evidence exists to challenge the design"
+    }
+  ],
+  "evaluation": [
+    "HTTP feasibility check on 2026-12-15: 48/48 Yellow Taxi monthly files for 2022–2025 are reachable (HTTP 200); Parquet footers give 167 858 646 rows and 2 773 818 293 bytes (2.77 GB / 2.58 GiB) compressed, with an uncompressed page/chunk size of 4 494 265 491 bytes (ratio ~1.62)",
+    "Schema audit measured 3 variants across the 48 files: A (2022-01 to 2023-01, 13 months, 19 columns), B (2023-02 to 2024-12, 23 months, 19 columns, Airport_fee capitalisation), C (2025-01 to 2025-12, 12 months, 20 columns, adds cbd_congestion_fee)",
+    "Sample quality audit measured on 3 complete months (2022-01, 2024-01, 2025-01): 2 463 931 / 2 964 624 / 3 475 226 rows; passenger_count nulls 71 503 / 140 162 / 540 149; zero-duration trips 30 001 / 35 113 / 40 105; negative-duration trips 2 / 8 / 6; timestamps outside the file month exist (e.g. 558 / 611 / 1 811 dropoffs)",
+    "Taxi Zone Lookup inspected: 265 contiguous LocationIDs (HTTP 200, 12 331 bytes), with explicit handling needed for Unknown, Outside NYC and Newark Airport",
+    "Docker environment inspected on 2026-12-15: images tp-hadoop:3.5.0, apache/hadoop:3.5.0, mongo:8.0, tp04-mongodb:8.0, python:3.14-slim and ubuntu:24.04 present; no Redis image locally; no project container was started, so the environment is documented, not verified operationally",
+    "Spec Kit CLI 1.1.0 initialised and the scripts run for feature 001-core-analytics, with a documented cross-analysis in specs/001-core-analytics/analysis.md; 9 ADRs (ADR-007 and ADR-009 Accepted, others Proposed) and six SVG diagrams are versioned"
+  ],
+  "failureModes": [
+    "Interpreting observed trips as total demand would overstate coverage — the README and ADR-002 state the unmet-demand limit up front",
+    "Schema drift between years would break jobs silently — the canonical schema and harmonisation step are mandatory (ADR-005)",
+    "Timezone/DST handling and late or out-of-month timestamps can shift hourly aggregates — listed as an open decision in the register",
+    "Data quality anomalies (null passengers, zero/negative durations, extreme distances and speeds) would bias KPIs until quarantine thresholds are chosen and justified (D-05)",
+    "An untested Docker stack can hide configuration failures — the repository repeatedly marks the environment as documented, not operational",
+    "Empty or stale Redis cache could mislead the demo — cache-aside TTL and invalidation are open decisions and Redis is never source of truth"
+  ],
+  "limitations": [
+    "No pipeline code, no dashboard and no tests are implemented yet: src/, tests/ and scripts/ contain placeholders",
+    "Only 3 of the 48 monthly files were fully profiled; duplicate counts, financial-field nulls, full speed/duration distributions and zones 264/265 prevalence remain unmeasured",
+    "Forecasting scope and model choice are not settled (ADR-008 proposed) and no forecast accuracy is claimed",
+    "The Hadoop/MapReduce job design and exchange format are still open, and no job has run",
+    "Docker is the accepted runtime but no project container has been started; the Redis image has not been pulled",
+    "The dashboard framework is TBD and the platform uses a single-node Docker deployment, not a production cluster"
+  ],
+  "features": [
+    "Project charter, problem and KPI catalogue with the observed-demand vs unmet-demand boundary",
+    "Data feasibility report with measured 48-file inventory, 3 schema variants, zone lookup and 3-month quality scan",
+    "Canonical schema, data layers, quality/quarantine rules, lineage and Parquet-to-exchange plans",
+    "Target architecture: Docker Hadoop 3.5, HDFS, YARN, MapReduce/Streaming, MongoDB, Redis cache-aside, dashboard",
+    "9 architecture decision records with Accepted/Proposed status tracked in a central register",
+    "Spec Kit 001-core-analytics specification, plan, data model, contracts, tasks and consistency analysis",
+    "Six versioned SVG diagrams (architecture, dataflow, Hadoop processing, MongoDB collections, Redis cache-aside sequence, Docker deployment)",
+    "Consolidated cahier des charges (Markdown + PDF) and documentation review reports"
+  ]
+}

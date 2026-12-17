@@ -1,0 +1,113 @@
+{
+  "id": "enterprise-data-agent",
+  "slug": "enterprise-data-agent",
+  "title": "Onda — A Conversational Data Science Workspace with Sabi",
+  "description": "A FastAPI + Next.js prototype where Sabi, a conversational data agent, answers questions over the Olist dataset through a versioned semantic registry, a closed catalogue of analytical capabilities and read-only bounded SQL tools — every answer carrying its definition, filters, executed SQL, limits and reconciliation instead of a raw number.",
+  "date": "2026-12-16",
+  "tags": [
+    "AI Agents",
+    "Data Analysis",
+    "Semantic Layer",
+    "PostgreSQL",
+    "FastAPI",
+    "Next.js",
+    "Evidence"
+  ],
+  "tech": [
+    "Python 3.12 / 3.13",
+    "FastAPI",
+    "PostgreSQL 16",
+    "psycopg 3",
+    "Alembic",
+    "pytest",
+    "Next.js 16",
+    "React 19",
+    "TypeScript",
+    "Tailwind CSS",
+    "Vitest",
+    "Playwright",
+    "OpenAI-compatible LLM (NVIDIA NIM)"
+  ],
+  "github": "https://github.com/FrancKINANI/data-analyst-agent",
+  "impact": "An analytical answer can be checked end to end: the semantic definition, the effective filters, the SQL that ran, the limits and the reconciliation are part of the response, and the model can only choose from capabilities written and tested in the repository — it cannot execute SQL of its own making.",
+  "status": "in-progress",
+  "category": "AI Systems",
+  "focus": "systems",
+  "featured": false,
+  "signature": false,
+  "published": true,
+  "image": "/covers/enterprise-data-agent.png",
+  "problem": "A conversational analytics agent is only useful if a user can understand where an answer comes from. Most text-to-SQL prototypes hand the model arbitrary schema access and a free-form query, which makes a wrong join or an invented metric look like a confident number. Onda starts from the opposite side: a business definition is written first, computation is bounded to declared capabilities, and the agent must show the source, formula, filters, SQL and limits that produced the answer — or say clearly what it cannot cover. The first data pack is Olist (orders, order items, customers, products, sellers, payments, reviews).",
+  "system": "A Next.js frontend talks through a server-side proxy to a FastAPI service. Inside the API, an orchestrator interprets the question, selects from a closed catalogue of capabilities and runs them step by step; the model only proposes parameters, never SQL. A versioned semantic registry (measures, dimensions, formulas, filters, grain, units) feeds read-only SQL tools over PostgreSQL, guarded by table allowlists, a lexical SQL linter, statement timeouts and row caps. Evidence payloads carry `capability_metadata`, `canonical_definition`, `effective_calculation`, filters, SQL and reconciliation against the total. The Olist pack implements period revenue comparison with drivers by category or customer state, order counting, bounded schema discovery, bounded interpretation of natural language and follow-up resolution. Conversations are stored server-side in SQLite with summaries and isolated by principal, and a supervision screen exposes runs and capability selection. A deterministic evaluation bench uses an independent SQL oracle; a browser validation suite exercises the real Next.js + API flow.",
+  "constraints": [
+    "The model may not execute arbitrary SQL or add a table/operation: only capabilities declared and tested in the repository are callable",
+    "Read-only access, allowlisted tables, bounded row counts and timeouts are layered defenses; free text-to-SQL remains disabled because those guards do not make arbitrary generated SQL safe",
+    "A measure definition lives in the versioned semantic registry and is never silently rewritten by a response",
+    "Budget defaults stay low (100 calls/day, 250 000 tokens/day, 8 192 worst-case tokens) and any increase must be explicit and documented",
+    "The prototype is local-development only: no OIDC, no fine-grained document permissions, no production deployment, and no arbitrary Python execution"
+  ],
+  "decisions": [
+    {
+      "decision": "Use a closed catalogue of capabilities instead of free text-to-SQL",
+      "why": "Every operation is then testable, auditable and bounded in arguments; the model's freedom is choosing a capability and parameters, not authoring a query",
+      "tradeOff": "Questions outside the catalogue are refused or clarified, which is less open-ended than a general SQL agent"
+    },
+    {
+      "decision": "Make the semantic registry the source of truth for measures and dimensions",
+      "why": "Revenue, freight, order count and filters need one stable definition shared by the API, the tools, the evaluation oracle and the UI",
+      "tradeOff": "Some declared measures stay unavailable or unvalidated and cannot be computed until their definition is validated"
+    },
+    {
+      "decision": "Return evidence with every analytical answer",
+      "why": "A user can inspect the definition, the filters effectively applied, the SQL and the reconciliation instead of trusting a number",
+      "tradeOff": "Responses are larger and the interface has more concepts to present than a chat bubble"
+    },
+    {
+      "decision": "Resolve common temporal follow-ups deterministically, with an optional LLM fallback",
+      "why": "Quarter/month/year shifts in French and English should not depend on a remote model and should give the same periods every time",
+      "tradeOff": "The deterministic layer covers known formulations only; a separate campaign under a degraded fallback model scored 24/36, so LLM follow-ups are explicitly not claimed stable"
+    },
+    {
+      "decision": "Introduce charts through an internal chart/v1 contract and a deterministic selection policy before adding a renderer",
+      "why": "Contract, validator, adapter, producers and the selection policy can be tested independently of the final charting library",
+      "tradeOff": "Only one bar chart type is rendered today; the Recharts renderer and multi-series charts remain open"
+    }
+  ],
+  "evaluation": [
+    "Python tests measured on 2026-12-17 with database and live-LLM suites deselected (`pytest -m \"not db and not llm\"`): 462 passed, 2 xfailed (known SQL-guard limits documented), 41 deselected for PostgreSQL or live-model tests",
+    "Frontend tests measured on 2026-12-17 in `web/`: 20 passed across 4 Vitest files (API proxy route, chart model, view model, chat panel)",
+    "CI runs Python tests on 3.12 and 3.13, PostgreSQL integration tests on a service container, then frontend lint, tests and build",
+    "A deterministic evaluation bench with an independent SQL oracle checks period comparison, drivers, order count, refusals, evidence anchoring, tolerances and reconciliation",
+    "Browser validation on 2026-12-14 exercised idle, loading, empty, error and truncated states, a response, a chart, clarification, provider failure, retry and supervision — first with a fake provider, then with a real model",
+    "A real-provider campaign on 2026-12-16 measured temporal follow-up stability: 24/36 correct under the fallback model because the primary returned HTTP 503 (37 deterministic temporal tests pass; 9/9 on 2026-12-14 with the primary model), published with limits rather than hidden",
+    "Budget defaults were restored from a silent increase to 100 calls/day, 250 000 tokens/day and 8 192 worst-case tokens, with a guard test pinning the low baseline"
+  ],
+  "failureModes": [
+    "Provider unavailable: HTTP 429/5xx, timeout or network error triggers at most one fallback to `LLM_FALLBACK_MODEL`; 401/403 and invalid responses never fall back, and the actual model/fallback is traced",
+    "Low-base variation: a huge percentage on a small base is qualified rather than presented as a normal change (N1)",
+    "Unknown category/state segments are kept and reconciled with the total instead of silently dropped",
+    "Database restart or outage: bounded connection timeout returns a safe typed 503 instead of leaking a driver error (N5)",
+    "Conversation persistence is only partial: turns survive a server restart and can be read by API with a known thread id, but the UI does not list or reload conversations; rename/archive/export/delete are planned",
+    "Arbitrary SQL and Python execution are not enabled; the SQL guard has two documented xfailed limits around CTE alias reuse and EXTRACT parsing, which is why generated free SQL stays off"
+  ],
+  "limitations": [
+    "Olist is the only operational data pack and PostgreSQL the only declared source",
+    "Conversation workspaces and durable project objects (goals, tasks, decisions) are designed but not implemented",
+    "Document ingestion, RAG and citation permissions are planned, not delivered",
+    "The UI is a partial prototype: it renders one bar chart type, does not restore a conversation after reload, and has no export",
+    "No enterprise identity (OIDC), fine-grained permissions or production deployment; the API is a local-development prototype and must not be exposed on the Internet as-is",
+    "The deterministic evaluation is strong on known cases but there is no human-expert quality review yet, and real-model follow-ups are not declared stable after the 24/36 campaign"
+  ],
+  "features": [
+    "Conversational agent (Sabi) orchestrating a closed catalogue of analytical capabilities",
+    "Versioned semantic registry for Olist measures and dimensions with formulas, units and grains",
+    "Revenue period comparison, drivers by category/customer state, order counting and bounded schema discovery",
+    "Evidence payloads with canonical definition, effective calculation, filters, SQL, limits and reconciliation",
+    "Read-only bounded PostgreSQL tools with allowlist, lexical SQL guard, timeout and row cap",
+    "Server-side conversation memory in SQLite with summaries, follow-up resolution and principal isolation",
+    "Deterministic evaluation bench with an independent SQL oracle and reference constants",
+    "Supervision screen exposing runs, capability selection and traces",
+    "Next.js analysis UI with declarative chart/v1 contract, deterministic chart selection and validated fallback to text/table",
+    "CI for Python 3.12/3.13, PostgreSQL integration, frontend lint/tests/build and browser validation scripts"
+  ]
+}

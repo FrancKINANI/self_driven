@@ -32,7 +32,7 @@
   "published": true,
   "image": "/covers/personal-agent-architecture.png",
   "problem": "Every personal agent I have seen degrades in the same way: the model accumulates authority by accident. A tool the agent can call becomes a tool it is trusted with, history is wherever the last framework put it, and there is no answer to \"who approved this, and can I audit it?\". The problem I am solving: a personal system that lasts years, where capabilities and agents are replaceable, every action is authorized by a kernel rather than a prompt, and the durable part — state, history, approvals — survives every provider and interface change.",
-  "system": "A Rust workspace of four crates — `domain` (pure model, no I/O), `kernel` (command validation, service and persistence contract), `store` (persistence adapters behind the kernel-owned `Store` contract, SQLite first, PostgreSQL as an alternative) and `app` (the CLI). Requests flow as untrusted proposals: a channel normalizes the request, the kernel loads authoritative state, establishes the principal, scope and data class, applies policy, then grants the harness a minimal context, a model route and a bounded budget. Model output — including any tool request — is validated by the kernel; only then does an isolated worker receive a limited grant and the data it needs, and its result returns with provenance before anything is persisted. Capabilities and agents are identified in a registry but gain no rights by being present. Contracts are machine-readable JSON Schema (Draft 2020-12) with transitions, guards, examples and expected rejection reasons; a contract checker plus the workspace tests are the CI gate.",
+  "system": "A Rust workspace of five crates — `domain` (pure model, no I/O), `kernel` (command validation, service and persistence contract), `store` (persistence adapters behind the kernel-owned `Store` contract, SQLite first, PostgreSQL as an alternative), `app` (the CLI) and `web` (a loopback-only server-rendered owner interface). Requests flow as untrusted proposals: a channel normalizes the request, the kernel loads authoritative state, establishes the principal, scope and data class, applies policy, then grants the harness a minimal context, a model route and a bounded budget. Model output — including any tool request — is validated by the kernel; only then does an isolated worker receive a limited grant and the data it needs, and its result returns with provenance before anything is persisted. Capabilities and agents are identified in a registry but gain no rights by being present. Contracts are machine-readable JSON Schema (Draft 2020-12) with transitions, guards, examples and expected rejection reasons; a contract checker plus the workspace tests are the CI gate.",
   "constraints": [
     "Systems thinking over the frontier model: the model is an untrusted component, not the architecture",
     "Non-determinism has to be contained — the deterministic kernel owns control flow, validation and persistence",
@@ -68,7 +68,7 @@
     }
   ],
   "evaluation": [
-    "`cargo test --workspace`: 158 tests passing, 0 failures and 1 ignored — measured on 2026-12-17; the ignored test is the PostgreSQL integration test, which runs in CI against a disposable loopback database. Coverage includes create, update, list, tasks, transitions, conflicts, idempotency, identity, approvals, archive create/inspect/import, backup, deletion ledger, export, deletion and schema conformance",
+    "`cargo test --workspace`: 188 tests passing, 0 failures and 1 ignored — per the repository's 2026-12-17 implementation snapshot; the ignored test is the PostgreSQL integration test, which runs in CI against a disposable loopback database. Coverage includes create, update, list, tasks, transitions, conflicts, idempotency, identity, approvals, archive create/inspect/import, backup, deletion ledger, export, deletion, schema conformance and the loopback web interface",
     "Schema conformance is a test, not an intention: a dedicated suite ties the machine-readable contract to the implementation",
     "Mutations are covered by idempotency and revision-conflict tests, so replays and stale writers are proven to behave instead of assumed to",
     "CI runs the contract checker together with the workspace build and tests (`mise run ci` reproduces it locally), so documentation and code are gated together"
@@ -81,11 +81,11 @@
     "Crash, deletion or recovery before the pilot gates are closed → explicitly marked not pilot-ready: real project data is not allowed yet"
   ],
   "limitations": [
-    "In progress and not pilot-ready: the CLI proves an owner session before acting but is still an engineering adapter, and it must not hold real project data yet",
+    "In progress and not pilot-ready: the CLI and loopback web interface prove an owner session before acting but remain local adapters, and the system must not hold real project data yet",
     "The executable surface is a deterministic kernel walking skeleton — project tracking is the first vertical slice, not the product",
     "No deployment or long-running service exists yet; the repository is documentation-first by design",
     "No dynamic plugin loading or plugin execution; the module protocol is specified but not implemented",
-    "Pilot gates remain open: the physical off-host medium for the deletion-ledger mirror and encrypted backups is not purchased or rehearsed yet, and there is no owner-facing interface, model routing or agent runtime; synchronization and multi-device coherence also remain open",
+    "Pilot gates remain open: the physical off-host medium for the deletion-ledger mirror and encrypted backups is not purchased or rehearsed yet, and model routing and agent runtime are still absent; the interface is local loopback only (no OIDC, multi-user access or remote hosting), and synchronization and multi-device coherence remain open",
     "Model use today is limited to a hosted API as an evaluation candidate on synthetic data — no paid spend and no real data in the loop"
   ],
   "features": [
@@ -96,6 +96,7 @@
     "Idempotency and revision checks on every mutation, with conflict handling covered by tests",
     "Replaceable communication and model adapters: interfaces and providers are not the architecture",
     "Local owner identity: Argon2id passphrase, opaque 12-hour sessions, passphrase rotation and documented offline recovery",
+    "Loopback-only server-rendered owner web interface (`pad-web`) with `HttpOnly; SameSite=Strict` session cookie, session-gated CSRF forms, Host/Origin checks and a no-script CSP",
     "Encrypted backups (Argon2id / ChaCha20-Poly1305) with generation expiry plus a fail-closed append-only deletion ledger and mandatory off-host mirror",
     "Decision register, ADRs and a limitations ledger that distinguish settled decisions from genuine gaps",
     "Capability lifecycle for controlled learning: prepare → evaluate → owner approval → activation → rollback"

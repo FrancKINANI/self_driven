@@ -1,0 +1,114 @@
+{
+  "id": "art-context-engine",
+  "slug": "art-context-engine",
+  "title": "Subtext (art-context-engine) — A Sourced Context Engine for Works of Art",
+  "description": "A FastAPI + SQLite research engine that answers a question about a work of art with a sourced document rather than a summary: dated documents, verified claim spans, disagreements kept visible, explicit gaps, rights-gated text and honest refusals — with an optional LLM whose prose must pass a span gate before it is shown.",
+  "date": "2026-12-02",
+  "tags": [
+    "RAG",
+    "Provenance",
+    "Citations",
+    "Rights",
+    "LLM",
+    "Knowledge Engine",
+    "FastAPI"
+  ],
+  "tech": [
+    "Python 3.12",
+    "FastAPI",
+    "Pydantic",
+    "SQLite (WAL)",
+    "httpx",
+    "PyYAML",
+    "Stripe",
+    "systemd",
+    "Caddy",
+    "Railway",
+    "pytest"
+  ],
+  "github": "https://github.com/FrancKINANI/art-context-engine",
+  "impact": "A complete evidence-first product loop — retrieval, temporal anchoring, claim verification, conflict detection, rights gating, deterministic assembly, span-gated LLM writing, evidence re-verification and reader contributions — with 100% citation coverage, 0 hallucinations, 100% temporal fidelity, 0 rights violations and 96% evidence recall on the 12-question golden set.",
+  "status": "in-progress",
+  "category": "AI Systems",
+  "focus": "systems",
+  "featured": false,
+  "signature": false,
+  "published": true,
+  "image": "/covers/art-context-engine.png",
+  "problem": "Ask a normal search engine or chatbot why the second movement of Beethoven's Op. 111 sounds so plain and you usually get a fluent summary that flattens the interesting parts: which documents said what, when they said it, where they disagree and what nobody recorded. A reader cannot check a paraphrase whose sources have disappeared. Subtext exists to make the opposite the default: every sentence is tied to a verified span in a stored source, dates distinguish when an event happened from when it was written down, disagreements are shown instead of averaged away, unknown rights mean citation and link rather than copied text, and a question the evidence cannot support gets a refusal with explicit gaps instead of a confident paragraph.",
+  "system": "A FastAPI application with a server-rendered reader and one SQLite WAL store for answers, sources, accounts and usage. A question flows through entity resolution against a curated works registry, question interpretation, then a gatherer with adapters for Wikipedia, Wikidata, Genius, IMSLP, Poetry Foundation, OpenAlex, Semantic Scholar and Wikisource behind one HTTP backend (fixture, live or auto — the only place bytes enter). Temporal anchoring keeps document date separate from asserted date; claim extraction verifies every span against stored text; a conflict detector emits typed disagreements with precision chosen over recall; a ranker orders sources by authority tier and relevance. The deterministic assembler refuses before prose when there are fewer than three independent sources or no scholarly source with a verifiable quotation, then produces a document with blocks, claims, a timeline, gaps and attribution. An optional LLM writes the thesis, but every proposed sentence must cite an existing claim and be supported by a span in `src/answer/writer.py`, or it is dropped with the reason recorded; the deterministic writer remains the fallback when no provider is configured. Documents are permalinks with inline child deepening, a public works register, reader margin notes checked against the fetched page, a bounded evidence re-verification pass (`HOLDS`, `REWORDED`, `CHANGED`, `UNREACHABLE`, `CITATION_ONLY`), a nightly ledger digest, passwordless magic-link accounts, Stripe billing and deploy units for systemd/Caddy and Railway.",
+  "constraints": [
+    "Rights fail closed: rights are determined at ingest and enforced at the single render/export gate; unknown rights means metadata and a link, never copied text",
+    "Dates are Temporal objects with bounds, precision and the original wording — a document written in 1840 about 1822 is evidence about 1822 dated 1840, and the two must not collapse",
+    "A claim without a verified span in the stored text is not evidence; assembly drops blocks whose claims do not verify",
+    "Conflicts are shown, never resolved silently; false conflicts are treated as worse than silence, so precision beats recall",
+    "Refusal is a result, not an error: an unsupported question returns INSUFFICIENT with its gaps rather than prose",
+    "Determinism first and LLM second: the deterministic assembler is complete, and the model may only write sentences that pass the span gate",
+    "SQLite is a single-writer store: run one uvicorn worker until the store moves to Postgres, and do not serve arbitrary files from `/static`"
+  ],
+  "decisions": [
+    {
+      "decision": "Answers are documents, not chat messages; follow-ups become child documents",
+      "why": "A permalink, a timeline, a citation map and a register make an answer inspectable, shareable and reassessable; a transient chat would lose the evidence structure",
+      "tradeOff": "No conversational feel and more storage per answer, but every sentence stays traceable"
+    },
+    {
+      "decision": "Ship a deterministic assembler first and make the LLM strictly optional",
+      "why": "The product works with no key and no network call, and the model is only allowed to improve the thesis if every sentence still passes the span gate",
+      "tradeOff": "Model prose is constrained and sometimes dropped; provider chains (NVIDIA, OpenAI, Anthropic, Ollama) add configuration surface"
+    },
+    {
+      "decision": "Treat the golden set as a hard gate with recorded HTTP fixtures by default",
+      "why": "Reproducible numbers make regressions visible and prevent tuning on the live web; a broken gate is reverted, not negotiated",
+      "tradeOff": "Fixtures age and live mode is noisy; human relevance still needs blind raters"
+    },
+    {
+      "decision": "Gate rights and spans at a single choke point instead of trusting every renderer",
+      "why": "One render/export gate is testable and fail-closed; a source with unknown rights cannot leak text through a new page or export format",
+      "tradeOff": "Some sources can only be cited by metadata and link, and every new output path must use the gate"
+    },
+    {
+      "decision": "Keep SQLite and one worker for the MVP",
+      "why": "One file holds answers, sources, accounts and usage; WAL and `busy_timeout` fit thousands of answers and tens of concurrent readers with zero administration",
+      "tradeOff": "Single writer and per-process rate limits mean the store must move to Postgres and counters to shared storage before scaling workers"
+    }
+  ],
+  "evaluation": [
+    "`pytest`: 299 tests passing across 29 test files (unit, integration, evaluation and adversarial fixtures) — measured on 2026-12-17",
+    "Golden evaluation harness in fixture mode (12 questions over 4 works, recorded 2026-11-15): citation coverage 100%, unsupported claims 0%, hallucinations 0, temporal fidelity 100%, rights violations 0, refusal misses 0",
+    "Quality targets on the same run: evidence recall 96% (gate ≥70%), required-claim recall 83% (gate ≥80%), conflict recall 100% (gate ≥60%), mean wall time 0.66 s per answer with the deterministic assembler and no LLM calls",
+    "Adversarial conflict fixtures enforce ≥0.90 conflict precision, because the corpus contains few real disputes and false conflicts are worse than silence",
+    "The golden set asserts both positive citations and `must_not_claim` errors (plausible attributions, invented dates), so a fluent hallucination fails a gate instead of impressing a reader",
+    "Human relevance (metric 11) is explicitly not automated — it requires two blind raters per answer and is not yet measured"
+  ],
+  "failureModes": [
+    "A model invents an attribution or a number -> the span gate in the writer drops the sentence and records why; unsupported claims and hallucinations are hard gates",
+    "A cited page changes or disappears -> bounded re-verification flags the claim CHANGED or UNREACHABLE, and the nightly pass diffs two ledgers into a digest of changed standings",
+    "Unknown rights leak text -> ingest and render gates fail closed, so the source stays metadata plus a link",
+    "A false conflict erodes trust -> the conflict detector prefers misses to false alarms and is measured on adversarial fixtures",
+    "Too little evidence produces confident prose -> the sufficiency check refuses before assembly and returns INSUFFICIENT with gaps",
+    "Scale or abuse: SQLite serializes writes and rate limits are per process; anonymous identity is a cookie reset by clearing it (bounded by the IP limit); no CSRF tokens rely on SameSite=Lax plus POST-only mutations; a leaked sign-in email is a live link for 15 minutes"
+  ],
+  "limitations": [
+    "Built and running locally; no public deployment URL is claimed yet — systemd/Caddy and Railway configs exist, but the spec says deployment happens when a host plan is chosen",
+    "Evaluation runs on a recorded fixture corpus by default and a 12-question golden set; live retrieval is noisy and human relevance has not been measured",
+    "Single SQLite writer, sized for thousands of answers and tens of concurrent readers, not Postgres scale",
+    "Rate limits are per process, anonymous identity is cookie-based, and there are no CSRF tokens (SameSite=Lax + POST is the current rationale)",
+    "Answers are public permalinks by design; private annotations are owner-scoped, but a shared answer id is readable by anyone",
+    "Rights posture and adapters depend on public/open APIs and fixture snapshots; the engine is a context tool, not a legal rights clearance service, and social/reputation features from later phases are not built"
+  ],
+  "features": [
+    "Sourced document answers with citations tied to verified spans and a per-document evidence matrix",
+    "Precision-preserving temporal model separating event date from document date",
+    "Rights gate at ingest and render: unknown rights means citation and link, never text",
+    "Conflict detector that surfaces disagreements with positions and sources instead of resolving them",
+    "Sufficiency check that returns INSUFFICIENT with gaps before writing prose",
+    "Deterministic assembler plus optional span-gated LLM writer with provider chain and deterministic fallback",
+    "Bounded claim re-verification and nightly ledger digests of changing evidence",
+    "Public works register, reader margin-note contributions checked against the fetched page, and inline child-document deepening",
+    "Export in Markdown/JSON, passwordless magic-link accounts, owner-scoped annotations, Stripe billing and entitlement plans",
+    "Hardened FastAPI surface: CSP, HSTS, TrustedHost, body limits, per-IP rate limits, escaped source text and strict URL allowlists",
+    "Golden-set evaluation harness with hard gates and adversarial conflict fixtures",
+    "Deployment units for systemd + Caddy and Railway, with honest production configuration checks"
+  ]
+}

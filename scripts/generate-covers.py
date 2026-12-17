@@ -1069,6 +1069,52 @@ def m_meteo(a1, a2):
 </g>
 {chip(-230, -196, 210, "ESP32 · MQTT · QoS 1")}{chip(190, 160, 250, "1–3 h forecast · rain alert")}"""
 
+def m_subtext(a1, a2):
+    return f"""
+<g fill="none" stroke-linecap="round" stroke-linejoin="round">
+ <rect x="-150" y="-160" width="300" height="320" rx="16" fill="rgba(255,255,255,0.04)" stroke="{a1}" stroke-width="2.5"/>
+ <path d="M-114 -110 h150 M-114 -76 h220 M-114 -42 h190 M-114 -8 h220" stroke="#9aa4b5" stroke-width="6" opacity="0.55"/>
+ <rect x="-70" y="26" width="190" height="84" rx="10" fill="rgba(255,255,255,0.04)" stroke="{a2}" stroke-width="2"/>
+</g>
+<g font-family="{FONT}" font-size="12" fill="#d7dee8" text-anchor="middle">
+ <text x="25" y="62">sourced · dated</text>
+ <text x="25" y="86" fill="#9aa4b5">conflicts kept · gaps named</text>
+</g>
+<g fill="none" stroke="{a2}" stroke-width="2.5">
+ <path d="M-196 -100 h-60 M-196 20 h-60 M196 -100 h60 M196 20 h60" stroke-dasharray="5 8"/>
+ <circle cx="-196" cy="-100" r="5" fill="{a2}"/><circle cx="-196" cy="20" r="5" fill="{a2}"/>
+ <circle cx="196" cy="-100" r="5" fill="{a2}"/><circle cx="196" cy="20" r="5" fill="{a2}"/>
+</g>
+<g font-family="{FONT}" font-size="11" fill="#7d8798" text-anchor="middle">
+ <text x="-255" y="-110">source 1840</text>
+ <text x="-255" y="10">source 1822</text>
+ <text x="258" y="-110">rights gate</text>
+ <text x="258" y="10">span verified</text>
+</g>
+{chip(-230, -196, 240, "quoted spans · citations")}{chip(190, 170, 230, "0 unsupported claims")}"""
+
+
+def m_bigdata_course(a1, a2):
+    return f"""
+<g fill="none" stroke-linecap="round" stroke-linejoin="round">
+ <rect x="-300" y="-140" width="180" height="120" rx="12" fill="rgba(255,255,255,0.04)" stroke="{a1}" stroke-width="2.5"/>
+ <path d="M-300 -90 h180 M-300 -40 h180 M-240 -140 v120 M-180 -140 v120" stroke="#3a4557" stroke-width="1.5"/>
+ <rect x="40" y="-140" width="200" height="120" rx="12" fill="rgba(255,255,255,0.04)" stroke="{a1}" stroke-width="2.5"/>
+ <rect x="-130" y="20" width="180" height="90" rx="12" fill="rgba(255,255,255,0.04)" stroke="{a2}" stroke-width="2.5"/>
+ <rect x="110" y="20" width="180" height="90" rx="12" fill="rgba(255,255,255,0.04)" stroke="{a2}" stroke-width="2.5"/>
+ <path d="M-120 -80 h160" stroke="{a2}" stroke-width="3" stroke-dasharray="6 8"/>
+ <path d="M32 -86 l14 6 l-14 6" stroke="{a2}" stroke-width="3"/>
+ <path d="M-40 65 h150" stroke="{a2}" stroke-width="3" stroke-dasharray="6 8"/>
+ <path d="M102 59 l14 6 l-14 6" stroke="{a2}" stroke-width="3"/>
+</g>
+<g font-family="{FONT}" font-size="12" fill="#9aa4b5" text-anchor="middle">
+ <text x="-210" y="-74">HDFS blocks</text>
+ <text x="140" y="-74">MapReduce · YARN</text>
+ <text x="-40" y="70">MongoDB</text>
+ <text x="200" y="70">Redis</text>
+</g>
+{chip(-230, -196, 220, "22 chapters · 5 TPs")}{chip(190, 170, 250, "measured: 205 MB → 5.6 MB")}"""
+
 
 VARIANTS = {
     "investment-intelligence": ("investment_intelligence", m_investment, "orange", "sourced · auditable"),
@@ -1094,6 +1140,8 @@ VARIANTS = {
     "enterprise-data-agent": ("enterprise_data_agent", m_data_agent, "cyan", "evidence-first · closed capabilities"),
     "nyc-urban-mobility-intelligence": ("nyc_urban_mobility", m_nyc, "orange", "TLC · Hadoop · MongoDB · Redis"),
     "station-meteo-locale": ("station_meteo_locale", m_meteo, "green", "ESP32 · MQTT · forecast"),
+    "art-context-engine": ("art_context_engine", m_subtext, "violet", "sourced · dated · conflict-aware"),
+    "big-data-architecture-tps": ("big_data_architecture_tps", m_bigdata_course, "orange", "HDFS · MapReduce · MongoDB · Redis"),
 }
 
 
@@ -1116,6 +1164,7 @@ BLOG_VARIANTS = {
     "security-curriculum-for-ai-systems": ("field note · security", m_security, "rose", "attack what you build"),
     "paranoid-mode-what-a-gateway-can-hide": ("field note · paranoid mode", m_paranoid, "cyan", "what it cannot hide"),
     "oxo-inflation-morocco": ("field note · oxo", m_oxo, "green", "prices · inflation · morocco"),
+    "industrial-anomaly-detection-mvtec": ("field note · anomaly detection", m_anomaly, "rose", "normal-only · sealed test"),
 }
 
 

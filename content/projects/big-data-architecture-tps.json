@@ -1,0 +1,113 @@
+{
+  "id": "big-data-architecture-tps",
+  "slug": "big-data-architecture-tps",
+  "title": "Big Data & NoSQL — A Course and Five Hands-On TPs",
+  "description": "A French-language course and five isolated TPs on NASA HTTP logs: HDFS, YARN, MapReduce, Hadoop Streaming, MongoDB 8.0 and Redis 8.8, all driven from one Makefile through Docker environments — followed by a second part on Spark, Parquet, lakehouse, orchestration and streaming, including a measured 205 MB → 5.6 MB Parquet comparison.",
+  "date": "2026-12-16",
+  "tags": [
+    "Big Data",
+    "Hadoop",
+    "HDFS",
+    "MapReduce",
+    "Hadoop Streaming",
+    "MongoDB",
+    "Redis",
+    "Docker",
+    "Education"
+  ],
+  "tech": [
+    "Hadoop 3.5.0",
+    "HDFS",
+    "YARN",
+    "Hadoop Streaming",
+    "Python 3",
+    "MongoDB 8.0",
+    "Redis 8.8",
+    "Docker Compose",
+    "Makefile",
+    "DuckDB",
+    "Parquet (zstd)"
+  ],
+  "github": "https://github.com/FrancKINANI/big-data-architecture-tps",
+  "impact": "One reproducible repository keeps the whole path together: 22 course chapters, 5 TPs with statements, scripts and deliverables, and 3 Docker environments — and shows with measured numbers why a 205 MB log stops needing Hadoop once Parquet turns it into 5.6 MB and DuckDB answers in 22 ms.",
+  "status": "completed",
+  "category": "Data Engineering",
+  "focus": "systems",
+  "featured": false,
+  "signature": false,
+  "published": true,
+  "image": "/covers/big-data-architecture-tps.png",
+  "problem": "Big Data concepts become abstract when HDFS, YARN, MapReduce, MongoDB and Redis are only slides. The course needed working environments and a single real dataset that would carry every TP from blocks and replication to MapReduce jobs, Hadoop Streaming, MongoDB queries and Redis exercises — reproducible on a laptop, without installing Hadoop, MongoDB or Redis on the host, and without hiding where a 200 MB log stops being a Big Data problem.",
+  "system": "The repository is organised in three layers. `cours/` holds 22 French chapters: Part 1 (01–13) teaches the concepts through Hadoop — HDFS blocks and internals, MapReduce and its components, YARN, Hadoop Streaming, MongoDB/NoSQL, the complete TP02→TP04 chain, a memo, glossary and revision questions; Part 2 (14–22) covers Spark, object storage and Parquet, lakehouse formats, cloud warehouses, orchestration/quality, streaming, production architecture and a decision guide. `tps/` holds TP01–TP05, each with its own README, statement PDF in `tps/sujets/`, scripts (`mapper_jour.py`, `reducer_somme.py`, `tsv_vers_json.py`, `executer_tp05.sh`), exercise data and deliverables (`reponses_tp04.txt`, `reponses_tp05.txt`). `environnements/` holds three Docker Compose environments: a pseudo-distributed `apache/hadoop:3.5.0` image with SSH and Python 3 (auto-starting HDFS/YARN on container start), `mongo:8.0` plus Python 3, and `redis:8.8` with AOF persistence and a healthcheck. A root `Makefile` exposes `hadoop-*`, `tp04-*` and `tp05-*` targets for up/shell/status/logs/down/reset and render archives. Persistent state lives in ignored `.data/`, NASA data in ignored `tp_nasa/`, and each container mounts the repository so the PDF paths (`~/tp_nasa`, `~/tps/...`) keep working.",
+  "constraints": [
+    "No local installation is required: each TP environment is self-contained in Docker, but Docker must be available and the Hadoop/MongoDB images are built on first use",
+    "The original TP statements assume local services and systemd (`start-dfs.sh`, `sudo systemctl start mongod`); inside the containers those steps are already done and the differences are documented in `environnements/README.md`",
+    "The repository is mounted into the containers as the user's home so commands from the statements keep their `~/...` paths; `.data/` and `tp_nasa/` stay out of Git",
+    "The NASA log is a single month (July 1995) and the Hadoop environment is pseudo-distributed on one machine — enough to practise the mechanics, not a production cluster",
+    "Part 2 modern-stack examples are mostly illustrative; only the Parquet/DuckDB comparison is measured on the same NASA dataset",
+    "Course and TP deliverables are in French, with each TP isolated in its own folder and deliverables named `reponses_tpXX.txt`"
+  ],
+  "decisions": [
+    {
+      "decision": "Package each environment in Docker Compose instead of installing Hadoop, MongoDB and Redis on the host",
+      "why": "The course must be reproducible from a clone with `make`, and a broken environment should not leak into the host machine",
+      "tradeOff": "Images have to be built/pulled, Docker is a prerequisite, and the containers need a network-mode workaround on the author's machine for DNS"
+    },
+    {
+      "decision": "Mount the repository as the home directory and auto-start Hadoop",
+      "why": "The TP statements use paths like `~/tp_nasa` and expect `start-dfs.sh`; keeping those paths makes the written exercises directly usable inside the container",
+      "tradeOff": "A few statement steps are intentionally different (no systemd, `$HADOOP_HOME` already set, web UI links need `localhost`), so environments README documents the mapping"
+    },
+    {
+      "decision": "Drive every environment from a single root Makefile with symmetric up/shell/status/logs/down/reset targets",
+      "why": "One entry point (`make help`) removes compose-file and port mistakes and makes the TP flow repeatable",
+      "tradeOff": "Make wraps Docker Compose and hides some flags; power users still have to read the compose files for details"
+    },
+    {
+      "decision": "Keep the Hadoop pipeline and compare it with Parquet + DuckDB instead of replacing it",
+      "why": "The exercise is to see how HDFS, MapReduce and Streaming behave on a real log; the comparison makes the cost/scale lesson concrete instead of dogmatic",
+      "tradeOff": "The measured 7-second conversion and 22 ms query show that Hadoop is unnecessary at 205 MB; the course states that openly rather than pretending otherwise"
+    },
+    {
+      "decision": "Add a Part 2 on the modern stack after the hands-on Hadoop part",
+      "why": "Knowing HDFS/MapReduce is foundation, but Spark, lakehouse, orchestration and streaming are what production data teams actually run; the same NASA dataset carries the comparison",
+      "tradeOff": "Part 2 concepts are mostly presented as production examples with commands outside the project environment"
+    }
+  ],
+  "evaluation": [
+    "22 chapters in `cours/` (13 in Part 1, 9 in Part 2) and 5 TP folders with READMEs, statements, scripts and deliverables; measured on the repository state of 2026-12-16",
+    "Three Docker environments in `environnements/`: `apache/hadoop:3.5.0` pseudo-distributed (HDFS + YARN + Streaming, ports 9870/9864/8088/8042), `mongo:8.0` + Python 3 (port 27017), and `redis:8.8` with AOF and healthcheck (port 6379)",
+    "TP02 Streaming pipeline: mapper extracts the date and emits `date\\t1`, reducer sums per date; its output is consumed by TP04 exercise 9 through `hdfs dfs -getmerge`",
+    "Measured Parquet comparison on the NASA log in chapter 16: raw log 205 MB → Parquet zstd 5.6 MB (÷ 36), conversion 7 s in pure Python, DuckDB query returns 28 rows in 22 ms with counters identical to the Hadoop TP02 output",
+    "Additional measurements in the same chapter: 1 891 714 requests over 28 days and 38.7 GB transferred (~30 ms query), 8 distinct HTTP codes with 200 = 1 701 534 and 404 = 10 845 (~25 ms), top resource `/images/NASA-logosmall.gif` = 111 388 requests (~40 ms)",
+    "TP04 and TP05 have deliverables (`reponses_tp04.txt`, `reponses_tp05.txt`) and Make targets to build `rendu_tp04.zip` / `rendu_tp05.zip`; TP05's `executer_tp05.sh` replays exercises 1–6 and 9 and prints outputs",
+    "No automated test suite or CI exists: this is a course and TP repository whose verification is running the commands and comparing the recorded outputs, not a library"
+  ],
+  "failureModes": [
+    "Cloning the repository does not include the NASA log (`tp_nasa/` is ignored) or container state (`.data/`), so commands fail until the data is downloaded or the environment is started",
+    "Following the PDF literally on the host does not work — the containers already run the services and remove systemd; the README's differences table is the fix",
+    "Job-tracking links in Hadoop use hostname `hadoop` inside the container; from the browser `localhost` must be substituted",
+    "Running `make hadoop-reset`, `tp04-reset` or `tp05-reset` deletes local state in `.data/` irreversibly, which is why reset is separate from down",
+    "Redis interactive mode prints `(nil)` for a missing key while the non-interactive script prints a blank line for the same answer — the TP README calls this out so it is not read as zero",
+    "Part 2 production examples can drift from actual cloud tooling over time; the course anchors concepts to the measured NASA comparison where it can"
+  ],
+  "limitations": [
+    "French only, and Part 2 is mostly conceptual/illustrative outside the Parquet/DuckDB measurement",
+    "The Hadoop environment is a single-node pseudo-distributed container (not a real cluster, no failure testing beyond HDFS block exercises)",
+    "One NASA log month (July 1995); no streaming/real-time data is processed in the repository",
+    "No automated tests, no CI and no Docker health checks for the Hadoop/Streaming job outputs; verification relies on the recorded TP outputs and screenshots",
+    "The course is a learning artifact tied to a specific school module and tool versions (Hadoop 3.5.0, MongoDB 8.0, Redis 8.8); production architectures change faster than the written Part 2",
+    "The NASA data and local HDFS/Mongo/Redis states are not versioned, so a fresh clone starts without data until the setup steps are run"
+  ],
+  "features": [
+    "22-chapter French course from HDFS/MapReduce/YARN foundations to Spark, Parquet, lakehouse, cloud warehouses, orchestration and streaming",
+    "Five isolated TPs built on one real NASA HTTP log (July 1995)",
+    "Hadoop pseudo-distributed Docker environment with HDFS, YARN, Hadoop Streaming and Python 3",
+    "MongoDB 8.0 and Redis 8.8 Docker environments with healthchecks and persistent ignored data volumes",
+    "Single root Makefile with symmetric up/shell/status/logs/down/reset targets and render archive targets",
+    "TP02 Hadoop Streaming mapper/reducer scripts and TP04 TSV→JSONL converter and deliverable answers",
+    "TP05 Redis exercise script replaying exercises 1–6 and 9, with documented outputs",
+    "Measured Parquet/DuckDB comparison against the Hadoop pipeline (205 MB → 5.6 MB, 7 s conversion, 22 ms query)",
+    "Architecture diagrams (HDFS, MapReduce phases, Hadoop pipeline) and session screenshots"
+  ]
+}

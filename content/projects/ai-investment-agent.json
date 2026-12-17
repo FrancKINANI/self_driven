@@ -1,6 +1,7 @@
 {
   "id": "ai-investment-agent",
   "slug": "ai-investment-agent",
+  "blog": "ledgerline-ai-investment-agent-safety-by-design",
   "title": "Ledgerline — AI Investment Workspace",
   "description": "A private, owner-controlled multi-agent investment research workspace: Mission Control, agent room, policy checks, paper portfolio, decision journal, and a fail-safe that never touches real capital.",
   "date": "2026-08-24",
@@ -22,7 +23,7 @@
   ],
   "github": "https://github.com/FrancKINANI/ai-investment-agent",
   "impact": "Observability-before-authority design: research agents with a compile-time seal blocking any real-capital action",
-  "status": "in-progress",
+  "status": "building",
   "category": "AI Systems",
   "focus": "systems",
   "featured": true,

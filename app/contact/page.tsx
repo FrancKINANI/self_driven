@@ -1,101 +1,87 @@
-'use client';
+import type { Metadata } from 'next';
+import Icon from '@/components/ui/Icon';
 
-const collaborationTypes = [
-	{
-		title: 'Technical Collaboration',
-		description: 'Joint research projects, open-source contributions, or technical consultation',
-		icon: 'ri-team-line',
-	},
-	{
-		title: 'Mentorship & Learning',
-		description: 'Sharing knowledge with fellow self-taught builders, discussing learning strategies',
-		icon: 'ri-graduation-cap-line',
-	},
-	{
-		title: 'Project Opportunities',
-		description: 'Freelance development, technical advisory, or innovative project partnerships',
-		icon: 'ri-briefcase-line',
-	},
-	{
-		title: 'Research Discussion',
-		description: 'Academic discussions about AI, edge computing, or robotics technologies',
-		icon: 'ri-search-line',
-	},
+export const metadata: Metadata = {
+  title: 'Contact',
+  description:
+    'Reach Julius on GitHub — for engineering roles, open-source collaboration, or technical questions about the projects.',
+};
+
+const topics = [
+  {
+    title: 'Engineering roles & internships',
+    description: 'AI systems, machine learning, edge or agent infrastructure — where evaluation matters.',
+  },
+  {
+    title: 'Open-source collaboration',
+    description: 'Projects, tooling, or experiments around local AI, agents and computer vision.',
+  },
+  {
+    title: 'Technical questions',
+    description: 'About a case study, an evaluation protocol, or a decision in one of the repositories.',
+  },
 ];
 
 export default function ContactPage() {
-	return (
-		<div className="min-h-screen px-6 pt-28 pb-16">
-			<div className="container mx-auto">
-				<div className="text-center mb-16">
-					<p className="fade-in-up mb-3 font-maple text-sm font-semibold uppercase tracking-[0.3em] text-orange-400">
-						say hi
-					</p>
-					<h1 className="fade-in-up text-4xl md:text-6xl font-extrabold tracking-tight mb-6" style={{ animationDelay: '80ms' }}>
-						Let's connect
-						<span className="text-gradient block">and build something.</span>
-					</h1>
-					<p className="fade-in-up text-xl text-gray-400 max-w-3xl mx-auto" style={{ animationDelay: '160ms' }}>
-						Always open to discussing innovative projects, sharing knowledge,
-						or collaborating on the next breakthrough in AI, edge computing, or robotics.
-					</p>
-				</div>
+  return (
+    <main id="main" className="page-shell">
+      <div className="site-container">
+        <header className="case-header">
+          <p className="eyebrow" style={{ marginBottom: '0.6rem' }}>
+            Contact
+          </p>
+          <h1 className="page-title">Get in touch.</h1>
+          <p className="lede" style={{ marginTop: '0.9rem' }}>
+            GitHub is the direct public channel listed here. Open an issue or discussion on a
+            repository, or send a message there.
+          </p>
+        </header>
 
-				<div className="grid lg:grid-cols-2 gap-16">
-					<div>
-						<h2 className="text-3xl font-bold mb-8 text-orange-400">Collaboration Areas</h2>
-						<div className="space-y-6 mb-12">
-							{collaborationTypes.map((type, index) => (
-								<div key={index} className="flex items-start space-x-4 bg-gray-800/50 rounded-2xl p-6">
-									<div className="w-12 h-12 flex items-center justify-center bg-orange-500/20 rounded-xl">
-										<i className={`${type.icon} text-orange-400 text-xl`}></i>
-									</div>
-									<div>
-										<h3 className="text-lg font-semibold mb-2 text-white">{type.title}</h3>
-										<p className="text-gray-400">{type.description}</p>
-									</div>
-								</div>
-							))}
-						</div>
-					</div>
+        <section className="section" aria-labelledby="contact-channel">
+          <div className="home-split">
+            <div>
+              <h2 id="contact-channel" className="subsection-title" style={{ marginBottom: '0.75rem' }}>
+                What to reach out about
+              </h2>
+              <ul className="journey-list">
+                {topics.map((topic) => (
+                  <li key={topic.title} className="row-item" style={{ gridTemplateColumns: '1fr' }}>
+                    <div className="row-main">
+                      <h3 className="row-title">{topic.title}</h3>
+                      <p className="row-summary">{topic.description}</p>
+                    </div>
+                  </li>
+                ))}
+              </ul>
+            </div>
 
-					<div>
-						<div className="bg-gray-800/50 rounded-2xl p-8">
-							<h2 className="text-3xl font-bold mb-8 text-orange-400">Find Me Online</h2>
-							<p className="text-gray-300 leading-relaxed mb-8">
-								The best way to reach me is through GitHub — open an issue or discussion
-								on any project, or send me a message.
-							</p>
-
-							<a
-								href="https://github.com/FrancKINANI"
-								target="_blank"
-								rel="noopener noreferrer"
-								className="group flex items-center space-x-4 rounded-2xl border border-white/10 bg-white/[0.03] p-6 transition-all duration-300 hover:-translate-y-1 hover:border-orange-400/50 hover:bg-white/[0.05] cursor-pointer mb-8"
-							>
-								<div className="w-12 h-12 flex items-center justify-center bg-orange-500/20 rounded-xl">
-									<i className="ri-github-line text-2xl text-orange-400"></i>
-								</div>
-								<div>
-									<h3 className="font-semibold text-white text-lg">GitHub</h3>
-									<p className="text-gray-400">github.com/FrancKINANI — projects, code and discussions</p>
-								</div>
-							</a>
-
-							<div className="bg-gray-800/30 rounded-2xl p-6">
-								<h3 className="text-xl font-semibold mb-4 flex items-center text-white">
-									<i className="ri-time-line w-5 h-5 flex items-center justify-center mr-2 text-orange-400"></i>
-									Response Time
-								</h3>
-								<p className="text-gray-300">
-									I typically respond within a few days. For anything urgent, GitHub discussions
-									are the fastest channel to reach me.
-								</p>
-							</div>
-						</div>
-					</div>
-				</div>
-			</div>
-		</div>
-	);
+            <div className="contact-panel">
+              <p className="eyebrow" style={{ marginBottom: '0.5rem' }}>
+                Direct channel
+              </p>
+              <h2 className="subsection-title" style={{ marginBottom: '0.5rem' }}>
+                github.com/FrancKINANI
+              </h2>
+              <p className="feature-context" style={{ marginBottom: '1.1rem' }}>
+                Repositories, issues and discussions — the fastest way to reach me.
+              </p>
+              <a
+                href="https://github.com/FrancKINANI"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="btn btn-primary"
+              >
+                <Icon name="github" size={16} />
+                Open GitHub profile
+                <Icon name="arrow-up-right" size={14} />
+              </a>
+              <p className="meta" style={{ marginTop: '1rem' }}>
+                No email address or other private channel is listed publicly yet.
+              </p>
+            </div>
+          </div>
+        </section>
+      </div>
+    </main>
+  );
 }

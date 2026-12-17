@@ -1165,6 +1165,7 @@ BLOG_VARIANTS = {
     "paranoid-mode-what-a-gateway-can-hide": ("field note · paranoid mode", m_paranoid, "cyan", "what it cannot hide"),
     "oxo-inflation-morocco": ("field note · oxo", m_oxo, "green", "prices · inflation · morocco"),
     "industrial-anomaly-detection-mvtec": ("field note · anomaly detection", m_anomaly, "rose", "normal-only · sealed test"),
+    "subtext-sourced-art-context-engine": ("field note · subtext", m_subtext, "violet", "sourced · dated · conflict-aware"),
 }
 
 

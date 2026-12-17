@@ -17,6 +17,7 @@ export interface BlogPost extends BaseContent {
   content: string;
   excerpt?: string;
   category: string;
+  project?: string; // related project slug
   seo?: {
     metaTitle?: string;
     metaDescription?: string;
@@ -31,6 +32,18 @@ export interface ProjectDecision {
   tradeOff: string;
 }
 
+/**
+ * Honest build states:
+ * - planned: intent, specification or design only — nothing executable yet
+ * - building: under active development
+ * - prototype: working prototype, not production
+ * - completed: finished project, course or artefact
+ * - study: reference reading of someone else's project (not authorship)
+ */
+export type ProjectStatus = 'planned' | 'building' | 'prototype' | 'completed' | 'study';
+
+export type ProjectFocus = 'models' | 'systems' | 'deployment';
+
 export interface Project extends BaseContent {
   tech: string[];
   github?: string;
@@ -38,8 +51,11 @@ export interface Project extends BaseContent {
   live?: string;
   demo?: string;
   impact: string;
-  status: 'completed' | 'in-progress' | 'planned';
+  status: ProjectStatus;
   category: string;
+  focus?: ProjectFocus;
+  signature?: boolean; // flagship case study
+  blog?: string; // linked field note slug
   screenshots?: string[];
   diagram?: string; // path to a standalone interactive diagram HTML (public/diagrams/)
   features?: string[];
@@ -48,8 +64,6 @@ export interface Project extends BaseContent {
 
   // ── Engineering evidence (case studies) ─────────────────────────────
   // All optional; detail page renders sections only when present.
-  focus?: 'models' | 'systems' | 'deployment'; // trajectory pillar for grouping
-  signature?: boolean; // flagship case study
   problem?: string; // why this system exists
   system?: string; // architecture overview (complements the diagram)
   constraints?: string[]; // what makes the problem interesting

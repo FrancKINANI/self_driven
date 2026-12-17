@@ -1,55 +1,74 @@
 import Link from 'next/link';
 import { getAllBlogPosts } from '@/lib/content-loader';
-import ContentCard from '@/components/ui/ContentCard';
-import Reveal from '@/components/ui/Reveal';
+import { shortenText } from '@/lib/projects';
+import Icon from '@/components/ui/Icon';
+
+function formatDate(value: string): string {
+  const date = new Date(`${value}T00:00:00Z`);
+  if (Number.isNaN(date.getTime())) return value;
+  return date.toLocaleDateString('en-US', {
+    year: 'numeric',
+    month: 'short',
+    day: 'numeric',
+    timeZone: 'UTC',
+  });
+}
 
 export default async function BlogPreview() {
-  const articles = await getAllBlogPosts();
-  const latest = articles.slice(0, 3);
+  const posts = await getAllBlogPosts();
+  const recent = posts.slice(0, 3);
 
   return (
-    <section className="relative py-24 px-6">
-      <div className="container mx-auto">
-        <Reveal>
-          <div className="text-center mb-16">
-            <p className="mb-3 font-maple text-sm font-semibold uppercase tracking-[0.3em] text-orange-400">
-              field notes
+    <section className="section">
+      <div className="site-container">
+        <div className="section-head">
+          <div className="section-head-copy">
+            <p className="eyebrow" style={{ marginBottom: '0.5rem' }}>
+              Recent notes
             </p>
-            <h2 className="text-4xl md:text-5xl font-extrabold tracking-tight">
-              Stories from
-              <span className="text-gradient block">the build.</span>
-            </h2>
-            <p className="text-xl text-gray-400 max-w-2xl mx-auto mt-6">
-              Written after the fact, from the commit history — the failures included.
+            <h2 className="section-title">Written after the build.</h2>
+            <p className="lede" style={{ marginTop: '0.75rem', fontSize: '1.02rem' }}>
+              Field notes on what was measured, what failed, and what the protocol does not prove.
             </p>
           </div>
-        </Reveal>
+          <Link href="/blog" className="text-link">
+            All notes
+            <Icon name="arrow-right" size={14} />
+          </Link>
+        </div>
 
-        {latest.length > 0 ? (
-          <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
-            {latest.map((article, index) => (
-              <Reveal key={article.id} delay={index * 100}>
-                <ContentCard content={article} type="blog" />
-              </Reveal>
-            ))}
+        {recent.length > 0 ? (
+          <div className="note-grid">
+            {recent.map((post) => {
+              const slug = post.slug || post.id;
+              return (
+                <article key={post.id} className="note-card">
+                  <div className="feature-meta">
+                    <span className="meta">{post.category}</span>
+                    <span className="meta">
+                      <span className="meta-sep">·</span>
+                      {formatDate(post.date)}
+                    </span>
+                  </div>
+                  <h3 className="note-card-title">
+                    <Link href={`/blog/${slug}`}>{post.title}</Link>
+                  </h3>
+                  <p className="note-card-excerpt">
+                    {shortenText(post.description || post.excerpt || '', 150)}
+                  </p>
+                  <div className="feature-links">
+                    <Link href={`/blog/${slug}`} className="text-link">
+                      Read note
+                      <Icon name="arrow-right" size={14} />
+                    </Link>
+                  </div>
+                </article>
+              );
+            })}
           </div>
         ) : (
-          <div className="text-center py-16">
-            <p className="text-gray-400 text-lg">No articles published yet.</p>
-          </div>
+          <p className="empty-state">No notes published yet.</p>
         )}
-
-        <Reveal delay={120}>
-          <div className="text-center mt-14">
-            <Link
-              href="/blog"
-              className="group inline-flex items-center gap-2 rounded-xl border border-white/15 bg-white/[0.03] px-8 py-4 font-semibold text-white backdrop-blur-md transition-all duration-300 hover:border-orange-400/60 hover:bg-white/[0.06] hover:-translate-y-0.5"
-            >
-              Read all field notes
-              <i className="ri-arrow-right-line transition-transform duration-300 group-hover:translate-x-1"></i>
-            </Link>
-          </div>
-        </Reveal>
       </div>
     </section>
   );

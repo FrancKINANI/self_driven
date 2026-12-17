@@ -1,6 +1,7 @@
 {
   "id": "Mome",
   "slug": "Mome",
+  "blog": "mome-ros-mobile-robot-simulation",
   "title": "Mome — Mobile Robot Simulation",
   "description": "A mobile robot simulation in ROS1 Noetic, Gazebo, and RViz covering mapping, localization, and autonomous navigation of a four-wheel robot through a simulated environment.",
   "date": "2024-07-17",

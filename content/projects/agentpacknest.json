@@ -1,6 +1,7 @@
 {
   "id": "agentpacknest",
   "slug": "agentpacknest",
+  "blog": "agentpacknest-portable-agent-environments",
   "title": "agentpacknest — Reproducible Agent Environments",
   "description": "Portable, reproducible environments for AI coding agents. Captures an agent's config, skills, memory, and encrypted secrets into a self-contained, versioned bundle that runs anywhere.",
   "date": "2026-09-02",
@@ -20,7 +21,7 @@
   ],
   "github": "https://github.com/FrancKINANI/agentpacknest",
   "impact": "One command reproduces a full coding-agent environment on a new machine, with secure secret handling",
-  "status": "in-progress",
+  "status": "building",
   "category": "AI Systems",
   "focus": "systems",
   "featured": true,

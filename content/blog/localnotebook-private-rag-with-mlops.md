@@ -5,6 +5,7 @@ tags: ["RAG", "LLM", "Local AI", "MLOps", "Privacy", "NLP"]
 category: "Technical"
 featured: false
 published: true
+project: "notebooklm-local"
 description: "Building a local, privacy-first NotebookLM alternative — and why treating it like an MLOps project, not a demo, made the difference."
 image: "/covers/localnotebook-private-rag-with-mlops.png"
 readTime: "7 min read"

@@ -1,50 +1,46 @@
 import type { Metadata } from 'next';
-import ContentCard from '@/components/ui/ContentCard';
-import Reveal from '@/components/ui/Reveal';
-import { getAllProjects } from '@/lib/content-loader';
+import Link from 'next/link';
+import Icon from '@/components/ui/Icon';
+import { assetSrc } from '@/lib/base-path';
 
 export const metadata: Metadata = {
-  title: "Future Projects",
-  description: "The roadmap ahead: production agent systems, privacy infrastructure, persistent local agents, evaluation and inference cost optimization — each scoped as an engineering problem.",
+  title: 'Roadmap',
+  description: 'The roadmap now lives on the Projects page, under Planned — ideas that are not built yet.',
+  robots: { index: false, follow: true },
 };
 
-export default async function FutureProjectsPage() {
-  // Load planned (roadmap) projects only
-  const projects = await getAllProjects();
-  const plannedProjects = projects.filter((project) => project.status === 'planned');
-
+// The roadmap was folded into /projects/#roadmap. This route stays as a
+// static landing page so old links do not 404 in the static export.
+export default function FutureProjectsPage() {
   return (
-    <div className="min-h-screen px-6 pb-16 pt-28">
-      <div className="container mx-auto">
-        <div className="text-center mb-14">
-          <p className="fade-in-up mb-3 font-maple text-sm font-semibold uppercase tracking-[0.3em] text-orange-400">
-            on the roadmap
+    <main id="main" className="page-shell">
+      <div className="site-container">
+        <div className="not-found">
+          <p className="eyebrow">Moved</p>
+          <h1 className="page-title">The roadmap now lives with the projects.</h1>
+          <p className="lede">
+            Planned ideas are kept separate from built work on the Projects page, under Roadmap.
           </p>
-          <h1 className="fade-in-up text-4xl md:text-6xl font-extrabold tracking-tight mb-6" style={{ animationDelay: '80ms' }}>
-            Ideas I'm
-            <span className="text-gradient block">shaping into reality.</span>
-          </h1>
-          <p className="fade-in-up text-xl text-gray-400 max-w-3xl mx-auto" style={{ animationDelay: '160ms' }}>
-            The next chapter of the same trajectory — production agent systems, privacy
-            infrastructure, persistent local agents, honest evaluation and inference cost
-            engineering. Each one states the problem before the hype.
-          </p>
-        </div>
-
-        <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
-          {plannedProjects.map((project, index) => (
-            <Reveal key={project.id} delay={(index % 3) * 90}>
-              <ContentCard content={project} type="project" className="border-dashed" />
-            </Reveal>
-          ))}
-        </div>
-
-        {plannedProjects.length === 0 && (
-          <div className="text-center py-16">
-            <p className="text-gray-400 text-lg">No future projects on the roadmap yet.</p>
+          <p className="meta">If you are not redirected, use the link below.</p>
+          <noscript>
+            <meta httpEquiv="refresh" content={`0; url=${assetSrc('/projects/#roadmap')}`} />
+          </noscript>
+          <div className="hero-links">
+            <Link href="/projects/#roadmap" className="btn btn-primary">
+              Open the roadmap
+              <Icon name="arrow-right" size={15} />
+            </Link>
+            <Link href="/projects" className="btn btn-secondary">
+              All projects
+            </Link>
           </div>
-        )}
+          <script
+            dangerouslySetInnerHTML={{
+              __html: `window.location.replace(${JSON.stringify(`${assetSrc('/projects/')}#roadmap`)});`,
+            }}
+          />
+        </div>
       </div>
-    </div>
+    </main>
   );
 }

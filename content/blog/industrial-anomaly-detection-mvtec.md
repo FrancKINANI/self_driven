@@ -5,6 +5,7 @@ tags: ["Computer Vision", "Anomaly Detection", "Evaluation", "MVTec AD", "PyTorc
 category: "Computer Vision"
 featured: false
 published: true
+project: "industrial-anomaly-detection"
 description: "A normal-only detector on MVTec AD bottle reached AUROC 1.000 on the sealed test set. The more useful result was everything the number hides: a shared false alarm, a protocol slip and a localisation map that is not a segmentation."
 image: "/covers/industrial-anomaly-detection-mvtec.png"
 readTime: "7 min read"

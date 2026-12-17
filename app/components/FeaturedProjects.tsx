@@ -1,59 +1,42 @@
 import Link from 'next/link';
 import { getAllProjects } from '@/lib/content-loader';
-import ContentCard from '@/components/ui/ContentCard';
-import Reveal from '@/components/ui/Reveal';
+import { HOME_PROJECT_SLUGS, pickBySlugs } from '@/lib/projects';
+import ProjectFeatureCard from '@/components/ui/ProjectFeatureCard';
+import Icon from '@/components/ui/Icon';
 
 export default async function FeaturedProjects() {
   const allProjects = await getAllProjects();
-  const featured = allProjects
-    .filter((project) => project.featured && project.status !== 'planned')
-    .slice(0, 3);
+  const selected = pickBySlugs(allProjects, HOME_PROJECT_SLUGS).slice(0, 3);
 
   return (
-    <section id="featured" className="relative scroll-mt-24 bg-white/[0.02] border-y border-white/5 py-24 px-6">
-      <div className="container mx-auto">
-        <Reveal>
-          <div className="text-center mb-16">
-            <p className="mb-3 font-maple text-sm font-semibold uppercase tracking-[0.3em] text-orange-400">
-              what I've shipped
+    <section id="work" className="section">
+      <div className="site-container">
+        <div className="section-head">
+          <div className="section-head-copy">
+            <p className="eyebrow" style={{ marginBottom: '0.5rem' }}>
+              Selected work
             </p>
-            <h2 className="text-4xl md:text-5xl font-extrabold tracking-tight">
-              Real projects,
-              <span className="text-gradient block">real commit history.</span>
-            </h2>
-            <p className="text-xl text-gray-400 max-w-2xl mx-auto mt-6">
-              Where a repository is public, open it and read the code. Where it stays private, the
-              case study carries the evidence: problem, constraints, decisions, evaluation. No mockups,
-              no placeholders.
+            <h2 className="section-title">Three projects, three layers of the stack.</h2>
+            <p className="lede" style={{ marginTop: '0.75rem', fontSize: '1.02rem' }}>
+              A retrieval system, a sourced knowledge engine, and an edge computer-vision pipeline.
+              States and numbers below come from each case study — not from a pitch deck.
             </p>
           </div>
-        </Reveal>
+          <Link href="/projects" className="text-link">
+            All projects &amp; roadmap
+            <Icon name="arrow-right" size={14} />
+          </Link>
+        </div>
 
-        {featured.length > 0 ? (
-          <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
-            {featured.map((project, index) => (
-              <Reveal key={project.id} delay={index * 100}>
-                <ContentCard content={project} type="project" featured={true} />
-              </Reveal>
+        {selected.length > 0 ? (
+          <div className="feature-grid">
+            {selected.map((project) => (
+              <ProjectFeatureCard key={project.id} project={project} />
             ))}
           </div>
         ) : (
-          <div className="text-center py-16">
-            <p className="text-gray-400 text-lg">Featured projects coming soon.</p>
-          </div>
+          <p className="empty-state">Selected projects are being updated.</p>
         )}
-
-        <Reveal delay={120}>
-          <div className="text-center mt-14">
-            <Link
-              href="/projects"
-              className="group btn-glow inline-flex items-center gap-2 rounded-xl bg-orange-500 px-8 py-4 font-semibold text-white transition-all duration-300 hover:bg-orange-600 hover:-translate-y-0.5"
-            >
-              View all projects
-              <i className="ri-arrow-right-line transition-transform duration-300 group-hover:translate-x-1"></i>
-            </Link>
-          </div>
-        </Reveal>
       </div>
     </section>
   );

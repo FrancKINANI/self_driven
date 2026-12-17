@@ -10,10 +10,11 @@ import { SITE_URL } from "@/lib/site";
 
 export const metadata: Metadata = {
   title: {
-    default: "Julius · SelfDriven — AI, Edge & Robotics",
+    default: "Julius · SelfDriven — AI Systems Under Constraints",
     template: "%s · Julius · SelfDriven",
   },
-  description: "Building intelligent systems from models to production. Julius · SelfDriven is an AI systems engineer shipping local AI, edge computer vision, agent systems, and reproducible agent tooling — with real commit history.",
+  description:
+    "Julius is a machine learning and AI engineering student building and evaluating systems around models — local RAG, sourced knowledge engines, edge computer vision, and agent infrastructure. Case studies with measured evidence and honest limits.",
   // Origin only: Next appends the configured basePath (/self_driven) to
   // file-based metadata URLs (opengraph-image.png etc.), so including the
   // path here would double it.
@@ -35,6 +36,9 @@ export default function RootLayout({
   return (
     <html lang="en" suppressHydrationWarning={true}>
       <body className="font-body antialiased">
+        <a href="#main" className="skip-link">
+          Skip to content
+        </a>
         <Header />
         {children}
         <Footer />

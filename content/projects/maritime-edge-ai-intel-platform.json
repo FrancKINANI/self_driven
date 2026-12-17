@@ -1,6 +1,7 @@
 {
   "id": "maritime-edge-ai-intel-platform",
   "slug": "maritime-edge-ai-intel-platform",
+  "blog": "maritime-edge-ai-vessel-detection",
   "title": "Maritime Edge AI Intelligence Platform",
   "description": "A high-performance microservice-based edge platform that ingests, preprocesses, and detects marine vessels on real Sentinel-1 SAR satellite imagery with an INT8-quantized YOLOv8 detector.",
   "date": "2026-06-26",
@@ -25,7 +26,7 @@
   ],
   "github": "https://github.com/FrancKINANI/ksf-space-foundation-maritime-edge-ai-intel-platform",
   "impact": "Operational vessel detection from real Copernicus Sentinel-1 radar scenes on constrained edge hardware",
-  "status": "in-progress",
+  "status": "building",
   "category": "Edge AI",
   "focus": "deployment",
   "featured": true,

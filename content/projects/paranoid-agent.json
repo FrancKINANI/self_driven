@@ -1,6 +1,7 @@
 {
   "id": "paranoid-agent",
   "slug": "paranoid-agent",
+  "blog": "paranoid-mode-what-a-gateway-can-hide",
   "title": "paranoid-agent — Raising the Cost of Linking a Request to a Person",
   "description": "A planned drop-in gateway between an agent and a remote model provider: a separate Tor circuit per conversation, prompts rewritten by a local model before they leave the machine, cover traffic, and payment unlinked from identity. Documentation-first — the threat model is the product right now.",
   "date": "2026-10-17",

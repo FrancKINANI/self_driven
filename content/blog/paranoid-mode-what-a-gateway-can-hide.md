@@ -5,6 +5,7 @@ tags: ["Privacy", "Tor", "Threat Modeling", "AI Agents", "zkAPI", "Security"]
 category: "Security"
 featured: false
 published: true
+project: "paranoid-agent"
 description: "A drop-in gateway between an agent and a remote model provider can raise the cost of linking a request to a person — but only if it is honest about which layer it is protecting and which claims it cannot support."
 image: "/covers/paranoid-mode-what-a-gateway-can-hide.png"
 readTime: "9 min read"

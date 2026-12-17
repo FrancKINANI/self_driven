@@ -1,24 +1,21 @@
 import type { Metadata } from 'next';
 import Hero from './components/Hero';
-import Marquee from './components/Marquee';
 import FeaturedProjects from './components/FeaturedProjects';
 import BlogPreview from './components/BlogPreview';
 import Contact from './components/Contact';
 
 export const metadata: Metadata = {
-  description: "Building intelligent systems from models to production. Engineering evidence across local AI, edge computer vision, agent systems, and reproducible agent tooling — real projects, real commit history.",
+  description:
+    "Julius is a machine learning and AI engineering student building and evaluating systems around models — local RAG, sourced knowledge engines, edge computer vision, and agent infrastructure.",
 };
 
 export default function Home() {
   return (
-    <div className="min-h-screen text-white">
-      <main>
-        <Hero />
-        <Marquee />
-        <FeaturedProjects />
-        <BlogPreview />
-        <Contact />
-      </main>
-    </div>
+    <main id="main" className="page-shell">
+      <Hero />
+      <FeaturedProjects />
+      <BlogPreview />
+      <Contact />
+    </main>
   );
 }

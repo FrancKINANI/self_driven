@@ -24,7 +24,7 @@
   "github": "https://github.com/FrancKINANI/personal-agent-architecture",
   "repoPrivate": true,
   "impact": "Documentation-first governance plus a deterministic kernel: the executable part covers only what the specification fixes, and everything else is refused",
-  "status": "in-progress",
+  "status": "building",
   "category": "AI Systems",
   "focus": "systems",
   "featured": true,

@@ -5,6 +5,7 @@ tags: ["React", "TypeScript", "Education", "Inflation", "Morocco", "Product"]
 category: "Product"
 featured: false
 published: true
+project: "oxo"
 description: "A French-language pilot that turns the consumer price index into a personal basket you can change, with official HCP figures, visible assumptions and a tutor that refuses what it cannot answer."
 image: "/covers/oxo-inflation-morocco.png"
 readTime: "8 min read"

@@ -30,7 +30,7 @@
   ],
   "github": "https://github.com/FrancKINANI/NYC-Urban-Mobility-Demand-Operational-Intelligence-Platform",
   "impact": "A design contract grounded in measured data rather than assumptions: all 48 monthly files (167 858 646 rows, 2.77 GB compressed) were verified, 3 schema variants and real quality anomalies were found, and the architecture, ADRs, Spec Kit specification, open-decision register and Docker plan are frozen before implementation begins.",
-  "status": "in-progress",
+  "status": "planned",
   "category": "Data Engineering",
   "focus": "systems",
   "featured": false,

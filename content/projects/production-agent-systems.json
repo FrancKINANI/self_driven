@@ -4,9 +4,19 @@
   "title": "Production Agent Systems",
   "description": "An agentic system built to be observable, controllable, and resilient to failure — typed tool contracts, retries and fallbacks, budget limits, tracing, and evals designed in from day one.",
   "date": "2026-09-05",
-  "tags": ["AI Agents", "Orchestration", "Observability", "Evaluation", "Reliability"],
-  "tech": ["Python", "TypeScript", "Tracing", "Evals"],
-  "github": "",
+  "tags": [
+    "AI Agents",
+    "Orchestration",
+    "Observability",
+    "Evaluation",
+    "Reliability"
+  ],
+  "tech": [
+    "Python",
+    "TypeScript",
+    "Tracing",
+    "Evals"
+  ],
   "impact": "An agent system you can trust in production because its failures are designed for, traced, and measured",
   "status": "planned",
   "category": "AI Systems",

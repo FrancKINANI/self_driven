@@ -52,8 +52,9 @@ python3 -m http.server -d out 8899
 Key ideas
 - **File-based CMS**: posts in `content/blog/*.md`, projects in `content/projects/*.json`. Filename (minus extension) becomes the slug.
 - **Static export**: everything is read at build time by `lib/content-loader.ts`. No server, middleware, or API layer.
-- **Design**: dark + orange "terminal" identity. Maple Mono for headings/labels (self-hosted via `@fontsource/maple-mono`), system sans for long-form copy.
-- **Cover art**: every project and blog post uses a generated, on-brand cover in `public/covers/` (1200×800 PNG, blueprint style). Regenerate with `scripts/generate-covers.py`.
+- **Design**: light editorial identity — warm paper, graphite copy, a restrained terracotta accent. Sans-serif for titles and body; Maple Mono (self-hosted via `@fontsource/maple-mono`) only for metadata, dates and technical labels.
+- **Cover art**: every project and blog post uses a generated cover in `public/covers/` (1200×800 PNG), labelled as concept art on detail pages. Regenerate with `scripts/generate-covers.py`.
+- **Content validation**: published projects and notes are validated at build time in `lib/content-loader.ts`; a malformed entry fails the build with the file and field to fix.
 
 Core stack
 - Next.js 16 (App Router, Turbopack, static export) + React 19
@@ -67,11 +68,12 @@ Core stack
 
 | Route | Content |
 |---|---|
-| `/` | Home: hero, marquee, featured projects, latest posts, contact CTA |
-| `/projects` | Shipped & in-progress projects (from `content/projects/`, `status !== "planned"`) |
-| `/future-projects` | Roadmap concepts (`status: "planned"`) |
-| `/blog` | Blog posts (from `content/blog/`) with category filter |
-| `/about`, `/contact` | Identity + GitHub link |
+| `/` | Home: introduction, three selected projects, recent notes, short about + contact |
+| `/projects` | Selected work, searchable archive (`building`/`prototype`/`completed`), roadmap (`planned`) and reference studies (`study`) |
+| `/future-projects` | Legacy redirect to `/projects/#roadmap` |
+| `/blog` | Notes (from `content/blog/`) with category filter |
+| `/research` | Lab notes and sources behind the projects and notes |
+| `/about`, `/contact` | Background, selected projects and GitHub contact |
 
 ---
 
@@ -80,7 +82,7 @@ Core stack
 Full details (front matter, JSON schema, best practices) in **CONTENT_GUIDE.md**. The short version:
 
 - **Blog**: `content/blog/my-post.md` → `/blog/my-post`. Front matter needs `title`, `date`; `image: "/covers/my-post.png"` for a cover.
-- **Projects**: `content/projects/cool-project.json` → `/projects/cool-project`. Set `"status": "planned"` to show it on `/future-projects` instead of `/projects`.
+- **Projects**: `content/projects/cool-project.json` → `/projects/cool-project`. `status` is one of `planned`, `building`, `prototype`, `completed` or `study`; planned ideas appear in the roadmap, reference studies in their own section, and the rest in the archive.
 - `published: false` hides any item.
 - Templates: `content/blog/_template-blog-post.md`, `content/projects/_template-project.json`.
 

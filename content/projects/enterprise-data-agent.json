@@ -30,7 +30,7 @@
   ],
   "github": "https://github.com/FrancKINANI/data-analyst-agent",
   "impact": "An analytical answer can be checked end to end: the semantic definition, the effective filters, the SQL that ran, the limits and the reconciliation are part of the response, and the model can only choose from capabilities written and tested in the repository — it cannot execute SQL of its own making.",
-  "status": "in-progress",
+  "status": "prototype",
   "category": "AI Systems",
   "focus": "systems",
   "featured": false,

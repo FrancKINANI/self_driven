@@ -4,9 +4,20 @@
   "title": "Inference & Cost Optimization",
   "description": "Optimizing an AI system for quality, latency, and cost at the same time: model routing, small vs large models, caching, quantization, and cost per task as a first-class metric.",
   "date": "2026-09-05",
-  "tags": ["Inference", "Optimization", "Quantization", "Caching", "Edge AI"],
-  "tech": ["Python", "ONNX", "llama.cpp", "Redis", "Docker"],
-  "github": "",
+  "tags": [
+    "Inference",
+    "Optimization",
+    "Quantization",
+    "Caching",
+    "Edge AI"
+  ],
+  "tech": [
+    "Python",
+    "ONNX",
+    "llama.cpp",
+    "Redis",
+    "Docker"
+  ],
   "impact": "A framework for treating inference like any engineering resource: measured, budgeted, and optimized against real trade-offs",
   "status": "planned",
   "category": "AI Systems",

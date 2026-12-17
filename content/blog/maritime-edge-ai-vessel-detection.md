@@ -5,6 +5,7 @@ tags: ["Edge AI", "Computer Vision", "SAR", "Satellite", "YOLOv8", "Remote Sensi
 category: "Technical"
 featured: true
 published: true
+project: "maritime-edge-ai-intel-platform"
 description: "How maritime-edge-ai-intel-platform ingests real Sentinel-1 SAR scenes and detects vessels with an INT8-quantized YOLOv8 detector on constrained edge hardware."
 image: "/covers/maritime-edge-ai-vessel-detection.png"
 readTime: "8 min read"

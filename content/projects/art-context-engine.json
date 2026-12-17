@@ -1,6 +1,7 @@
 {
   "id": "art-context-engine",
   "slug": "art-context-engine",
+  "blog": "subtext-sourced-art-context-engine",
   "title": "Subtext (art-context-engine) — A Sourced Context Engine for Works of Art",
   "description": "A FastAPI + SQLite research engine that answers a question about a work of art with a sourced document rather than a summary: dated documents, verified claim spans, disagreements kept visible, explicit gaps, rights-gated text and honest refusals — with an optional LLM whose prose must pass a span gate before it is shown.",
   "date": "2026-12-02",
@@ -28,7 +29,7 @@
   ],
   "github": "https://github.com/FrancKINANI/art-context-engine",
   "impact": "A complete evidence-first product loop — retrieval, temporal anchoring, claim verification, conflict detection, rights gating, deterministic assembly, span-gated LLM writing, evidence re-verification and reader contributions — with 100% citation coverage, 0 hallucinations, 100% temporal fidelity, 0 rights violations and 96% evidence recall on the 12-question golden set.",
-  "status": "in-progress",
+  "status": "prototype",
   "category": "AI Systems",
   "focus": "systems",
   "featured": false,

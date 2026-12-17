@@ -1,91 +1,93 @@
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
-import { getAllProjects, getProject } from '@/lib/content-loader';
+import { getAllProjects, getBlogPost, getProject } from '@/lib/content-loader';
 import { assetSrc } from '@/lib/base-path';
-import { absoluteUrl } from '@/lib/site';
+import { projectJsonLd } from '@/lib/structured-data';
+import { getProjectStatus, shortenText, stripInlineMarkdown } from '@/lib/projects';
 import type { Project } from '@/lib/types';
 import SafeImage from '@/components/ui/SafeImage';
-import ContentCard from '@/components/ui/ContentCard';
+import StatusBadge from '@/components/ui/StatusBadge';
+import Icon from '@/components/ui/Icon';
 
 interface ProjectDetailProps {
   slug: string;
 }
 
-const STATUS_STYLES: Record<string, { dot: string; text: string; label: string }> = {
-  completed: { dot: 'bg-emerald-400', text: 'text-emerald-400', label: 'shipped' },
-  'in-progress': { dot: 'bg-amber-400', text: 'text-amber-400', label: 'building' },
-  planned: { dot: 'bg-sky-400', text: 'text-sky-400', label: 'planned' },
-};
-
-function SectionHeading({ children }: { children: React.ReactNode }) {
-  return (
-    <h2 className="text-2xl font-bold text-orange-400 mb-4 flex items-center gap-2">
-      <span className="font-maple text-base text-orange-400/50">{'//'}</span>
-      {children}
-    </h2>
-  );
+function formatDate(value: string): string {
+  const date = new Date(`${value}T00:00:00Z`);
+  if (Number.isNaN(date.getTime())) return value;
+  return date.toLocaleDateString('en-US', {
+    year: 'numeric',
+    month: 'long',
+    day: 'numeric',
+    timeZone: 'UTC',
+  });
 }
 
-function ProjectJsonLd({ project }: { project: Project }) {
-  const slug = project.slug || project.id;
-  const jsonLd = {
-    '@context': 'https://schema.org',
-    '@type': 'SoftwareApplication',
-    name: project.title,
-    description: project.description,
-    applicationCategory: 'DeveloperApplication',
-    operatingSystem: 'Cross-platform',
-    offers: {
-      '@type': 'Offer',
-      price: '0',
-      priceCurrency: 'USD',
-      availability: 'https://schema.org/InStock',
-    },
-    author: {
-      '@type': 'Person',
-      name: 'Julius',
-      url: 'https://franckinani.github.io/self_driven/',
-    },
-    datePublished: project.date,
-    dateModified: project.date,
-    keywords: (project.tags || []).join(', '),
-    url: absoluteUrl(`/projects/${slug}/`),
-    ...(project.github ? { codeRepository: project.github } : {}),
-    ...(project.image ? { image: absoluteUrl(project.image) } : {}),
-    ...(project.features?.length ? { featureList: project.features } : {}),
-  };
-
+function JsonLd({ project }: { project: Project }) {
   return (
     <script
       type="application/ld+json"
-      dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
+      dangerouslySetInnerHTML={{ __html: JSON.stringify(projectJsonLd(project)) }}
     />
   );
 }
 
-/**
- * Rank other projects by how many tags + technologies they share with this one.
- * Pure build-time computation over the already-loaded project list.
- */
+/** Rank other projects by shared tags/tech. Build-time only. */
 function relatedProjects(current: Project, all: Project[], limit = 3): Project[] {
   const currentSlug = current.slug || current.id;
   const mine = new Set([...(current.tags || []), ...(current.tech || [])]);
 
   return all
-    .filter((p) => (p.slug || p.id) !== currentSlug)
+    .filter((p) => (p.slug || p.id) !== currentSlug && p.status !== 'planned')
     .map((p) => {
       const theirs = [...(p.tags || []), ...(p.tech || [])];
       const shared = theirs.filter((term) => mine.has(term)).length;
       return { project: p, shared };
     })
     .filter((entry) => entry.shared > 0)
-    .sort((a, b) => b.shared - a.shared || new Date(b.project.date).getTime() - new Date(a.project.date).getTime())
+    .sort(
+      (a, b) =>
+        b.shared - a.shared ||
+        new Date(b.project.date).getTime() - new Date(a.project.date).getTime()
+    )
     .slice(0, limit)
     .map((entry) => entry.project);
 }
 
+function DetailSection({
+  id,
+  title,
+  children,
+}: {
+  id: string;
+  title: string;
+  children: React.ReactNode;
+}) {
+  return (
+    <section id={id} className="detail-section" aria-labelledby={`${id}-title`}>
+      <h2 id={`${id}-title`}>{title}</h2>
+      {children}
+    </section>
+  );
+}
+
+function PlainList({ items }: { items: string[] }) {
+  return (
+    <ul className="plain-list">
+      {items.map((item, index) => (
+        <li key={index}>
+          <span className="marker" aria-hidden="true">
+            —
+          </span>
+          <span>{item}</span>
+        </li>
+      ))}
+    </ul>
+  );
+}
+
 export default async function ProjectDetail({ slug }: ProjectDetailProps) {
-  // Load the project from JSON file (server-side at build time)
   const [project, allProjects] = await Promise.all([getProject(slug), getAllProjects()]);
 
   if (!project) {
@@ -93,389 +95,355 @@ export default async function ProjectDetail({ slug }: ProjectDetailProps) {
   }
 
   const related = relatedProjects(project, allProjects);
+  const linkedPost = project.blog ? await getBlogPost(project.blog) : null;
+  const status = getProjectStatus(project);
+  const isPlanned = project.status === 'planned';
+  const isStudy = project.status === 'study';
 
-  const formatDate = (dateString: string) => {
-    try {
-      return new Date(dateString).toLocaleDateString('en-US', {
-        year: 'numeric',
-        month: 'long',
-        day: 'numeric'
-      });
-    } catch {
-      return dateString;
-    }
-  };
-
-  const status = project.status ? STATUS_STYLES[project.status] : null;
+  const evidence = project.evaluation?.length
+    ? project.evaluation.slice(0, 3)
+    : [project.impact].filter(Boolean);
+  const evidenceLabel = project.evaluation?.length ? 'Evidence' : 'Outcome';
+  const built = project.description;
+  const problem = project.problem || project.description;
 
   return (
     <>
-      <ProjectJsonLd project={project} />
-      <div className="min-h-screen px-6 pt-28 pb-16">
-        <div className="container mx-auto max-w-4xl">
-          {/* Back Navigation */}
-          <div className="mb-8">
-            <Link
-              href="/projects"
-              className="inline-flex items-center text-orange-400 hover:text-orange-300 transition-colors cursor-pointer mb-6"
-            >
-              <svg className="w-4 h-4 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M15 19l-7-7 7-7" />
-              </svg>
-              Back to Projects
-            </Link>
-          </div>
+      <JsonLd project={project} />
+      <main id="main" className="page-shell">
+        <div className="site-container">
+          <Link href="/projects" className="back-link" style={{ marginBottom: '1.75rem' }}>
+            <Icon name="arrow-left" size={14} />
+            Projects
+          </Link>
 
           <article>
-            {/* Hero Image */}
-            {project.image && (
-              <div className="h-64 md:h-80 overflow-hidden rounded-2xl mb-8 relative">
-                <SafeImage
-                  src={project.image}
-                  alt={project.title}
-                  className="object-cover object-top"
-                  sizes="(max-width: 768px) 100vw, (max-width: 1200px) 80vw, 1200px"
-                />
-              </div>
-            )}
-
-            {/* Header */}
-            <header className="mb-8">
-              <div className="flex flex-wrap items-center gap-4 mb-4 text-sm text-gray-400">
-                <span className="px-3 py-1 bg-orange-500/20 text-orange-400 rounded-full">
-                  {project.category}
+            <header className="case-header">
+              <div className="case-meta" style={{ marginTop: 0 }}>
+                <StatusBadge project={project} />
+                <span className="meta">{project.category}</span>
+                <span className="meta">
+                  <span className="meta-sep">·</span>
+                  {formatDate(project.date)}
                 </span>
-                <span>{formatDate(project.date)}</span>
-                {status && (
-                  <span className={`flex items-center gap-1.5 rounded-full border border-white/10 bg-white/[0.03] px-3 py-1 font-maple text-[10px] uppercase tracking-widest ${status.text}`}>
-                    <span className={`h-1.5 w-1.5 rounded-full ${status.dot}`} />
-                    {status.label}
-                  </span>
-                )}
-                {project.signature && (
-                  <span className="flex items-center gap-1.5 rounded-full border border-orange-400/30 bg-orange-500/10 px-3 py-1 font-maple text-[10px] uppercase tracking-widest text-orange-300">
-                    ★ case study
-                  </span>
-                )}
                 {project.repoPrivate && (
-                  <span
-                    className="flex items-center gap-1.5 rounded-full border border-white/10 bg-white/[0.03] px-3 py-1 font-maple text-[10px] uppercase tracking-widest text-gray-400"
-                    title="The repository exists but is not publicly readable"
-                  >
-                    <i className="ri-lock-line"></i>
-                    private repo
+                  <span className="meta inline-flex items-center gap-1">
+                    <Icon name="lock" size={12} />
+                    Private repository
                   </span>
                 )}
               </div>
-            
-              <h1 className="text-3xl md:text-5xl font-bold mb-4 leading-tight text-white">
-                {project.title}
-              </h1>
-            
-              <p className="text-xl text-gray-300 leading-relaxed mb-6">
-                {project.description}
-              </p>
 
-              {/* Impact */}
-              {project.impact && (
-                <div className="bg-orange-500/10 border border-orange-500/20 rounded-lg p-4 mb-6">
-                  <h3 className="text-orange-400 font-semibold mb-2">Impact</h3>
-                  <p className="text-gray-300">{project.impact}</p>
-                </div>
-              )}
+              <h1 className="case-title">{project.title}</h1>
+              <p className="case-lede">{project.description}</p>
+
+              <div className="case-actions" style={{ marginTop: '1.35rem' }}>
+                {project.github && !project.repoPrivate && (
+                  <a
+                    href={project.github}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="btn btn-primary"
+                  >
+                    <Icon name="github" size={16} />
+                    View source code
+                    <Icon name="arrow-up-right" size={14} />
+                  </a>
+                )}
+                {project.live && (
+                  <a
+                    href={project.live}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="btn btn-secondary"
+                  >
+                    Live deployment
+                    <Icon name="arrow-up-right" size={14} />
+                  </a>
+                )}
+                {project.demo && project.demo !== project.live && (
+                  <a
+                    href={project.demo}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="btn btn-secondary"
+                  >
+                    Demo
+                    <Icon name="arrow-up-right" size={14} />
+                  </a>
+                )}
+                {linkedPost && (
+                  <Link
+                    href={`/blog/${linkedPost.slug || linkedPost.id}`}
+                    className="btn btn-secondary"
+                  >
+                    Read the field note
+                    <Icon name="arrow-right" size={14} />
+                  </Link>
+                )}
+              </div>
             </header>
 
-            {/* Action Buttons */}
-            <div className="flex flex-wrap gap-4 mb-8">
-              {project.github && (
-                <a 
-                  href={project.github}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  aria-label={project.repoPrivate ? 'Private GitHub repository (access required)' : 'View code on GitHub'}
-                  title={project.repoPrivate ? 'Private repository — access required' : undefined}
-                  className="flex items-center px-6 py-3 bg-gray-700 hover:bg-gray-600 text-white rounded-lg transition-colors cursor-pointer"
-                >
-                  <svg className="w-5 h-5 mr-2" fill="currentColor" viewBox="0 0 20 20">
-                    <path fillRule="evenodd" d="M10 0C4.477 0 0 4.484 0 10.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.531 1.032 1.531 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0110 4.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.203 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.942.359.31.678.921.678 1.856 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0020 10.017C20 4.484 15.522 0 10 0z" clipRule="evenodd" />
-                  </svg>
-                  {project.repoPrivate ? 'Private Repository' : 'View Code'}
-                </a>
+            {/* Level 1 — at a glance */}
+            <section className="glance" aria-label="At a glance">
+              <div className="glance-block">
+                <h2 className="glance-label">Problem</h2>
+                <p className="glance-text">{problem}</p>
+              </div>
+              <div className="glance-block">
+                <h2 className="glance-label">What was built</h2>
+                <p className="glance-text">{built}</p>
+              </div>
+              <div className="glance-block">
+                <h2 className="glance-label">Real state</h2>
+                <p className="glance-text">
+                  <strong>{status.label}</strong> — {status.description}.
+                  {isPlanned && ' Nothing here is built or running yet.'}
+                  {isStudy && ' These are notes on a third-party project, not my own build.'}
+                </p>
+              </div>
+              <div className="glance-block">
+                <h2 className="glance-label">{evidenceLabel}</h2>
+                <ul className="evidence-list">
+                  {evidence.map((item, index) => (
+                    <li key={index}>
+                      <span className="evidence-mark" aria-hidden="true">
+                        ✓
+                      </span>
+                      <span>{shortenText(item, 210)}</span>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+              {project.tech?.length > 0 && (
+                <div className="glance-block glance-wide">
+                  <h2 className="glance-label">Stack</h2>
+                  <div className="tag-list">
+                    {project.tech.map((tech) => (
+                      <span key={tech} className="tag">
+                        {tech}
+                      </span>
+                    ))}
+                  </div>
+                </div>
+              )}
+            </section>
+
+            {/* Level 2 — details */}
+            <div className="case-layout">
+              {(project.system ||
+                project.diagram ||
+                (project.constraints && project.constraints.length > 0)) && (
+                <DetailSection id="architecture" title={isPlanned ? 'Intended design' : 'Architecture'}>
+                  {project.system && (
+                    <div className="detail-copy" style={{ marginBottom: project.diagram ? '0.5rem' : 0 }}>
+                      <p>{project.system}</p>
+                    </div>
+                  )}
+
+                  {project.diagram && (
+                    <div className="figure-list">
+                      <figure style={{ margin: 0 }}>
+                        <div className="diagram-frame">
+                          <iframe
+                            src={`${assetSrc(project.diagram)}?embed=1&theme=light`}
+                            title={`${project.title} — interactive architecture diagram`}
+                            loading="lazy"
+                          />
+                        </div>
+                        <figcaption className="meta" style={{ marginTop: '0.5rem' }}>
+                          Interactive architecture diagram.{' '}
+                          <a
+                            href={`${assetSrc(project.diagram)}?present=1&theme=light`}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="prose-link"
+                          >
+                            Open full-screen
+                          </a>
+                        </figcaption>
+                      </figure>
+                    </div>
+                  )}
+
+                  {project.image && (
+                    <div className="figure-list">
+                      <figure style={{ margin: 0 }}>
+                        <div className="figure-card">
+                          <SafeImage
+                            src={project.image}
+                            alt={`Conceptual cover illustration for ${project.title} — generated art, not a product screenshot`}
+                          />
+                        </div>
+                        <figcaption className="meta" style={{ marginTop: '0.5rem' }}>
+                          Cover illustration — generated concept art, not a screenshot of the system.
+                        </figcaption>
+                      </figure>
+                    </div>
+                  )}
+
+                  {project.screenshots && project.screenshots.length > 0 && (
+                    <div className="figure-list">
+                      {project.screenshots.map((screenshot, index) => (
+                        <figure key={screenshot} style={{ margin: 0 }}>
+                          <div className="figure-card">
+                            <SafeImage
+                              src={screenshot}
+                              alt={`${project.title} screenshot ${index + 1}`}
+                            />
+                          </div>
+                          <figcaption className="figure-caption">
+                            {project.title} — screenshot {index + 1}
+                          </figcaption>
+                        </figure>
+                      ))}
+                    </div>
+                  )}
+
+                  {project.constraints && project.constraints.length > 0 && (
+                    <div style={{ marginTop: '1.5rem' }}>
+                      <h3 className="subsection-title" style={{ marginBottom: '0.7rem' }}>
+                        Constraints
+                      </h3>
+                      <PlainList items={project.constraints} />
+                    </div>
+                  )}
+                </DetailSection>
               )}
 
-              {project.live && (
-                <a 
-                  href={project.live}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="flex items-center px-6 py-3 bg-blue-600 hover:bg-blue-700 text-white rounded-lg transition-colors cursor-pointer"
-                >
-                  <svg className="w-5 h-5 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14" />
-                  </svg>
-                  Live Demo
-                </a>
+              {project.decisions && project.decisions.length > 0 && (
+                <DetailSection id="decisions" title="Decisions & trade-offs">
+                  <div className="decision-list">
+                    {project.decisions.map((item, index) => (
+                      <div key={index} className="decision">
+                        <p className="decision-title">{item.decision}</p>
+                        <p className="decision-row">
+                          <span className="decision-label">Why · </span>
+                          {item.why}
+                        </p>
+                        <p className="decision-row">
+                          <span className="decision-label">Trade-off · </span>
+                          {item.tradeOff}
+                        </p>
+                      </div>
+                    ))}
+                  </div>
+                </DetailSection>
               )}
 
-              {project.demo && project.demo !== project.live && (
-                <a 
-                  href={project.demo}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="flex items-center px-6 py-3 bg-green-600 hover:bg-green-700 text-white rounded-lg transition-colors cursor-pointer"
-                >
-                  <svg className="w-5 h-5 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M14.828 14.828a4 4 0 01-5.656 0M9 10h1m4 0h1m-6 4h8m-9-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
-                  </svg>
-                  Demo
-                </a>
+              {project.features && project.features.length > 0 && (
+                <DetailSection id="features" title={isPlanned ? 'Planned capabilities' : 'What it does'}>
+                  <PlainList items={project.features} />
+                </DetailSection>
+              )}
+
+              {project.evaluation && project.evaluation.length > 0 && (
+                <DetailSection id="evaluation" title="Evaluation & evidence">
+                  <ul className="plain-list">
+                    {project.evaluation.map((item, index) => (
+                      <li key={index}>
+                        <span className="marker marker-ok" aria-hidden="true">
+                          ✓
+                        </span>
+                        <span>{item}</span>
+                      </li>
+                    ))}
+                  </ul>
+                  <p className="meta" style={{ marginTop: '0.85rem' }}>
+                    Measured results only. Protocols and caveats are in the linked{' '}
+                    {linkedPost ? 'field note' : 'project notes'}.
+                  </p>
+                </DetailSection>
+              )}
+
+              {project.failureModes && project.failureModes.length > 0 && (
+                <DetailSection id="failure-modes" title="Failure modes">
+                  <ul className="plain-list">
+                    {project.failureModes.map((item, index) => (
+                      <li key={index}>
+                        <span className="marker marker-warn" aria-hidden="true">
+                          !
+                        </span>
+                        <span>{item}</span>
+                      </li>
+                    ))}
+                  </ul>
+                </DetailSection>
+              )}
+
+              {project.limitations && project.limitations.length > 0 && (
+                <DetailSection id="limitations" title="Known limitations">
+                  <ul className="plain-list">
+                    {project.limitations.map((item, index) => (
+                      <li key={index}>
+                        <span className="marker marker-muted" aria-hidden="true">
+                          ~
+                        </span>
+                        <span>{item}</span>
+                      </li>
+                    ))}
+                  </ul>
+                </DetailSection>
+              )}
+
+              {project.challenges && project.challenges.length > 0 && (
+                <DetailSection id="challenges" title="Challenges">
+                  <PlainList items={project.challenges} />
+                </DetailSection>
+              )}
+
+              {project.learnings && project.learnings.length > 0 && (
+                <DetailSection id="learnings" title="What I learned">
+                  <PlainList items={project.learnings} />
+                </DetailSection>
               )}
             </div>
 
-            {/* Problem — why this system exists */}
-            {project.problem && (
-              <section className="mb-10">
-                <SectionHeading>Problem</SectionHeading>
-                <p className="text-gray-300 leading-relaxed border-l-2 border-orange-500/30 pl-5">
-                  {project.problem}
-                </p>
-              </section>
-            )}
-
-            {/* Interactive architecture diagram — opens full-screen present mode */}
-            {project.diagram && (
-              <section className="mb-10">
-                <h2 className="mb-4 text-2xl font-bold text-orange-400">System Architecture</h2>
-                <a
-                  href={`${assetSrc(project.diagram)}?present=1`}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="group flex w-full items-center justify-between gap-4 rounded-xl border border-white/10 bg-white/[0.02] px-5 py-4 transition-colors hover:border-orange-400/40 hover:bg-orange-500/5"
-                >
-                  <span className="flex items-center gap-3 font-maple text-sm text-gray-300 transition-colors group-hover:text-orange-300">
-                    <span className="text-orange-400">$</span>
-                    visualize --architecture
-                  </span>
-                  <span className="flex shrink-0 items-center gap-1.5 font-maple text-[11px] font-semibold uppercase tracking-widest text-gray-500 transition-colors group-hover:text-orange-300">
-                    open interactive diagram
-                    <svg className="h-3.5 w-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14" />
-                    </svg>
-                  </span>
-                </a>
-              </section>
-            )}
-
-            {/* System — architecture overview in words */}
-            {project.system && (
-              <section className="mb-10">
-                <SectionHeading>System</SectionHeading>
-                <p className="text-gray-300 leading-relaxed">{project.system}</p>
-              </section>
-            )}
-
-            {/* Constraints — what makes the problem interesting */}
-            {project.constraints && project.constraints.length > 0 && (
-              <section className="mb-10">
-                <SectionHeading>Constraints</SectionHeading>
-                <div className="space-y-3">
-                  {project.constraints.map((constraint, index) => (
-                    <div key={index} className="flex items-start gap-3">
-                      <span className="mt-0.5 shrink-0 font-maple text-sm text-amber-400">△</span>
-                      <span className="text-gray-300 leading-relaxed">{constraint}</span>
-                    </div>
-                  ))}
-                </div>
-              </section>
-            )}
-
-            {/* Tech Stack */}
-            {project.tech && project.tech.length > 0 && (
-              <div className="mb-10">
-                <SectionHeading>Technology Stack</SectionHeading>
-                <div className="flex flex-wrap gap-3">
-                  {project.tech.map((tech, index) => (
-                    <span 
-                      key={index} 
-                      className="px-4 py-2 bg-gray-800 text-gray-300 rounded-lg border border-gray-700"
-                    >
-                      {tech}
-                    </span>
-                  ))}
-                </div>
-              </div>
-            )}
-
-            {/* Key Decisions & Trade-offs */}
-            {project.decisions && project.decisions.length > 0 && (
-              <section className="mb-10">
-                <SectionHeading>Key Decisions & Trade-offs</SectionHeading>
-                <div className="space-y-4">
-                  {project.decisions.map((item, index) => (
-                    <div key={index} className="rounded-lg border border-white/5 bg-white/[0.02] p-5">
-                      <div className="flex items-start gap-3">
-                        <span className="mt-0.5 shrink-0 font-maple text-sm text-orange-400">→</span>
-                        <div>
-                          <p className="font-semibold text-white">{item.decision}</p>
-                          <p className="mt-1.5 text-sm leading-relaxed text-gray-300">
-                            <span className="font-maple text-xs uppercase tracking-wider text-gray-500">why · </span>
-                            {item.why}
-                          </p>
-                          <p className="mt-1 text-sm leading-relaxed text-gray-400">
-                            <span className="font-maple text-xs uppercase tracking-wider text-gray-500">trade-off · </span>
-                            {item.tradeOff}
-                          </p>
-                        </div>
-                      </div>
-                    </div>
-                  ))}
-                </div>
-              </section>
-            )}
-
-            {/* Features — what the system does */}
-            {project.features && project.features.length > 0 && (
-              <div className="mb-10">
-                <SectionHeading>What It Does</SectionHeading>
-                <div className="grid md:grid-cols-2 gap-4">
-                  {project.features.map((feature, index) => (
-                    <div key={index} className="flex items-start gap-3 p-4 rounded-lg border border-white/5 bg-white/[0.02]">
-                      <span className="mt-0.5 shrink-0 font-maple text-sm text-emerald-400">✓</span>
-                      <span className="text-gray-300">{feature}</span>
-                    </div>
-                  ))}
-                </div>
-              </div>
-            )}
-
-            {/* Evaluation / Evidence — measured, verifiable facts only */}
-            {project.evaluation && project.evaluation.length > 0 && (
-              <section className="mb-10">
-                <SectionHeading>Evaluation & Evidence</SectionHeading>
-                <div className="space-y-3">
-                  {project.evaluation.map((item, index) => (
-                    <div key={index} className="flex items-start gap-3">
-                      <span className="mt-0.5 shrink-0 font-maple text-sm text-emerald-400">✓</span>
-                      <span className="text-gray-300 leading-relaxed">{item}</span>
-                    </div>
-                  ))}
-                </div>
-                <p className="mt-3 font-maple text-[11px] uppercase tracking-widest text-gray-500">
-                  measured results only — details in the linked field notes
-                </p>
-              </section>
-            )}
-
-            {/* Failure Modes — documented, not hidden */}
-            {project.failureModes && project.failureModes.length > 0 && (
-              <section className="mb-10">
-                <SectionHeading>Failure Modes</SectionHeading>
-                <div className="space-y-3">
-                  {project.failureModes.map((item, index) => (
-                    <div key={index} className="flex items-start gap-3">
-                      <span className="mt-0.5 shrink-0 font-maple text-sm text-rose-400">!</span>
-                      <span className="text-gray-300 leading-relaxed">{item}</span>
-                    </div>
-                  ))}
-                </div>
-              </section>
-            )}
-
-            {/* Known Limitations — honesty is a feature */}
-            {project.limitations && project.limitations.length > 0 && (
-              <section className="mb-10">
-                <SectionHeading>Known Limitations</SectionHeading>
-                <div className="rounded-lg border border-white/5 bg-white/[0.02] p-5 space-y-3">
-                  {project.limitations.map((item, index) => (
-                    <div key={index} className="flex items-start gap-3">
-                      <span className="mt-0.5 shrink-0 font-maple text-sm text-gray-500">~</span>
-                      <span className="text-gray-400 leading-relaxed">{item}</span>
-                    </div>
-                  ))}
-                </div>
-              </section>
-            )}
-
-            {/* Challenges (legacy field, kept for projects not yet upgraded) */}
-            {project.challenges && project.challenges.length > 0 && (
-              <div className="mb-10">
-                <SectionHeading>Challenges Overcome</SectionHeading>
-                <div className="space-y-4">
-                  {project.challenges.map((challenge, index) => (
-                    <div key={index} className="flex items-start gap-3 p-4 rounded-lg border border-white/5 bg-white/[0.02]">
-                      <span className="mt-0.5 shrink-0 font-maple text-sm text-rose-400">!</span>
-                      <span className="text-gray-300">{challenge}</span>
-                    </div>
-                  ))}
-                </div>
-              </div>
-            )}
-
-            {/* Learnings (legacy field, kept for projects not yet upgraded) */}
-            {project.learnings && project.learnings.length > 0 && (
-              <div className="mb-10">
-                <SectionHeading>Key Learnings</SectionHeading>
-                <div className="space-y-4">
-                  {project.learnings.map((learning, index) => (
-                    <div key={index} className="flex items-start gap-3 p-4 rounded-lg border border-white/5 bg-white/[0.02]">
-                      <span className="mt-0.5 shrink-0 font-maple text-sm text-sky-400">~</span>
-                      <span className="text-gray-300">{learning}</span>
-                    </div>
-                  ))}
-                </div>
-              </div>
-            )}
-
-            {/* Tags */}
             {project.tags && project.tags.length > 0 && (
-              <div className="mb-8">
-                <SectionHeading>Tags</SectionHeading>
-                <div className="flex flex-wrap gap-2">
-                  {project.tags.map((tag, index) => (
-                    <span
-                      key={index}
-                      className="px-3 py-1 bg-orange-500/10 text-orange-400 text-sm rounded-full border border-orange-500/20"
-                    >
-                      #{tag}
+              <div style={{ marginTop: '2.5rem', paddingTop: '1.5rem', borderTop: '1px solid var(--line)' }}>
+                <div className="tag-list">
+                  {project.tags.map((tag) => (
+                    <span key={tag} className="tag">
+                      {stripInlineMarkdown(tag)}
                     </span>
                   ))}
                 </div>
               </div>
             )}
 
-            {/* Screenshots */}
-            {project.screenshots && project.screenshots.length > 0 && (
-              <div className="mb-8">
-                <SectionHeading>Screenshots</SectionHeading>
-                <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-4">
-                  {project.screenshots.map((screenshot, index) => (
-                    <div key={index} className="relative h-48 rounded-lg overflow-hidden bg-gray-800">
-                      <SafeImage
-                        src={screenshot}
-                        alt={`${project.title} screenshot ${index + 1}`}
-                        className="object-cover hover:scale-105 transition-transform duration-300"
-                        sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
-                      />
-                    </div>
-                  ))}
-                </div>
-              </div>
-            )}
-
-            {/* Related projects — ranked by shared tags/tech */}
             {related.length > 0 && (
-              <section className="mt-12 border-t border-white/5 pt-10">
-                <SectionHeading>Related Projects</SectionHeading>
-                <div className="grid gap-6 md:grid-cols-3">
-                  {related.map((p) => (
-                    <ContentCard key={p.id} content={p} type="project" />
-                  ))}
+              <section className="detail-section" aria-labelledby="related-title">
+                <h2 id="related-title">Related projects</h2>
+                <div className="related-grid">
+                  {related.map((p) => {
+                    const relatedSlug = p.slug || p.id;
+                    return (
+                      <Link
+                        key={p.id}
+                        href={`/projects/${relatedSlug}`}
+                        className="related-card"
+                      >
+                        <StatusBadge project={p} />
+                        <span className="related-title">{p.title}</span>
+                        <span className="muted" style={{ fontSize: '0.85rem' }}>
+                          {shortenText(p.problem || p.description, 110)}
+                        </span>
+                      </Link>
+                    );
+                  })}
                 </div>
               </section>
             )}
+
+            <div style={{ marginTop: '2.5rem' }}>
+              <Link href="/projects" className="btn btn-secondary">
+                <Icon name="arrow-left" size={15} />
+                All projects &amp; roadmap
+              </Link>
+            </div>
           </article>
         </div>
-      </div>
+      </main>
     </>
   );
 }

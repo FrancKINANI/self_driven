@@ -18,18 +18,16 @@ export interface ResearchNote {
   links: ResearchLink[];
 }
 
-export const researchGroups: { id: ResearchGroupId; label: string; blurb: string; icon: string }[] = [
+export const researchGroups: { id: ResearchGroupId; label: string; blurb: string }[] = [
   {
     id: 'agent-engineering',
     label: 'Agent engineering',
     blurb: 'How work changes when an agent writes part of it — workflows, context, specs, verification.',
-    icon: 'ri-robot-2-line',
   },
   {
     id: 'systems-security',
     label: 'Systems, safety & security',
     blurb: 'The layer under the model: pipelines that reproduce, boundaries that hold, adversaries with names.',
-    icon: 'ri-shield-check-line',
   },
 ];
 

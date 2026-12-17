@@ -5,6 +5,7 @@ tags: ["Robotics", "ROS1", "Gazebo", "Simulation", "Navigation", "SLAM"]
 category: "Robotics"
 featured: false
 published: true
+project: "Mome"
 description: "A retrospective on Mome and Mome Gen: two ROS1 Noetic projects that took a simulated four-wheel robot from mapping to localization to autonomous navigation."
 image: "/covers/mome-ros-mobile-robot-simulation.png"
 readTime: "6 min read"

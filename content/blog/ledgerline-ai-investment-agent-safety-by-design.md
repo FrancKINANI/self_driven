@@ -5,6 +5,7 @@ tags: ["AI Agents", "Multi-agent", "TypeScript", "Finance", "Safety"]
 category: "Technical"
 featured: false
 published: true
+project: "ai-investment-agent"
 description: "Most agent frameworks ask how to give AI more power. Ledgerline asks the opposite question: how much authority can we remove while keeping the agent useful?"
 image: "/covers/ledgerline-ai-investment-agent-safety-by-design.png"
 readTime: "7 min read"

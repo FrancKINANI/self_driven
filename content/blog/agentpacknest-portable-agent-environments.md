@@ -5,6 +5,7 @@ tags: ["Rust", "AI Agents", "DevTools", "CLI", "Reproducibility"]
 category: "Technical"
 featured: false
 published: true
+project: "agentpacknest"
 description: "AI coding agents accumulate config, skills, memory, and secrets across machines. agentpacknest packages all of it into a portable bundle that reproduces the environment anywhere."
 image: "/covers/agentpacknest-portable-agent-environments.png"
 readTime: "6 min read"

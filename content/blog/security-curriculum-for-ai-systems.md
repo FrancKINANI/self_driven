@@ -5,6 +5,7 @@ tags: ["Security", "AI Security", "Threat Modeling", "Systems", "Production", "E
 category: "Security"
 featured: false
 published: true
+project: "securite-systemes-ia"
 description: "Why I wrote a 15-module course that starts at the machine, ends at an AI system in production, and attacks the same fictional assistant at every layer — and the one principle that organises all of it."
 image: "/covers/security-curriculum-for-ai-systems.png"
 readTime: "10 min read"

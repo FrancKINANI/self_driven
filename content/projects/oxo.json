@@ -1,6 +1,7 @@
 {
   "id": "oxo",
   "slug": "oxo",
+  "blog": "oxo-inflation-morocco",
   "title": "OXO — Prices, Inflation and the Economy in Morocco",
   "description": "A French-language web pilot that teaches how inflation works by letting people move a personal basket of goods and watch the reasoned consequences, with official HCP numbers, visible assumptions and a local, rule-based tutor.",
   "date": "2026-11-24",
@@ -25,7 +26,7 @@
   ],
   "github": "https://github.com/FrancKINANI/oxo",
   "impact": "A working pilot of the full learning loop — observe, manipulate, interpret, synthesise — where every number is tied to a dated official source and every simulation assumption stays on screen",
-  "status": "in-progress",
+  "status": "prototype",
   "category": "Education",
   "focus": "systems",
   "featured": false,

@@ -1,6 +1,7 @@
 {
   "id": "securite-systemes-ia",
   "slug": "securite-systemes-ia",
+  "blog": "security-curriculum-for-ai-systems",
   "title": "Securing AI Systems — A Course From First Principles",
   "description": "A 15-module French course that starts at the machine, climbs through the network and the threat model, and ends at attacking and defending an AI system in production — with one running example, DocAssistant, instead of disconnected tutorials.",
   "date": "2026-10-22",

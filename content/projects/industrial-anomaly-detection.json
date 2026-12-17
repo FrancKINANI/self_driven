@@ -1,6 +1,7 @@
 {
   "id": "industrial-anomaly-detection",
   "slug": "industrial-anomaly-detection",
+  "blog": "industrial-anomaly-detection-mvtec",
   "title": "Industrial Anomaly Detection — Learning Normal on MVTec AD Bottle",
   "description": "A Computer Vision course project that learns only from 209 healthy bottles and compares three normal-only detectors — HOG/LBP + One-Class SVM, frozen ResNet18 1-NN and PatchCore-lite — on a sealed 83-image test set, with frozen thresholds, measured image and pixel metrics, cost, and an explicit protocol reserve.",
   "date": "2026-12-15",
@@ -25,7 +26,7 @@
   ],
   "github": "https://github.com/FrancKINANI/industrial-anomaly-detection",
   "impact": "Measured on the sealed test set: ResNet18 1-NN and PatchCore-lite reach image-level AUROC 1.000 (63/63 defects found, 1–2 false alerts on 20 normal images), while HOG/LBP reaches AUROC 0.940 but misses 14 defects at its frozen threshold; pixel Dice stays at 0.38–0.40, which is the measured reason to build the segmentation module next.",
-  "status": "in-progress",
+  "status": "prototype",
   "category": "Computer Vision",
   "focus": "models",
   "featured": false,

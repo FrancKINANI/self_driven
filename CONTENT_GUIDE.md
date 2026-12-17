@@ -63,8 +63,9 @@ excerpt: "After years of building in private, this site is where I introduce mys
 1. Copy `content/projects/_template-project.json`
 2. Fill in the fields below
 3. **`status` decides where it appears**:
-   - `"completed"` / `"in-progress"` → listed on `/projects` (cards show `● shipped` / `● building`)
-   - `"planned"` → listed on `/future-projects` (cards show `● planned` and a dashed border)
+   - `"building"` / `"prototype"` / `"completed"` → listed in the archive on `/projects`
+   - `"planned"` → listed in the roadmap section on `/projects/#roadmap` (never mixed into built work)
+   - `"study"` → listed as a reference study of a third-party project
 
 ### Example: `content/projects/maritime-edge-ai-intel-platform.json`
 
@@ -93,7 +94,7 @@ Key fields:
 | Field | Notes |
 |---|---|
 | `title`, `description`, `date`, `category` | Required-ish (used on cards, detail pages, SEO) |
-| `status` | `completed` \| `in-progress` \| `planned` — controls which list page shows the card |
+| `status` | `planned` \| `building` \| `prototype` \| `completed` \| `study` — controls where the entry appears and which badge it shows |
 | `github` | Link to the repo (shown on the card + detail page) |
 | `live`, `demo` | Optional external links |
 | `image` | Cover: `/covers/<slug>.png` |
@@ -101,7 +102,8 @@ Key fields:
 
 Notes:
 - `id` and `slug` are optional; the loader uses the filename if missing.
-- Invalid JSON is skipped — the build logs will tell you.
+- Published content is validated at build time: invalid JSON, missing required fields, a bad date/status, a missing cover/screenshot or a broken `blog`/`project` link fails the build with the file name and exact field to fix.
+- Leave optional fields out instead of setting them to an empty string (for example `"github": ""`).
 
 ## 🎨 Cover Art
 

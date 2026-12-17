@@ -32,7 +32,7 @@
   ],
   "github": "https://github.com/FrancKINANI/station-meteo-locale",
   "impact": "A complete architecture package built before the first line of code — vision, scope, architecture, roadmap, 14 ADRs, 9 module specs, 34 ordered tasks and a JSON telemetry contract — with a non-negotiable provenance rule (real vs simulated) and an explicitly stated empty implementation state instead of a premature demo.",
-  "status": "in-progress",
+  "status": "planned",
   "category": "IoT",
   "focus": "deployment",
   "featured": false,

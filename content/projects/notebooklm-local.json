@@ -1,6 +1,7 @@
 {
   "id": "notebooklm-local",
   "slug": "notebooklm-local",
+  "blog": "localnotebook-private-rag-with-mlops",
   "title": "LocalNotebook — RAG System with MLOps",
   "description": "A local, privacy-first RAG system with multi-source ingestion, semantic retrieval, reranking, and grounded generation — with the retrieval stack evaluated and versioned like an ML system, not a demo.",
   "date": "2026-05-14",

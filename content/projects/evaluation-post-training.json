@@ -4,9 +4,20 @@
   "title": "Evaluation & Post-Training",
   "description": "An experimental study of when fine-tuning a model is actually justified — versus changing the prompt, the workflow, or the architecture. Held-out evaluation, honest baselines, cost versus quality.",
   "date": "2026-09-05",
-  "tags": ["Evaluation", "Fine-tuning", "LoRA", "Datasets", "MLOps"],
-  "tech": ["Python", "PyTorch", "LoRA", "RAGAS", "MLflow"],
-  "github": "",
+  "tags": [
+    "Evaluation",
+    "Fine-tuning",
+    "LoRA",
+    "Datasets",
+    "MLOps"
+  ],
+  "tech": [
+    "Python",
+    "PyTorch",
+    "LoRA",
+    "RAGAS",
+    "MLflow"
+  ],
   "impact": "A repeatable method for deciding when post-training pays off — measured on held-out data, not benchmark vibes",
   "status": "planned",
   "category": "AI Systems",

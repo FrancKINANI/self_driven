@@ -1,79 +1,27 @@
 'use client';
 
 import { useMemo, useState } from 'react';
-import { Project } from '@/lib/types';
-import ContentCard from '@/components/ui/ContentCard';
-import Reveal from '@/components/ui/Reveal';
+import Link from 'next/link';
+import type { Project, ProjectStatus } from '@/lib/types';
+import { STATUS_META, shortenText } from '@/lib/projects';
+import StatusBadge from '@/components/ui/StatusBadge';
+import Icon from '@/components/ui/Icon';
 
-const STATUS_ORDER: Project['status'][] = ['completed', 'in-progress', 'planned'];
-const STATUS_META: Record<string, { label: string; dot: string; text: string }> = {
-  completed: { label: 'shipped', dot: 'bg-emerald-400', text: 'text-emerald-400' },
-  'in-progress': { label: 'building', dot: 'bg-amber-400', text: 'text-amber-400' },
-  planned: { label: 'planned', dot: 'bg-sky-400', text: 'text-sky-400' },
-};
+const STATUS_ORDER: ProjectStatus[] = ['building', 'prototype', 'completed'];
 
-const FOCUS_ORDER = ['models', 'systems', 'deployment'] as const;
-const FOCUS_META: Record<string, { label: string; icon: string; blurb: string }> = {
-  models: {
-    label: 'Models',
-    icon: 'ri-brain-line',
-    blurb: 'Understanding and evaluating the model itself — local LLMs, RAG, computer vision.',
-  },
-  systems: {
-    label: 'Systems',
-    icon: 'ri-stack-line',
-    blurb: 'The engineering around the model — agents, orchestration, trust boundaries.',
-  },
-  deployment: {
-    label: 'Deployment',
-    icon: 'ri-rocket-line',
-    blurb: 'Getting models onto real hardware — edge AI, quantization, constrained environments.',
-  },
-};
-
-/** A single row of filter pills: label + options, one active at a time. */
-function PillRow({
-  label,
-  options,
-  active,
-  onSelect,
-}: {
-  label: string;
-  options: { value: string; label?: string; dot?: string; text?: string }[];
-  active: string;
-  onSelect: (value: string) => void;
-}) {
-  return (
-    <div className="flex flex-col gap-2 md:flex-row md:items-center md:gap-4">
-      <span className="shrink-0 font-maple text-[10px] uppercase tracking-widest text-gray-500">
-        {'//'} {label}
-      </span>
-      <div className="flex flex-wrap gap-2">
-        {options.map((option) => {
-          const isActive = active === option.value;
-          return (
-            <button
-              key={option.value || 'all'}
-              onClick={() => onSelect(option.value)}
-              className={`inline-flex cursor-pointer items-center gap-1.5 rounded-full px-4 py-1.5 font-maple text-xs transition-all duration-300 ${
-                isActive
-                  ? 'bg-orange-500 text-white shadow-lg shadow-orange-500/30'
-                  : 'border border-white/10 bg-white/[0.03] text-gray-300 hover:border-orange-400/40 hover:text-white'
-              }`}
-            >
-              {option.dot && <span className={`h-1.5 w-1.5 rounded-full ${option.dot}`} />}
-              {option.label ?? option.value}
-            </button>
-          );
-        })}
-      </div>
-    </div>
-  );
+function formatDate(value: string): string {
+  const date = new Date(`${value}T00:00:00Z`);
+  if (Number.isNaN(date.getTime())) return value;
+  return date.toLocaleDateString('en-US', {
+    year: 'numeric',
+    month: 'short',
+    timeZone: 'UTC',
+  });
 }
 
 export default function ProjectsGrid({ projects }: { projects: Project[] }) {
+  const [query, setQuery] = useState('');
   const [category, setCategory] = useState('');
-  const [tech, setTech] = useState('');
   const [status, setStatus] = useState('');
 
   const categories = useMemo(
@@ -81,126 +29,164 @@ export default function ProjectsGrid({ projects }: { projects: Project[] }) {
     [projects]
   );
 
-  // Ordered by how many projects use a technology, then alphabetically, so the
-  // most representative filters come first.
-  const techOptions = useMemo(() => {
-    const counts = new Map<string, number>();
-    projects.forEach((project) => {
-      (project.tech || []).forEach((t) => counts.set(t, (counts.get(t) || 0) + 1));
-    });
-    return [...counts.entries()]
-      .sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0]))
-      .map(([value]) => value);
-  }, [projects]);
-
   const statuses = useMemo(
     () => STATUS_ORDER.filter((s) => projects.some((p) => p.status === s)),
     [projects]
   );
 
-  const hasFilters = Boolean(category || tech || status);
+  const hasFilters = Boolean(query.trim() || category || status);
 
-  const filtered = useMemo(
-    () =>
-      projects.filter(
-        (p) =>
-          (!status || p.status === status) &&
-          (!category || p.category === category) &&
-          (!tech || (p.tech || []).includes(tech))
-      ),
-    [projects, category, tech, status]
-  );
+  const filtered = useMemo(() => {
+    const needle = query.trim().toLowerCase();
+    return projects.filter((project) => {
+      if (status && project.status !== status) return false;
+      if (category && project.category !== category) return false;
+      if (!needle) return true;
+      const haystack = [
+        project.title,
+        project.description,
+        project.problem || '',
+        project.category,
+        ...(project.tags || []),
+        ...(project.tech || []),
+      ]
+        .join(' ')
+        .toLowerCase();
+      return haystack.includes(needle);
+    });
+  }, [projects, query, category, status]);
 
-  const grouped = useMemo(
-    () =>
-      FOCUS_ORDER.map((focus) => ({
-        focus,
-        meta: FOCUS_META[focus],
-        items: filtered.filter((p) => p.focus === focus),
-      })).filter((group) => group.items.length > 0),
-    [filtered]
-  );
+  const clearFilters = () => {
+    setQuery('');
+    setCategory('');
+    setStatus('');
+  };
 
   return (
     <>
-      {/* Filter pills */}
-      <div className="fade-in-up mb-12 space-y-5 rounded-xl border border-white/10 bg-white/[0.02] p-5">
-        <PillRow
-          label="status"
-          active={status}
-          onSelect={setStatus}
-          options={[
-            { value: '', label: 'all' },
-            ...statuses.map((s) => ({
-              value: s,
-              label: STATUS_META[s].label,
-              dot: STATUS_META[s].dot,
-              text: STATUS_META[s].text,
-            })),
-          ]}
-        />
-        <PillRow
-          label="category"
-          active={category}
-          onSelect={setCategory}
-          options={[
-            { value: '', label: 'all' },
-            ...categories.map((c) => ({ value: c })),
-          ]}
-        />
-        <PillRow
-          label="tech"
-          active={tech}
-          onSelect={setTech}
-          options={[
-            { value: '', label: 'all' },
-            ...techOptions.map((t) => ({ value: t })),
-          ]}
-        />
-        {hasFilters && (
+      <div className="explorer-toolbar">
+        <div className="search-field">
+          <Icon name="search" size={16} />
+          <label htmlFor="project-search" className="sr-only">
+            Search projects
+          </label>
+          <input
+            id="project-search"
+            type="search"
+            value={query}
+            onChange={(event) => setQuery(event.target.value)}
+            placeholder="Search by name, topic or stack…"
+            className="search-input"
+          />
+        </div>
+
+        <div className="filter-row" role="group" aria-label="Filter by state">
+          <span className="filter-label">State</span>
           <button
-            onClick={() => {
-              setCategory('');
-              setTech('');
-              setStatus('');
-            }}
-            className="cursor-pointer font-maple text-[10px] uppercase tracking-widest text-gray-500 transition-colors hover:text-orange-400"
+            type="button"
+            className="filter-pill"
+            aria-pressed={status === ''}
+            onClick={() => setStatus('')}
           >
-            {'//'} clear filters
+            All
+          </button>
+          {statuses.map((s) => (
+            <button
+              key={s}
+              type="button"
+              className="filter-pill"
+              aria-pressed={status === s}
+              onClick={() => setStatus(s)}
+              title={STATUS_META[s].description}
+            >
+              {STATUS_META[s].label}
+            </button>
+          ))}
+        </div>
+
+        <div className="filter-row" role="group" aria-label="Filter by category">
+          <span className="filter-label">Category</span>
+          <button
+            type="button"
+            className="filter-pill"
+            aria-pressed={category === ''}
+            onClick={() => setCategory('')}
+          >
+            All
+          </button>
+          {categories.map((c) => (
+            <button
+              key={c}
+              type="button"
+              className="filter-pill"
+              aria-pressed={category === c}
+              onClick={() => setCategory(c)}
+            >
+              {c}
+            </button>
+          ))}
+        </div>
+      </div>
+
+      <div className="explorer-count">
+        <span aria-live="polite">
+          Showing {filtered.length} of {projects.length} projects
+        </span>
+        {hasFilters && (
+          <button type="button" className="link-button" onClick={clearFilters}>
+            Clear filters
           </button>
         )}
       </div>
 
-      <div className="space-y-16">
-        {grouped.map((group) => (
-          <section key={group.focus}>
-            <div className="mb-6 flex flex-col gap-2 md:flex-row md:items-end md:justify-between">
-              <div className="flex items-center gap-3">
-                <i className={`${group.meta.icon} text-2xl text-orange-400`}></i>
-                <h2 className="text-2xl font-bold tracking-tight md:text-3xl">{group.meta.label}</h2>
-              </div>
-              <p className="max-w-xl text-sm text-gray-500">{group.meta.blurb}</p>
-            </div>
-            <div className="grid gap-8 md:grid-cols-2 lg:grid-cols-3">
-              {group.items.map((project, index) => (
-                <Reveal key={project.id} delay={(index % 3) * 90}>
-                  <ContentCard content={project} type="project" />
-                </Reveal>
-              ))}
-            </div>
-          </section>
-        ))}
-
-        {filtered.length === 0 && (
-          <div className="py-16 text-center">
-            <p className="text-lg text-gray-400">No projects match the current filters.</p>
-          </div>
-        )}
-      </div>
-
-      <div className="mt-8 text-center font-maple text-[10px] uppercase tracking-widest text-gray-500">
-        showing {filtered.length} of {projects.length} projects
-      </div>
+      {filtered.length > 0 ? (
+        <ul className="row-list">
+          {filtered.map((project) => {
+            const slug = project.slug || project.id;
+            return (
+              <li key={project.id} className="row-item">
+                <div className="row-main">
+                  <div className="row-meta" style={{ marginTop: 0, marginBottom: '0.35rem' }}>
+                    <StatusBadge project={project} />
+                    <span className="meta">{project.category}</span>
+                    <span className="meta">
+                      <span className="meta-sep">·</span>
+                      {formatDate(project.date)}
+                    </span>
+                  </div>
+                  <h3 className="row-title">
+                    <Link href={`/projects/${slug}`}>{project.title}</Link>
+                  </h3>
+                  <p className="row-summary">
+                    {shortenText(project.problem || project.description, 190)}
+                  </p>
+                </div>
+                <div className="row-aside">
+                  <Link href={`/projects/${slug}`} className="text-link">
+                    Case study
+                    <Icon name="arrow-right" size={14} />
+                  </Link>
+                  {project.github && !project.repoPrivate && (
+                    <a
+                      href={project.github}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="text-link"
+                      style={{ fontWeight: 500 }}
+                      aria-label={`${project.title} source code on GitHub`}
+                    >
+                      Code
+                      <Icon name="arrow-up-right" size={13} />
+                    </a>
+                  )}
+                </div>
+              </li>
+            );
+          })}
+        </ul>
+      ) : (
+        <p className="empty-state">No projects match the current filters.</p>
+      )}
     </>
   );
 }

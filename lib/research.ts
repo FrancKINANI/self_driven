@@ -1,12 +1,12 @@
-export type ResearchGroupId = 'agent-engineering' | 'systems-security';
+type ResearchGroupId = 'agent-engineering' | 'systems-security';
 
-export interface ResearchLink {
+interface ResearchLink {
   label: string;
   href: string;
   external?: boolean;
 }
 
-export interface ResearchNote {
+interface ResearchNote {
   id: string;
   title: string;
   kind: string;

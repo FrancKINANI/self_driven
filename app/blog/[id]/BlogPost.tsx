@@ -2,7 +2,7 @@ import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import { getBlogPost, getProject } from '@/lib/content-loader';
 import { renderMarkdown } from '@/lib/markdown';
-import { blogPostingJsonLd } from '@/lib/structured-data';
+import { blogPostingJsonLd, serializeJsonLd } from '@/lib/structured-data';
 import { getProjectStatus } from '@/lib/projects';
 import StatusBadge from '@/components/ui/StatusBadge';
 import Icon from '@/components/ui/Icon';
@@ -28,7 +28,7 @@ function JsonLd({ post }: { post: BlogPostType }) {
   return (
     <script
       type="application/ld+json"
-      dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
+      dangerouslySetInnerHTML={{ __html: serializeJsonLd(jsonLd) }}
     />
   );
 }

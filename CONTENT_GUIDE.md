@@ -15,23 +15,24 @@ How to add and manage content in the Julius · SelfDriven portfolio. Content is 
 ### Creating a Blog Post
 
 1. Copy `content/blog/_template-blog-post.md` (or the front matter below)
-2. Write the body in Markdown (headings, bullet lists, and code fences are supported by the renderer)
+2. Write the body in Markdown (##/### headings, paragraphs, bullet/numbered lists, tables, blockquotes, fenced code blocks, inline code, bold/italic and safe links are supported; images and raw HTML are not rendered)
 3. Preview with `npm run dev`, then commit and push to publish
 
 ### Front Matter
 
 ```yaml
 ---
-title: "Detecting Ships From Space on an Edge CPU"  # Required: title
+title: "Detecting Ships From Space on an Edge CPU"  # Required
 date: "2026-06-26"                                   # Required: YYYY-MM-DD
-tags: ["Edge AI", "Computer Vision", "SAR"]          # Optional
-category: "Technical"                                # Optional (drives the filter on /blog)
+tags: ["Edge AI", "Computer Vision", "SAR"]          # Optional: list of strings
+category: "Technical"                                # Required (drives the filter on /blog)
 featured: false                                      # Optional: ★ featured badge on the card
 published: true                                      # Optional (default true)
-description: "SEO description"                       # Optional (also used for the page <title>)
-image: "/covers/maritime-edge-ai-vessel-detection.png"  # Optional: cover image
+description: "SEO description"                       # Required unless excerpt is provided
+image: "/covers/maritime-edge-ai-vessel-detection.png"  # Optional: must exist under public/
 readTime: "8 min read"                               # Optional: auto-calculated if omitted
-excerpt: "Preview text for cards"                    # Optional
+excerpt: "Preview text for cards"                    # Optional (also satisfies description)
+project: "industrial-anomaly-detection"              # Optional: related project slug
 ---
 ```
 
@@ -93,12 +94,16 @@ Key fields:
 
 | Field | Notes |
 |---|---|
-| `title`, `description`, `date`, `category` | Required-ish (used on cards, detail pages, SEO) |
-| `status` | `planned` \| `building` \| `prototype` \| `completed` \| `study` — controls where the entry appears and which badge it shows |
-| `github` | Link to the repo (shown on the card + detail page) |
-| `live`, `demo` | Optional external links |
-| `image` | Cover: `/covers/<slug>.png` |
-| `features`, `challenges`, `learnings`, `screenshots` | Optional detail-page sections |
+| `title`, `description`, `category`, `impact` | Required strings (cards, detail pages, SEO) |
+| `date` | Required `YYYY-MM-DD` |
+| `tags`, `tech` | Required non-empty lists of strings |
+| `status` | Required: `planned` \| `building` \| `prototype` \| `completed` \| `study` — controls where the entry appears and which badge it shows |
+| `github` | Optional http(s) URL to the repo (omit instead of leaving empty) |
+| `live`, `demo` | Optional http(s) URLs |
+| `image` | Optional cover path; must exist under `public/` (e.g. `/covers/<slug>.png`) |
+| `diagram`, `screenshots` | Optional local asset paths under `public/` |
+| `focus`, `signature`, `featured`, `published`, `repoPrivate`, `blog` | Optional metadata; `blog` must reference an existing note slug |
+| `problem`, `system`, `constraints`, `decisions`, `evaluation`, `failureModes`, `limitations`, `features`, `challenges`, `learnings` | Optional detail-page sections |
 
 Notes:
 - `id` and `slug` are optional; the loader uses the filename if missing.

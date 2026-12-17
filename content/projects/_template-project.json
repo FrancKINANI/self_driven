@@ -1,55 +1,46 @@
 {
-  "title": "🚀 Project Template - Copy This File",
-  "description": "This is a comprehensive template showing all available fields for projects. Copy this file, rename it (remove the underscore), and modify it for your own projects. The filename becomes the URL slug.",
-  "date": "2024-01-01",
-  "tags": [
-    "Template",
-    "Example",
-    "Guide",
-    "Documentation"
-  ],
-  "tech": [
-    "React",
-    "TypeScript",
-    "Node.js",
-    "MongoDB",
-    "Docker",
-    "AWS"
-  ],
-  "github": "https://github.com/yourusername/your-project",
-  "live": "https://your-project-demo.com",
-  "demo": "https://demo.your-project.com",
-  "impact": "Describe the key achievement, metric, or impact of your project (e.g., '50% performance improvement', 'Used by 1000+ users')",
-  "status": "completed",
-  "category": "Web Development",
+  "title": "Project name",
+  "description": "One or two sentences: what the project is and what problem it addresses.",
+  "date": "2026-12-17",
+  "tags": ["AI Systems", "Evaluation"],
+  "tech": ["Python", "FastAPI"],
+  "impact": "The concrete outcome — only facts you can support.",
+  "status": "building",
+  "category": "AI Systems",
+  "focus": "systems",
   "featured": false,
+  "signature": false,
   "published": false,
   "image": "/covers/hello-world.png",
-  "screenshots": [
-    "/images/projects/your-project/screenshot1.png",
-    "/images/projects/your-project/screenshot2.png",
-    "/images/projects/your-project/screenshot3.png"
+  "problem": "Why this system exists and what makes the problem worth solving.",
+  "system": "How the system is put together at a high level.",
+  "constraints": [
+    "Constraint 1 — what makes the problem hard or interesting"
+  ],
+  "decisions": [
+    {
+      "decision": "Decision taken",
+      "why": "The reason behind it",
+      "tradeOff": "What it costs or rules out"
+    }
+  ],
+  "evaluation": [
+    "Measured or verifiable evidence only — never invent numbers"
+  ],
+  "failureModes": [
+    "What can break and how it is handled"
+  ],
+  "limitations": [
+    "Honest limits of what is built, tested or deployed"
   ],
   "features": [
-    "🎯 Feature 1: Describe what this feature does and why it's important",
-    "⚡ Feature 2: Another key feature of your project with benefits",
-    "🔒 Feature 3: Security, performance, or user experience feature",
-    "🚀 Feature 4: Additional functionality that makes your project stand out",
-    "📊 Feature 5: Analytics, monitoring, or data-related features",
-    "🎨 Feature 6: UI/UX improvements or design features"
+    "What the built system does (for planned entries: planned capabilities)"
   ],
   "challenges": [
-    "🔧 Technical Challenge: Describe a complex technical problem you solved",
-    "📈 Scalability Challenge: How you handled growth or performance issues",
-    "🔐 Security Challenge: Security considerations and implementations",
-    "⏰ Time Constraint: How you managed deadlines or resource limitations",
-    "🤝 Integration Challenge: Third-party APIs or system integrations"
+    "A real challenge encountered"
   ],
   "learnings": [
-    "💡 Technical Learning: New technology, framework, or programming concept mastered",
-    "🏗️ Architecture Learning: System design or architectural patterns learned",
-    "🔄 Process Learning: Development methodology or workflow improvement",
-    "🎯 Domain Learning: Business domain or industry knowledge gained",
-    "🤝 Soft Skills: Communication, teamwork, or project management skills"
-  ]
+    "What was learned"
+  ],
+  "blog": "hello-world"
 }

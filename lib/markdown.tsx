@@ -1,7 +1,7 @@
 import React from 'react';
 import Link from 'next/link';
 
-export interface Heading {
+interface Heading {
   level: 2 | 3;
   text: string;
   id: string;
@@ -26,23 +26,16 @@ function uniqueHeadingId(base: string, seen: Map<string, number>): string {
   return count === 0 ? base : `${base}-${count}`;
 }
 
-/** Collect ## and ### headings from the markdown body, in document order. */
-export function extractHeadings(content: string): Heading[] {
-  const seen = new Map<string, number>();
-  const headings: Heading[] = [];
-
-  for (const line of content.split('\n')) {
-    const match = /^(#{2,3})\s+(.+?)\s*#*\s*$/.exec(line.trim());
-    if (!match) continue;
-    const text = match[2].trim();
-    headings.push({
-      level: match[1].length as 2 | 3,
-      text,
-      id: uniqueHeadingId(slugify(text), seen),
-    });
+/** Allow in-site paths, fragments and explicit http(s)/mailto links only. */
+function isSafeHref(href: string): boolean {
+  if (!href || href.startsWith('//')) return false;
+  if (href.startsWith('/') || href.startsWith('#')) return true;
+  try {
+    const parsed = new URL(href);
+    return parsed.protocol === 'http:' || parsed.protocol === 'https:' || parsed.protocol === 'mailto:';
+  } catch {
+    return false;
   }
-
-  return headings;
 }
 
 /** Inline markdown: **bold**, *italic*, `code`, [label](href). */
@@ -78,15 +71,24 @@ function renderInline(text: string, keyPrefix: string): React.ReactNode[] {
         nodes.push(token);
       } else {
         const [, label, href] = link;
-        if (href.startsWith('/')) {
+        const safeHref = href.trim();
+        if (!isSafeHref(safeHref)) {
+          nodes.push(...renderInline(label, key));
+        } else if (safeHref.startsWith('/') || safeHref.startsWith('#')) {
           nodes.push(
-            <Link key={key} href={href} className="prose-link">
+            <Link key={key} href={safeHref} className="prose-link">
               {renderInline(label, key)}
             </Link>
           );
+        } else if (safeHref.startsWith('mailto:')) {
+          nodes.push(
+            <a key={key} href={safeHref} className="prose-link">
+              {renderInline(label, key)}
+            </a>
+          );
         } else {
           nodes.push(
-            <a key={key} href={href} className="prose-link" target="_blank" rel="noopener noreferrer">
+            <a key={key} href={safeHref} className="prose-link" target="_blank" rel="noopener noreferrer">
               {renderInline(label, key)}
             </a>
           );
@@ -120,7 +122,7 @@ function splitTableRow(line: string): string[] {
     .map((cell) => cell.trim());
 }
 
-export interface RenderedMarkdown {
+interface RenderedMarkdown {
   headings: Heading[];
   nodes: React.ReactNode[];
 }

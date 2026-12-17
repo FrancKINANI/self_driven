@@ -85,7 +85,7 @@ Core stack
 
 Full details (front matter, JSON schema, best practices) in **CONTENT_GUIDE.md**. The short version:
 
-- **Blog**: `content/blog/my-post.md` → `/blog/my-post`. Front matter needs `title`, `date`; `image: "/covers/my-post.png"` for a cover.
+- **Blog**: `content/blog/my-post.md` → `/blog/my-post`. Front matter requires `title`, `date` (YYYY-MM-DD), `category` and `description` or `excerpt`; `image: "/covers/my-post.png"` for an existing cover file.
 - **Projects**: `content/projects/cool-project.json` → `/projects/cool-project`. `status` is one of `planned`, `building`, `prototype`, `completed` or `study`; planned ideas appear in the roadmap, reference studies in their own section, and the rest in the archive.
 - `published: false` hides any item.
 - Templates: `content/blog/_template-blog-post.md`, `content/projects/_template-project.json`.

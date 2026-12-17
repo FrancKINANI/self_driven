@@ -65,9 +65,9 @@ async function generateRSS() {
   xmlns:content="http://purl.org/rss/1.0/modules/content/"
   xmlns:atom="http://www.w3.org/2005/Atom">
   <channel>
-    <title>Julius · SelfDriven — Blog</title>
+    <title>Julius · SelfDriven — Notes</title>
     <link>${escapeXml(absoluteUrl('/blog/'))}</link>
-    <description>Building intelligent systems from models to production. Engineering evidence across local AI, edge computer vision, agent systems, and reproducible agent tooling.</description>
+    <description>Building and evaluating AI systems under constraints — field notes on local AI, edge computer vision, agent systems, evaluation and honest limits.</description>
     <language>en</language>
     <copyright>Julius · SelfDriven</copyright>
     <generator>self_driven portfolio</generator>

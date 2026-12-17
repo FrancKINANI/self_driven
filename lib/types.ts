@@ -1,5 +1,5 @@
 // Content type definitions for the portfolio
-export interface BaseContent {
+interface BaseContent {
   id: string;
   title: string;
   description: string;
@@ -26,7 +26,7 @@ export interface BlogPost extends BaseContent {
 }
 
 /** Engineering-evidence decision record: Decision → Why → Trade-off */
-export interface ProjectDecision {
+interface ProjectDecision {
   decision: string;
   why: string;
   tradeOff: string;

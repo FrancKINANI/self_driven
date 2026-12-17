@@ -1,6 +1,6 @@
 import type { Project, ProjectStatus } from './types';
 
-export interface StatusMeta {
+interface StatusMeta {
   label: string;
   className: string;
   description: string;
@@ -54,22 +54,9 @@ export const SELECTED_PROJECT_SLUGS = [
   'industrial-anomaly-detection',
 ];
 
-export const SELECTED_NOTE_SLUGS = [
-  'subtext-sourced-art-context-engine',
-  'industrial-anomaly-detection-mvtec',
-  'ai-agent-workflows-2026',
-];
-
 export function pickBySlugs<T extends { slug?: string; id: string }>(items: T[], slugs: string[]): T[] {
   const bySlug = new Map(items.map((item) => [item.slug || item.id, item]));
   return slugs.map((slug) => bySlug.get(slug)).filter((item): item is T => Boolean(item));
-}
-
-// Core focus is AI systems; the other categories are supporting work.
-const CORE_CATEGORIES = new Set(['AI Systems', 'Edge AI', 'Computer Vision']);
-
-export function isCoreProject(project: Project): boolean {
-  return CORE_CATEGORIES.has(project.category) && project.status !== 'study';
 }
 
 export function stripInlineMarkdown(text: string): string {

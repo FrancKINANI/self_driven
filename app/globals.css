@@ -22,7 +22,6 @@
   --accent-soft: #f4e7df;
   --accent-contrast: #fffdf9;
   --header-bg: rgba(251, 248, 242, 0.94);
-  --danger: #a13737;
 
   --status-planned: #655e54;
   --status-planned-bg: #efeae1;
@@ -56,7 +55,6 @@
   --accent-soft: #3a251d;
   --accent-contrast: #1b120d;
   --header-bg: rgba(19, 18, 16, 0.92);
-  --danger: #e08080;
 
   --status-planned: #b8afa2;
   --status-planned-bg: #26221d;
@@ -86,7 +84,6 @@
     --accent-soft: #3a251d;
     --accent-contrast: #1b120d;
     --header-bg: rgba(19, 18, 16, 0.92);
-    --danger: #e08080;
 
     --status-planned: #b8afa2;
     --status-planned-bg: #26221d;
@@ -431,10 +428,6 @@
   color: var(--accent);
 }
 
-.eyebrow-muted {
-  color: var(--muted);
-}
-
 .display {
   font-size: clamp(2.35rem, 5.4vw, 3.9rem);
   font-weight: 640;
@@ -489,10 +482,6 @@
 .meta-sep {
   color: var(--line-strong);
   padding-inline: 0.35rem;
-}
-
-.accent {
-  color: var(--accent);
 }
 
 /* ── Links & buttons ────────────────────────────────────────────────── */
@@ -1153,28 +1142,6 @@
   text-underline-offset: 3px;
 }
 
-.explorer-group + .explorer-group {
-  margin-top: 2.5rem;
-}
-
-.explorer-group-head {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: baseline;
-  gap: 0.5rem 0.9rem;
-  margin-bottom: 0.75rem;
-}
-
-.explorer-group-title {
-  font-size: 1.06rem;
-  font-weight: 620;
-}
-
-.explorer-group-note {
-  color: var(--muted);
-  font-size: 0.85rem;
-}
-
 /* ── Case study detail ──────────────────────────────────────────────── */
 
 .case-header {
@@ -1343,10 +1310,6 @@
 
 .marker-warn {
   color: var(--status-building);
-}
-
-.marker-fail {
-  color: var(--danger);
 }
 
 .decision-list {

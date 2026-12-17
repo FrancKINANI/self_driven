@@ -24,6 +24,14 @@ const COURSE_SLUGS = new Set(['securite-systemes-ia', 'big-data-architecture-tps
  * of someone else's repository is an Article, a planned idea is a CreativeWork,
  * and only code projects become SoftwareSourceCode.
  */
+/** Serialize JSON-LD safely for embedding in an HTML <script> tag. */
+export function serializeJsonLd(data: unknown): string {
+  return JSON.stringify(data)
+    .replace(/</g, '\\u003c')
+    .replace(/>/g, '\\u003e')
+    .replace(/&/g, '\\u0026');
+}
+
 export function projectJsonLd(project: Project) {
   const slug = project.slug || project.id;
   const isStudy = project.status === 'study' || project.category === 'Open Source Study';

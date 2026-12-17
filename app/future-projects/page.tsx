@@ -36,7 +36,7 @@ export default function FutureProjectsPage() {
           </div>
           <script
             dangerouslySetInnerHTML={{
-              __html: `window.location.replace(${JSON.stringify(`${assetSrc('/projects/')}#roadmap`)});`,
+              __html: `window.location.replace(${JSON.stringify(`${assetSrc('/projects/')}#roadmap`).replace(/</g, '\\u003c')});`,
             }}
           />
         </div>

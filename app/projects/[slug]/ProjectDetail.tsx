@@ -2,7 +2,7 @@ import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import { getAllProjects, getBlogPost, getProject } from '@/lib/content-loader';
 import { assetSrc } from '@/lib/base-path';
-import { projectJsonLd } from '@/lib/structured-data';
+import { projectJsonLd, serializeJsonLd } from '@/lib/structured-data';
 import { getProjectStatus, shortenText, stripInlineMarkdown } from '@/lib/projects';
 import type { Project } from '@/lib/types';
 import SafeImage from '@/components/ui/SafeImage';
@@ -28,7 +28,7 @@ function JsonLd({ project }: { project: Project }) {
   return (
     <script
       type="application/ld+json"
-      dangerouslySetInnerHTML={{ __html: JSON.stringify(projectJsonLd(project)) }}
+      dangerouslySetInnerHTML={{ __html: serializeJsonLd(projectJsonLd(project)) }}
     />
   );
 }

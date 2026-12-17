@@ -13,6 +13,15 @@ interface Route {
   changefreq: string;
 }
 
+function escapeXml(value: string): string {
+  return value
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;')
+    .replace(/'/g, '&apos;');
+}
+
 function isoDate(value?: string): string | undefined {
   if (!value) return undefined;
   const date = new Date(value);
@@ -31,7 +40,6 @@ async function generateSitemap() {
     { path: '/projects/', priority: '0.9', changefreq: 'weekly' },
     { path: '/blog/', priority: '0.9', changefreq: 'weekly' },
     { path: '/research/', priority: '0.8', changefreq: 'monthly' },
-    { path: '/future-projects/', priority: '0.7', changefreq: 'monthly' },
     { path: '/about/', priority: '0.7', changefreq: 'monthly' },
     { path: '/contact/', priority: '0.6', changefreq: 'yearly' },
     ...projects.map((p) => ({
@@ -53,7 +61,7 @@ async function generateSitemap() {
 ${routes
   .map(
     (route) => `  <url>
-    <loc>${absoluteUrl(route.path)}</loc>${route.lastmod ? `\n    <lastmod>${route.lastmod}</lastmod>` : ''}
+    <loc>${escapeXml(absoluteUrl(route.path))}</loc>${route.lastmod ? `\n    <lastmod>${route.lastmod}</lastmod>` : ''}
     <changefreq>${route.changefreq}</changefreq>
     <priority>${route.priority}</priority>
   </url>`
